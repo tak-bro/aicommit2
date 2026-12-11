@@ -1,3 +1,10 @@
+# [2.17.0](https://github.com/tak-bro/aicommit2/compare/v2.16.0...v2.17.0) (2026-12-11)
+
+
+### Features
+
+* **perplexity:** send X-Pplx-Integration attribution header ([#282](https://github.com/tak-bro/aicommit2/issues/282)) ([8657d2d](https://github.com/tak-bro/aicommit2/commit/8657d2dca5fac452aafbe06fe5c19650d6f44c4a))
+
 # [2.16.0](https://github.com/tak-bro/aicommit2/compare/v2.15.0...v2.16.0) (2026-10-28)
 
 
