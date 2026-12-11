@@ -109,6 +109,21 @@ export class PerplexityService extends AIService {
         };
     }
 
+    private getRequestHeaders(baseUrl: string): Record<string, string> {
+        const headers: Record<string, string> = {
+            Authorization: `Bearer ${this.apiKey}`,
+            'content-type': 'application/json',
+        };
+        try {
+            if (new URL(baseUrl).hostname.toLowerCase() === 'api.perplexity.ai') {
+                headers['X-Pplx-Integration'] = 'aicommit2';
+            }
+        } catch {
+            // Ignore malformed URL; request builder will handle it.
+        }
+        return headers;
+    }
+
     private async generateMessage(requestType: RequestType): Promise<AIResponse[]> {
         const diff = this.params.stagedDiff.diff;
         const { logging, generate, type } = this.params.config;
@@ -118,10 +133,7 @@ export class PerplexityService extends AIService {
         const userPrompt = `Here is the diff: ${diff}`;
         const baseUrl = this.params.config.url || 'https://api.perplexity.ai';
         const url = `${baseUrl}/chat/completions`;
-        const headers = {
-            Authorization: `Bearer ${this.apiKey}`,
-            'content-type': 'application/json',
-        };
+        const headers = this.getRequestHeaders(baseUrl);
 
         // 상세 로깅
         logAIRequest(diff, requestType, 'Perplexity', this.params.config.model, url, headers, logging);
@@ -168,10 +180,7 @@ export class PerplexityService extends AIService {
                 baseURL: `${baseUrl}/chat/completions`,
                 timeout: this.params.config.timeout,
             })
-                .setHeaders({
-                    Authorization: `Bearer ${this.apiKey}`,
-                    'content-type': 'application/json',
-                })
+                .setHeaders(this.getRequestHeaders(baseUrl))
                 .setBody(payload)
                 .execute();
 
