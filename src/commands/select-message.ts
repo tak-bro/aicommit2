@@ -124,10 +124,11 @@ const resolveFirstChoice = async ({
 export const selectMessageAutomatically = async (
     aiRequestManager: AIRequestManager,
     availableAIs: ModelName[],
-    commitMsgPromptManager: ReactivePromptManager
+    commitMsgPromptManager: ReactivePromptManager,
+    requests$: Observable<ReactiveListChoice> = aiRequestManager.createCommitMsgRequests$(availableAIs)
 ): Promise<CommitMessageResult> => {
     const selected = await resolveFirstChoice({
-        requests$: aiRequestManager.createCommitMsgRequests$(availableAIs),
+        requests$,
         promptManager: commitMsgPromptManager,
         loaderText: commitMsgLoader.startOption.text,
         errorLogPrefix: 'Commit message generation error:',
@@ -165,19 +166,21 @@ export const selectCodeReviewAutomatically = async (
 
 /**
  * The commit message picker, or the first usable message under `--auto-select`. Each call
- * builds its own prompt manager, since one is single-use after `destroy()`.
+ * builds its own prompt manager, since one is single-use after `destroy()`. `requests$` swaps in
+ * other choices with the same fan-out (split plans); it defaults to commit messages.
  */
 export const selectCommitMessage = async (
     aiRequestManager: AIRequestManager,
     availableAIs: ModelName[],
-    autoSelect: boolean
+    autoSelect: boolean,
+    requests$: Observable<ReactiveListChoice> = aiRequestManager.createCommitMsgRequests$(availableAIs)
 ): Promise<CommitMessageResult> => {
     const commitMsgPromptManager = new ReactivePromptManager(commitMsgLoader);
     let commitMsgSubscription: Subscription | null = null;
 
     try {
         if (autoSelect) {
-            return await selectMessageAutomatically(aiRequestManager, availableAIs, commitMsgPromptManager);
+            return await selectMessageAutomatically(aiRequestManager, availableAIs, commitMsgPromptManager, requests$);
         }
 
         // Store choices with metadata for later lookup
@@ -194,7 +197,7 @@ export const selectCommitMessage = async (
         // Single emission: carries both `isLoading: true` and the initial (0/N) progress.
         commitMsgPromptManager.updateLoaderProgress(settledRequests, totalRequests);
 
-        commitMsgSubscription = aiRequestManager.createCommitMsgRequests$(availableAIs).subscribe({
+        commitMsgSubscription = requests$.subscribe({
             // CommitChoice only adds optional provider/model fields, so every emitted choice fits it
             next: (choice: CommitChoice) => {
                 if (choice.value) {

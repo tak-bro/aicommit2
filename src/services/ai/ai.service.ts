@@ -18,7 +18,7 @@ import {
 } from '../../utils/prompt.js';
 import { isReasoningCapableModel } from '../../utils/reasoning-models.js';
 import { IncrementalJsonParser } from '../../utils/stream-json-parser.js';
-import { getFirstWordsFrom, getSubjectLengthMarker, safeJsonParse } from '../../utils/utils.js';
+import { extractBalancedJson, getFirstWordsFrom, getSubjectLengthMarker, safeJsonParse } from '../../utils/utils.js';
 import { GitDiff } from '../../utils/vcs.js';
 
 export interface AIResponse {
@@ -64,6 +64,16 @@ export interface AIServiceParams {
     modelNameDisplay?: ModelNameDisplay;
     /** Recent commit messages for style reference */
     recentCommits?: string;
+    /**
+     * Sends this request down the code-review path with its own system prompt and returns the
+     * model's answer unparsed. `aicommit2 split` uses it to race split plans across every provider
+     * without a request type of its own in each service.
+     */
+    structuredRequest?: StructuredRequest;
+}
+
+export interface StructuredRequest {
+    readonly systemPrompt: string;
 }
 
 export interface AIServiceError extends Error {
@@ -241,53 +251,9 @@ export abstract class AIService {
         candidates.sort((left, right) => left.startIndex - right.startIndex);
 
         for (const candidate of candidates) {
-            const result = this.extractBalancedJson(response, candidate.startIndex, candidate.openChar, candidate.closeChar);
+            const result = extractBalancedJson(response, candidate.startIndex, candidate.openChar, candidate.closeChar);
             if (result && safeJsonParse(result).ok) {
                 return result;
-            }
-        }
-
-        return null;
-    }
-
-    /**
-     * Extracts balanced JSON by matching opening and closing brackets.
-     * Handles nested structures, strings with escaped quotes, and special characters.
-     */
-    protected extractBalancedJson(text: string, startIndex: number, openChar: string, closeChar: string): string | null {
-        let depth = 0;
-        let inString = false;
-        let escapeNext = false;
-
-        for (let i = startIndex; i < text.length; i++) {
-            const char = text[i];
-
-            if (escapeNext) {
-                escapeNext = false;
-                continue;
-            }
-
-            if (char === '\\' && inString) {
-                escapeNext = true;
-                continue;
-            }
-
-            if (char === '"') {
-                inString = !inString;
-                continue;
-            }
-
-            if (!inString) {
-                if (char === openChar) {
-                    depth++;
-                }
-                if (char === closeChar) {
-                    depth--;
-                }
-
-                if (depth === 0) {
-                    return text.slice(startIndex, i + 1);
-                }
             }
         }
 
@@ -303,7 +269,7 @@ export abstract class AIService {
     private extractJsonObjectFromResponse = (response: string): string | null => {
         const startIndex = response.indexOf('{');
         if (startIndex !== -1) {
-            return this.extractBalancedJson(response, startIndex, '{', '}');
+            return extractBalancedJson(response, startIndex, '{', '}');
         }
         return null;
     };
@@ -441,6 +407,7 @@ export abstract class AIService {
             systemPrompt,
             systemPromptPath,
             codeReviewPromptPath,
+            reviewPromptOverride: this.params.structuredRequest?.systemPrompt,
             vcs_branch: this.params.branchName || '',
             isReasoning: isReasoningCapableModel(modelName),
         };
@@ -622,6 +589,9 @@ export abstract class AIService {
      * Falls back to sanitizeResponse() if JSON parsing fails.
      */
     protected parseCodeReview = (aiGeneratedText: string): AIResponse[] => {
+        if (this.params.structuredRequest) {
+            return [{ title: 'plan', value: aiGeneratedText }];
+        }
         const cleanedText = this.cleanJsonCodeBlock(aiGeneratedText);
         // Code review response is a JSON object {summary, items}, not an array.
         // extractJsonFromResponse tries [ first, which matches the nested "items" array

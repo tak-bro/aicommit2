@@ -13,6 +13,8 @@ export interface PromptOptions {
     systemPrompt?: string;
     systemPromptPath?: string;
     codeReviewPromptPath?: string;
+    /** Replaces the whole code-review system prompt (a structured request, see AIServiceParams.structuredRequest) */
+    reviewPromptOverride?: string;
     // Branch name, available as {vcs_branch} in custom prompt templates
     vcs_branch?: string;
     // Whether the target model is a reasoning model (o1, o3, gpt-5, deepseek-reasoner, etc.)
@@ -368,7 +370,11 @@ export const isValidGitmojiMessage = (message: string): boolean => {
 };
 
 export const codeReviewPrompt = (promptOptions: PromptOptions) => {
-    const { codeReviewPromptPath, locale } = promptOptions;
+    const { codeReviewPromptPath, locale, reviewPromptOverride } = promptOptions;
+
+    if (reviewPromptOverride) {
+        return reviewPromptOverride;
+    }
 
     if (codeReviewPromptPath) {
         try {
@@ -400,6 +406,37 @@ const defaultCodeReviewPrompt = (locale: string): string => {
         '',
         `Return valid JSON only. Empty items array if no issues found.`,
     ].join('\n');
+};
+
+/**
+ * System prompt for a split plan: group the units of renderUnits (src/utils/split/plan.ts) into
+ * commits and write one message per group, in the configured language and commit format.
+ */
+export const splitPlanPrompt = (promptOptions: PromptOptions, maxCommits?: number): string => {
+    const { type, locale, maxLength } = promptOptions;
+    return [
+        `You split one staged change into a sequence of small, atomic commits.`,
+        '',
+        `The diff is cut into units. Each unit starts with a line "### U<n> <path> (hunk|whole file)". A unit cannot be split further.`,
+        '',
+        `Rules:`,
+        `- Put every unit in exactly one group. Leave none out and repeat none.`,
+        `- A group is one logical change that stands on its own as a commit: a feature, a fix, a refactor, its tests, its docs.`,
+        `- Keep units that depend on each other in one group, and order the groups so each commit builds on the ones before it.`,
+        maxCommits ? `- Use at most ${maxCommits} groups.` : `- Prefer fewer groups when changes are tightly coupled.`,
+        '',
+        `Language: ${locale}`,
+        `Subject: max ${maxLength} chars, imperative mood, no period`,
+        type ? `Format: ${commitTypeFormats[type]}` : '',
+        type ? `Allowed types:${commitTypes[type]}` : '',
+        '',
+        `Respond with this JSON structure:`,
+        `{"groups": [{"units": ["U1", "U3"], "subject": "commit subject", "body": "why the change was made (empty string if not needed)"}]}`,
+        '',
+        `Return valid JSON only.`,
+    ]
+        .filter((line, index, lines) => line !== '' || lines[index - 1] !== '')
+        .join('\n');
 };
 
 export const validateSystemPrompt = async (config: ValidConfig) => {

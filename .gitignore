@@ -74,6 +74,7 @@ Thumbs.db
 tests/eval/golden/report.json
 tests/eval/golden/report.md
 tests/eval/golden/corpus.json
+tests/eval/golden/split/report.md
 
 # Grilling artifacts (local planning docs)
 /CONTEXT.md

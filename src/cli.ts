@@ -17,6 +17,7 @@ import preCommitHook from './commands/pre-commit-hook.js';
 import prepareCommitMessageHook from './commands/prepare-commit-msg-hook.js';
 import rewriteCommand from './commands/rewrite.js';
 import setupCommand from './commands/setup.js';
+import splitCommand from './commands/split.js';
 import { statsCommand } from './commands/stats.js';
 import { watchGit } from './commands/watch-git.js';
 import { ConsoleManager } from './managers/console.manager.js';
@@ -126,7 +127,17 @@ cli(
             },
         },
 
-        commands: [configCommand, doctorCommand, githubLoginCommand, hookCommand, logCommand, rewriteCommand, setupCommand, statsCommand],
+        commands: [
+            configCommand,
+            doctorCommand,
+            githubLoginCommand,
+            hookCommand,
+            logCommand,
+            rewriteCommand,
+            setupCommand,
+            splitCommand,
+            statsCommand,
+        ],
 
         help: {
             description,
