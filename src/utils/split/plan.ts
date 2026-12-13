@@ -159,3 +159,24 @@ export const validatePlan = (raw: string, units: readonly SplitUnit[], maxCommit
     }
     return { ok: true, plan: { groups, repairs } };
 };
+
+/** A plan as a person reads it: each commit's message and the files it takes, then the repairs */
+export const describePlan = (plan: SplitPlan, units: readonly SplitUnit[]): string => {
+    const byId = new Map(units.map(unit => [unit.id, unit]));
+    const commits = plan.groups.map((group, index) => {
+        const files = new Map<string, { hunks: number; whole: boolean }>();
+        for (const unit of group.unitIds.map(id => byId.get(id))) {
+            if (unit) {
+                const entry = files.get(unit.path) ?? { hunks: 0, whole: false };
+                files.set(unit.path, unit.whole ? { ...entry, whole: true } : { ...entry, hunks: entry.hunks + 1 });
+            }
+        }
+        const fileList = [...files].map(([file, { hunks, whole }]) =>
+            whole ? `${file} (whole file)` : `${file} (${hunks} ${hunks === 1 ? 'hunk' : 'hunks'})`
+        );
+        const [subject, ...body] = group.message.split('\n');
+        return [`${index + 1}. ${subject}`, ...body.filter(Boolean).map(line => `   ${line}`), `   ${fileList.join(', ')}`].join('\n');
+    });
+    const repairs = plan.repairs.length > 0 ? ['Repaired:', ...plan.repairs.map(repair => `  - ${repair}`)] : [];
+    return [`${plan.groups.length} ${plan.groups.length === 1 ? 'commit' : 'commits'}`, ...commits, ...repairs].join('\n');
+};

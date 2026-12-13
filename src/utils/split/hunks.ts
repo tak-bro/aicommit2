@@ -18,7 +18,7 @@ export interface SplitUnit {
 
 const WHOLE_FILE_LINE = /^(new file mode|deleted file mode|rename from|copy from|old mode|Binary files|GIT binary patch)/;
 
-// Fixed flags so user config (noprefix, color, external diff drivers, mnemonic prefixes) cannot change the text we parse
+// Fixed flags so user config (noprefix, color, external diff drivers, mnemonic prefixes, context) cannot change the text we parse
 export const STAGED_DIFF_ARGS = [
     '-c',
     'core.quotePath=false',
@@ -31,6 +31,9 @@ export const STAGED_DIFF_ARGS = [
     '--binary',
     '--no-color',
     '--no-ext-diff',
+    // diff.context and diff.interHunkContext would change hunk shapes; zero-context hunks do not apply
+    '--unified=3',
+    '--inter-hunk-context=0',
     '--src-prefix=a/',
     '--dst-prefix=b/',
 ];

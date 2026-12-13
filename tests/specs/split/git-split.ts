@@ -256,11 +256,12 @@ export default testSuite(({ describe }) => {
                 await git('read-tree', 'HEAD');
                 await execa('git', ['apply', '--cached', '-'], { cwd: dir, input: groups[1].patch });
                 await git('commit', '-q', '--no-verify', '-m', 'feat: add new');
-                const resumed = await continueGitSplit({ cwd: dir, stdio: 'pipe' });
+                expect((await pendingSplit(dir))?.map(group => group.message)).toEqual(['fix: second a hunk']);
+                const resumed = await continueGitSplit({ cwd: dir, stdio: 'pipe' }, ['fix: tag the late a line']);
                 expect(resumed.ok).toBe(true);
                 expect(resumed.commits).toHaveLength(1);
                 expect((await git('log', '--format=%s', '-3')).split('\n')).toEqual([
-                    'fix: second a hunk',
+                    'fix: tag the late a line',
                     'feat: add new',
                     'feat: first a hunk and b',
                 ]);

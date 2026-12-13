@@ -95,6 +95,8 @@ const createRepo = async (): Promise<{ dir: string; git: (...args: string[]) => 
     await git('config', 'diff.noprefix', 'true');
     await git('config', 'diff.mnemonicPrefix', 'true');
     await git('config', 'color.ui', 'always');
+    await git('config', 'diff.context', '0');
+    await git('config', 'diff.interHunkContext', '30');
     return { dir, git };
 };
 

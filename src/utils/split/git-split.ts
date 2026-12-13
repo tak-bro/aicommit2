@@ -198,36 +198,45 @@ export const runGitSplit = async (groups: readonly SplitGroup[], options: GitSpl
 };
 
 /**
+ * The saved groups still to commit. When the pending commit landed right before an interrupt
+ * (HEAD is its commit, on top of the saved HEAD), that group is done and drops out.
+ */
+const remainingGroups = async (state: SplitState, cwd?: string): Promise<{ groups: readonly SplitGroup[]; headMoved: boolean }> => {
+    if ((await headOf(cwd)) === state.head) {
+        return { groups: state.groups, headMoved: false };
+    }
+    const parent = await execa('git', ['rev-parse', '--verify', '--quiet', 'HEAD^'], { cwd, reject: false });
+    const landed = parent.stdout.trim() === state.head && (await git(['rev-parse', 'HEAD^{tree}'], cwd)) === state.groupTree;
+    return landed ? { groups: state.groups.slice(1), headMoved: false } : { groups: state.groups, headMoved: true };
+};
+
+/**
  * Resume a stopped split from the group that did not commit. Refuses when HEAD moved or the index
  * changed since it stopped, since the saved patches would no longer describe what is staged.
+ * messages[i] replaces the message of the i-th group pendingSplit returns.
  */
 export const continueGitSplit = async (options: GitSplitOptions = {}, messages?: readonly string[]): Promise<SplitOutcome> => {
     const state = await loadState(options.cwd);
     if (!state) {
         throw new Error('No split to continue.');
     }
-    const head = await headOf(options.cwd);
-    let groups = state.groups;
-    if (head !== state.head) {
-        // Interrupted right after the pending group committed: that commit is HEAD, on top of the saved HEAD
-        const parent = await execa('git', ['rev-parse', '--verify', '--quiet', 'HEAD^'], { cwd: options.cwd, reject: false });
-        const landed = parent.stdout.trim() === state.head && (await git(['rev-parse', 'HEAD^{tree}'], options.cwd)) === state.groupTree;
-        if (!landed) {
-            throw new Error('HEAD moved since the split stopped. Run "aicommit2 split --abort", then split again.');
-        }
-        groups = state.groups.slice(1);
+    const { groups, headMoved } = await remainingGroups(state, options.cwd);
+    if (headMoved) {
+        throw new Error('HEAD moved since the split stopped. Run "aicommit2 split --abort", then split again.');
     }
     const index = await git(['write-tree'], options.cwd);
     if (index !== state.tree && index !== state.groupTree) {
         throw new Error('The staged changes differ from when the split stopped. Run "aicommit2 split --abort", then split again.');
     }
     await resetIndexTo(state.tree, options.cwd);
-    // Message overrides follow the groups still to commit
     return commitGroups(
         groups.map((group, position) => ({ ...group, message: messages?.[position] ?? group.message })),
         options
     );
 };
 
-/** The saved groups of a stopped split, for showing or editing before --continue */
-export const pendingSplit = async (cwd?: string): Promise<readonly SplitGroup[] | null> => (await loadState(cwd))?.groups ?? null;
+/** The groups a stopped split still has to commit, for showing or editing before --continue */
+export const pendingSplit = async (cwd?: string): Promise<readonly SplitGroup[] | null> => {
+    const state = await loadState(cwd);
+    return state ? (await remainingGroups(state, cwd)).groups : null;
+};
