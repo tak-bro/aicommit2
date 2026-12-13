@@ -31,7 +31,7 @@ const createRepo = async (): Promise<{ dir: string; git: (...args: string[]) => 
     const b = lines(30, 'b');
     const spaced = lines(20, 'u');
     // Text that is not UTF-8, and a lone carriage return followed by what looks like a hunk header
-    const latin1 = lines(30, 'l').replace('l line 3', `caf${LATIN1_E} line 3`);
+    const latin1 = lines(30, 'l').replace('l line 3', `x${LATIN1_E}y line 3`);
     const carriage = lines(30, 'c').replace('c line 3\n', 'c line 3\r@@ -1 +1 @@\n');
     await mkdir(path.join(dir, 'dir with space'));
     await Promise.all([
