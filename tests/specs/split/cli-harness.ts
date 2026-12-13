@@ -34,10 +34,33 @@ export interface SplitRepo {
     readonly git: (...args: string[]) => Promise<string>;
     readonly hook: (name: string, script: string) => Promise<void>;
     readonly split: (...args: string[]) => Promise<RunResult>;
-    readonly run: (args: readonly string[], options?: { subdir?: string; input?: string }) => Promise<RunResult>;
+    readonly run: (args: readonly string[], options?: RunOptions) => Promise<RunResult>;
     readonly readFile: (file: string) => Promise<string>;
     readonly close: () => Promise<void>;
 }
+
+export interface RunOptions {
+    readonly subdir?: string;
+    readonly input?: string;
+    readonly env?: Readonly<Record<string, string>>;
+}
+
+/** Runs the built CLI's split command in dir with only the environment it needs */
+export const createCliRunner =
+    (dir: string, home: string, config: string) =>
+    async (args: readonly string[], options: RunOptions = {}): Promise<RunResult> => {
+        const result = await execaNode(CLI, ['split', ...args], {
+            cwd: path.join(dir, options.subdir ?? ''),
+            reject: false,
+            all: true,
+            input: options.input,
+            // Only what the run needs: no provider key or global git config from the machine running the tests
+            extendEnv: false,
+            env: { PATH: process.env.PATH ?? '', HOME: home, USERPROFILE: home, AICOMMIT_CONFIG_PATH: config, ...options.env },
+            nodeOptions: [],
+        });
+        return { exitCode: result.exitCode, stdout: result.stdout, stderr: result.stderr, all: result.all ?? '' };
+    };
 
 /** The three-group plan for the fixture below: the first a.txt hunk with b.txt, new.txt, then the second a.txt hunk */
 export const PLAN_GROUPS = (units: readonly SplitUnit[]): Array<{ units: string[]; subject: string; body: string }> => {
@@ -87,19 +110,7 @@ export const createSplitRepo = async (
         await writeFile(file, `#!/bin/sh\n${script}\n`);
         await chmod(file, 0o755);
     };
-    const run = async (args: readonly string[], options: { subdir?: string; input?: string } = {}) => {
-        const result = await execaNode(CLI, ['split', ...args], {
-            cwd: path.join(dir, options.subdir ?? ''),
-            reject: false,
-            all: true,
-            input: options.input,
-            // Only what the run needs: no provider key or global git config from the machine running the tests
-            extendEnv: false,
-            env: { PATH: process.env.PATH ?? '', HOME: home, USERPROFILE: home, AICOMMIT_CONFIG_PATH: config },
-            nodeOptions: [],
-        });
-        return { exitCode: result.exitCode, stdout: result.stdout, stderr: result.stderr, all: result.all ?? '' };
-    };
+    const run = createCliRunner(dir, home, config);
     const split = (...args: string[]) => run(args);
     return {
         dir,

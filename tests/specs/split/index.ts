@@ -9,5 +9,6 @@ export default testSuite(({ describe }) => {
         // Built CLI: tests/index.ts runs after pnpm build
         runTestSuite(import('./e2e.js'));
         runTestSuite(import('./dry-run.js'));
+        runTestSuite(import('./jj.js'));
     });
 });

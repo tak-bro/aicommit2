@@ -82,6 +82,12 @@ const lineValue = (header: string, prefix: string): string | undefined =>
         .find(line => line.startsWith(prefix))
         ?.slice(prefix.length);
 
+/** The old path of a renamed file, from its header; undefined when the section is no rename */
+export const renameSource = (header: string): string | undefined => {
+    const from = lineValue(header, 'rename from ');
+    return from === undefined ? undefined : displayText(pathField(from, ''));
+};
+
 const pathOf = (header: string): string => {
     const plus = lineValue(header, '+++ ');
     if (plus !== undefined && plus !== '/dev/null') {

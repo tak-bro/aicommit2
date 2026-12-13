@@ -22,6 +22,7 @@ import {
 import { DEFAULT_PROMPT_OPTIONS, splitPlanPrompt } from '../utils/prompt.js';
 import { SplitGroup, SplitOutcome, abortGitSplit, continueGitSplit, pendingSplit, runGitSplit } from '../utils/split/git-split.js';
 import { SplitUnit, buildPatch, parseStagedPatch, readStagedPatch } from '../utils/split/hunks.js';
+import { JjSplitOutcome, readJjUnits, runJjSplit, unitPaths, workingCopyDescription } from '../utils/split/jj-split.js';
 import { SplitPlan, describePlan, renderUnits, validatePlan } from '../utils/split/plan.js';
 import { failOnClosedInput } from '../utils/utils.js';
 import { assertGitRepo, getBranchName, getRecentCommits, getVCSName } from '../utils/vcs.js';
@@ -29,6 +30,8 @@ import { assertGitRepo, getBranchName, getRecentCommits, getVCSName } from '../u
 const consoleManager = new ConsoleManager();
 
 const subjectOf = (message: string): string => message.split('\n')[0];
+
+const YADM_NOT_SUPPORTED = 'aicommit2 split is not supported for YADM. Commit with aicommit2, or stage and commit the parts one by one.';
 
 /** A provider's raw answer as a picker choice: its plan when it validates, an error line when not */
 const toPlanChoice = (
@@ -145,6 +148,60 @@ const asKnown = async <T>(work: Promise<T>, root: string): Promise<T> => {
     }
 };
 
+const reportJj = (outcome: JjSplitOutcome, total: number): void => {
+    if (outcome.ok) {
+        consoleManager.printSuccess(`Created ${outcome.commits} ${outcome.commits === 1 ? 'commit' : 'commits'}.`);
+        return;
+    }
+    throw new KnownError(
+        [
+            `Stopped at "${subjectOf(outcome.failedMessage)}": ${outcome.reason}.`,
+            `Split off ${outcome.commits} of ${total}; the rest stay in the working-copy commit (@).`,
+        ].join('\n')
+    );
+};
+
+/** What differs between Git and jj: where the units come from and how a group becomes a commit */
+interface SplitBackend {
+    readonly vcs: string;
+    /** Said when only one unit is found */
+    readonly nothingToSplit: string;
+    readonly readUnits: () => Promise<SplitUnit[]>;
+    /** Shown with the plan: what the split will do beyond the plan itself */
+    readonly note: () => string | undefined;
+    readonly commit: (groups: ReadonlyArray<{ readonly message: string; readonly units: readonly SplitUnit[] }>) => Promise<void>;
+}
+
+const gitBackend = (root: string): SplitBackend => ({
+    vcs: 'git',
+    nothingToSplit: 'Only one change is staged, so there is nothing to split. Run aicommit2 to commit it.',
+    note: () => undefined,
+    readUnits: async () => parseStagedPatch(await readStagedPatch(root)),
+    commit: async groups => {
+        const patches: SplitGroup[] = groups.map(group => ({ message: group.message, patch: buildPatch(group.units) }));
+        report(await asKnown(runGitSplit(patches, { cwd: root, onGroup: progress }), root));
+    },
+});
+
+// jj split moves whole files, so jj units are files and a plan groups files. Like jj split itself,
+// a description already on the working-copy commit stays with what remains there: the last commit
+const jjBackend = (root: string): SplitBackend => {
+    let description = '';
+    return {
+        vcs: 'jj',
+        nothingToSplit: 'Only one file changed, so there is nothing to split. Run aicommit2 to describe it.',
+        readUnits: async () => {
+            description = await workingCopyDescription(root);
+            return readJjUnits(root);
+        },
+        note: () => (description ? `The last commit keeps the working copy's description: "${subjectOf(description)}"` : undefined),
+        commit: async groups => {
+            const byFiles = groups.map(group => ({ message: group.message, paths: unitPaths(group.units) }));
+            reportJj(await runJjSplit(byFiles, { cwd: root, onGroup: progress, keepDescription: description !== '' }), groups.length);
+        },
+    };
+};
+
 interface SplitFlags {
     readonly confirm: boolean;
     readonly dryRun: boolean;
@@ -181,18 +238,18 @@ const continueSplit = async ({ confirm, edit }: SplitFlags, root: string): Promi
     report(await asKnown(continueGitSplit({ cwd: root, onGroup: progress }, messages), root));
 };
 
-const startSplit = async (flags: SplitFlags, pipedDryRun: boolean, root: string): Promise<void> => {
-    if (await asKnown(pendingSplit(root), root)) {
+const startSplit = async (flags: SplitFlags, pipedDryRun: boolean, root: string, backend: SplitBackend): Promise<void> => {
+    if (backend.vcs === 'git' && (await asKnown(pendingSplit(root), root))) {
         throw new KnownError(
             'A split stopped earlier. Run "aicommit2 split --continue" to finish it, or "aicommit2 split --abort" to drop it.'
         );
     }
-    const units = parseStagedPatch(await readStagedPatch(root));
+    const units = await backend.readUnits();
     if (units.length === 0) {
-        throw new KnownError(ErrorMessages.noStagedChanges('git'), { code: ErrorCode.NO_STAGED_CHANGES });
+        throw new KnownError(ErrorMessages.noStagedChanges(backend.vcs), { code: ErrorCode.NO_STAGED_CHANGES });
     }
     if (units.length === 1) {
-        throw new KnownError('Only one change is staged, so there is nothing to split. Run aicommit2 to commit it.');
+        throw new KnownError(backend.nothingToSplit);
     }
 
     const config = await getConfig(buildMessageConfigOverrides(flags.messageFlags), []);
@@ -221,7 +278,8 @@ const startSplit = async (flags: SplitFlags, pipedDryRun: boolean, root: string)
     }
 
     if (flags.dryRun) {
-        process.stdout.write(`${describePlan(plan, units)}\n`);
+        const note = backend.note();
+        process.stdout.write(`${describePlan(plan, units)}${note ? `\n${note}` : ''}\n`);
         return;
     }
 
@@ -230,9 +288,14 @@ const startSplit = async (flags: SplitFlags, pipedDryRun: boolean, root: string)
         messages = await editMessages(messages);
     }
     if (!flags.confirm) {
-        const confirmed = await confirmMessages(messages, current =>
-            describePlan({ ...plan, groups: plan.groups.map((group, index) => ({ ...group, message: current[index] })) }, units)
-        );
+        const note = backend.note();
+        const confirmed = await confirmMessages(messages, current => {
+            const shown = describePlan(
+                { ...plan, groups: plan.groups.map((group, index) => ({ ...group, message: current[index] })) },
+                units
+            );
+            return note ? `${shown}\n${note}` : shown;
+        });
         if (!confirmed) {
             consoleManager.printCancelledCommit();
             return;
@@ -240,18 +303,23 @@ const startSplit = async (flags: SplitFlags, pipedDryRun: boolean, root: string)
         messages = confirmed;
     }
 
-    const groups: SplitGroup[] = plan.groups.map((group, index) => {
-        const ids = new Set(group.unitIds);
-        return { message: messages[index], patch: buildPatch(units.filter(unit => ids.has(unit.id))) };
-    });
-    report(await asKnown(runGitSplit(groups, { cwd: root, onGroup: progress }), root));
+    const commitNote = backend.note();
+    if (flags.confirm && commitNote) {
+        consoleManager.printInfo(commitNote);
+    }
+    await backend.commit(
+        plan.groups.map((group, index) => {
+            const ids = new Set(group.unitIds);
+            return { message: messages[index], units: units.filter(unit => ids.has(unit.id)) };
+        })
+    );
 };
 
 export default command(
     {
         name: 'split',
         help: {
-            description: 'Split the staged changes into several commits, one per logical change (Git)',
+            description: 'Split the staged changes into several commits, one per logical change (Git by hunk, jj by file)',
             examples: ['aicommit2 split', 'aicommit2 split --dry-run', 'aicommit2 split -y --max-commits 4', 'aicommit2 split --continue'],
         },
         flags: {
@@ -313,11 +381,27 @@ export default command(
             };
 
             consoleManager.printTitle();
+            // Refused before the repository check, which would otherwise fail on a missing yadm first
+            if (process.env.FORCE_YADM === 'true' || process.argv.includes('--yadm')) {
+                throw new KnownError(YADM_NOT_SUPPORTED);
+            }
             // Every git call runs at the top level: from a subdirectory, git apply --cached skips paths outside it
             const root = await assertGitRepo();
             const vcs = await getVCSName();
+            if (vcs === 'yadm') {
+                throw new KnownError(YADM_NOT_SUPPORTED);
+            }
+            if (vcs === 'jujutsu') {
+                if (argv.flags.continue || argv.flags.abort) {
+                    throw new KnownError(
+                        '--continue and --abort apply to Git only: on jj, a split that stops leaves the rest in the working-copy commit (@).'
+                    );
+                }
+                await startSplit(flags, pipedDryRun, root, jjBackend(root));
+                return;
+            }
             if (vcs !== 'git') {
-                throw new KnownError(`aicommit2 split supports Git repositories only (current VCS: ${vcs}).`);
+                throw new KnownError(`aicommit2 split is not supported for ${vcs}.`);
             }
 
             if (argv.flags.abort) {
@@ -333,7 +417,7 @@ export default command(
                 await continueSplit(flags, root);
                 return;
             }
-            await startSplit(flags, pipedDryRun, root);
+            await startSplit(flags, pipedDryRun, root, gitBackend(root));
         })().catch(error => {
             consoleManager.printError(error.message);
             handleCliError(error);
