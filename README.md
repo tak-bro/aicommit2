@@ -82,6 +82,7 @@ _aicommit2_ automatically generates commit messages using AI. It supports [Git](
 - **[Reactive CLI](#usage)**: Enables simultaneous requests to multiple AIs and selection of the best commit message
 - **[Code Review](#code-review)**: AI-powered structured code review with severity levels before committing
 - **[Commit Rewrite](#usage)**: Rewrite the commit message of any existing commit with AI (`aicommit2 rewrite`)
+- **[Split Commits](docs/guide/split.md)**: Split one large staged change into atomic commits, with plans raced across every provider (`aicommit2 split`)
 - **[Git Hook Integration](#git-hooks)**: Can be used as a prepare-commit-msg hook
 - **[Custom Prompt](#custom-prompt-template)**: Supports user-defined system prompt templates
 - **[Diff Compression](#diff-compression)**: Reduces token usage by 30-60% with smart diff compression

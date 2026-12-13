@@ -63,7 +63,8 @@
         "prepack": "pnpm build && clean-pkg-json",
         "prettier": "prettier",
         "eval:corpus": "tsx tests/eval/golden/extract-corpus.ts",
-        "eval:golden": "tsx tests/eval/golden/run.ts"
+        "eval:golden": "tsx tests/eval/golden/run.ts",
+        "eval:split": "tsx tests/eval/golden/split/run.ts"
     },
     "simple-git-hooks": {
         "pre-commit": "pnpm lint-staged"
