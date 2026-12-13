@@ -13,6 +13,8 @@ export interface PromptOptions {
     systemPrompt?: string;
     systemPromptPath?: string;
     codeReviewPromptPath?: string;
+    /** Replaces the whole code-review system prompt (a structured request, see AIServiceParams.structuredRequest) */
+    reviewPromptOverride?: string;
     // Branch name, available as {vcs_branch} in custom prompt templates
     vcs_branch?: string;
     // Whether the target model is a reasoning model (o1, o3, gpt-5, deepseek-reasoner, etc.)
@@ -368,7 +370,11 @@ export const isValidGitmojiMessage = (message: string): boolean => {
 };
 
 export const codeReviewPrompt = (promptOptions: PromptOptions) => {
-    const { codeReviewPromptPath, locale } = promptOptions;
+    const { codeReviewPromptPath, locale, reviewPromptOverride } = promptOptions;
+
+    if (reviewPromptOverride) {
+        return reviewPromptOverride;
+    }
 
     if (codeReviewPromptPath) {
         try {

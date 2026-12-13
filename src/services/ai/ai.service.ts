@@ -64,6 +64,16 @@ export interface AIServiceParams {
     modelNameDisplay?: ModelNameDisplay;
     /** Recent commit messages for style reference */
     recentCommits?: string;
+    /**
+     * Sends this request down the code-review path with its own system prompt and returns the
+     * model's answer unparsed. `aicommit2 split` uses it to race split plans across every provider
+     * without a request type of its own in each service.
+     */
+    structuredRequest?: StructuredRequest;
+}
+
+export interface StructuredRequest {
+    readonly systemPrompt: string;
 }
 
 export interface AIServiceError extends Error {
@@ -441,6 +451,7 @@ export abstract class AIService {
             systemPrompt,
             systemPromptPath,
             codeReviewPromptPath,
+            reviewPromptOverride: this.params.structuredRequest?.systemPrompt,
             vcs_branch: this.params.branchName || '',
             isReasoning: isReasoningCapableModel(modelName),
         };
@@ -622,6 +633,9 @@ export abstract class AIService {
      * Falls back to sanitizeResponse() if JSON parsing fails.
      */
     protected parseCodeReview = (aiGeneratedText: string): AIResponse[] => {
+        if (this.params.structuredRequest) {
+            return [{ title: 'plan', value: aiGeneratedText }];
+        }
         const cleanedText = this.cleanJsonCodeBlock(aiGeneratedText);
         // Code review response is a JSON object {summary, items}, not an array.
         // extractJsonFromResponse tries [ first, which matches the nested "items" array
