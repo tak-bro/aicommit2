@@ -155,6 +155,50 @@ export const safeJsonParse = (jsonString: string): { ok: true; data: any } | { o
 };
 
 /**
+ * Extracts balanced JSON by matching opening and closing brackets.
+ * Handles nested structures, strings with escaped quotes, and special characters.
+ */
+export const extractBalancedJson = (text: string, startIndex: number, openChar: string, closeChar: string): string | null => {
+    let depth = 0;
+    let inString = false;
+    let escapeNext = false;
+
+    for (let i = startIndex; i < text.length; i++) {
+        const char = text[i];
+
+        if (escapeNext) {
+            escapeNext = false;
+            continue;
+        }
+
+        if (char === '\\' && inString) {
+            escapeNext = true;
+            continue;
+        }
+
+        if (char === '"') {
+            inString = !inString;
+            continue;
+        }
+
+        if (!inString) {
+            if (char === openChar) {
+                depth++;
+            }
+            if (char === closeChar) {
+                depth--;
+            }
+
+            if (depth === 0) {
+                return text.slice(startIndex, i + 1);
+            }
+        }
+    }
+
+    return null;
+};
+
+/**
  * Exits 1 with a message if stdin closes while `pending` (an inquirer prompt) waits for an
  * answer. On EOF the prompt never settles, the event loop drains, and Node would exit with the
  * default code 0 although the prompt was never answered. `beforeExit` fires exactly at that drain and

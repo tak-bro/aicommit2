@@ -18,7 +18,7 @@ import {
 } from '../../utils/prompt.js';
 import { isReasoningCapableModel } from '../../utils/reasoning-models.js';
 import { IncrementalJsonParser } from '../../utils/stream-json-parser.js';
-import { getFirstWordsFrom, getSubjectLengthMarker, safeJsonParse } from '../../utils/utils.js';
+import { extractBalancedJson, getFirstWordsFrom, getSubjectLengthMarker, safeJsonParse } from '../../utils/utils.js';
 import { GitDiff } from '../../utils/vcs.js';
 
 export interface AIResponse {
@@ -265,43 +265,7 @@ export abstract class AIService {
      * Handles nested structures, strings with escaped quotes, and special characters.
      */
     protected extractBalancedJson(text: string, startIndex: number, openChar: string, closeChar: string): string | null {
-        let depth = 0;
-        let inString = false;
-        let escapeNext = false;
-
-        for (let i = startIndex; i < text.length; i++) {
-            const char = text[i];
-
-            if (escapeNext) {
-                escapeNext = false;
-                continue;
-            }
-
-            if (char === '\\' && inString) {
-                escapeNext = true;
-                continue;
-            }
-
-            if (char === '"') {
-                inString = !inString;
-                continue;
-            }
-
-            if (!inString) {
-                if (char === openChar) {
-                    depth++;
-                }
-                if (char === closeChar) {
-                    depth--;
-                }
-
-                if (depth === 0) {
-                    return text.slice(startIndex, i + 1);
-                }
-            }
-        }
-
-        return null;
+        return extractBalancedJson(text, startIndex, openChar, closeChar);
     }
 
     /**
