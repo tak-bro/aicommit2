@@ -18,7 +18,9 @@ export const docRoute = (rel: string): string => {
     return `${withoutDocs.replace(/\/index$/, '')}/`;
 };
 
-export const docUrl = (rel: string): string => new URL(docRoute(rel), SITE_URL).href;
+export const routeUrl = (route: string): string => new URL(route, SITE_URL).href;
+
+export const docUrl = (rel: string): string => routeUrl(docRoute(rel));
 
 export const providerDocPath = (service: string): string =>
     path.posix.join('docs/providers', `${service.toLowerCase().replace(/_/g, '-')}.md`);
@@ -28,7 +30,7 @@ export const docTitle = (markdown: string, fallback: string): string => {
     return heading ? stripInline(heading.slice(2)) : fallback;
 };
 
-const stripInline = (text: string): string =>
+export const stripInline = (text: string): string =>
     text
         .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
         .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
@@ -61,3 +63,14 @@ export const githubSlug = (heading: string): string =>
         .toLowerCase()
         .replace(/[^\p{L}\p{N}\s_-]/gu, '')
         .replace(/\s/g, '-');
+
+/** GitHub-style unique heading ids for one document: a repeated heading gets -1, -2, … */
+export const createSlugger = (): ((heading: string) => string) => {
+    const seen = new Map<string, number>();
+    return heading => {
+        const base = githubSlug(heading);
+        const count = seen.get(base) ?? 0;
+        seen.set(base, count + 1);
+        return count === 0 ? base : `${base}-${count}`;
+    };
+};

@@ -4,7 +4,7 @@ import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 
 import { listFiles } from './generate.js';
-import { SITE_URL, docDescription, docRoute, docTitle, githubSlug, isPublished } from './site-paths.js';
+import { SITE_URL, createSlugger, docDescription, docRoute, docTitle, isPublished, routeUrl, stripInline } from './site-paths.js';
 import pkg from '../../package.json';
 
 import type Token from 'markdown-it/lib/token.mjs';
@@ -34,7 +34,7 @@ const escapeHtml = (text: string): string =>
 // "<" inside JSON-LD would let a string close the script element; JSON allows the escaped form
 const safeJson = (value: object): string => JSON.stringify(value).replace(/</g, '\\u003c');
 
-const pageUrl = (route: string): string => new URL(route, SITE_URL).href;
+const pageUrl = routeUrl;
 
 /** A relative link in a markdown file: a published doc goes to its site route, any other repo file to GitHub */
 export const resolveHref = (href: string, source: string, routes: Map<string, string>): string => {
@@ -56,46 +56,38 @@ const createRenderer = (source: string, routes: Map<string, string>): MarkdownIt
     // html: true — every source is a markdown file committed to this repository; no outside input reaches the renderer
     const md = new MarkdownIt({ html: true, linkify: false });
     md.core.ruler.push('heading_ids', state => {
-        const seen = new Map<string, number>();
+        const slug = createSlugger();
         state.tokens.forEach((token, index) => {
-            if (token.type !== 'heading_open') {
-                return;
+            if (token.type === 'heading_open') {
+                token.attrSet('id', slug(state.tokens[index + 1]?.content ?? ''));
             }
-            const base = githubSlug(state.tokens[index + 1]?.content ?? '');
-            const count = seen.get(base) ?? 0;
-            seen.set(base, count + 1);
-            token.attrSet('id', count === 0 ? base : `${base}-${count}`);
         });
     });
-    const rewrite =
-        (attr: string, fallback: NonNullable<MarkdownIt['renderer']['rules']['link_open']>) =>
-        (...args: Parameters<NonNullable<MarkdownIt['renderer']['rules']['link_open']>>): string => {
-            const [tokens, idx] = args;
-            const value = tokens[idx].attrGet(attr);
-            if (value) {
-                tokens[idx].attrSet(attr, resolveHref(value, source, routes));
-            }
-            return fallback(...args);
-        };
-    const renderToken: NonNullable<MarkdownIt['renderer']['rules']['link_open']> = (tokens, idx, options, _env, self) =>
-        self.renderToken(tokens, idx, options);
     // Raw HTML (README-style <img>, <a>) carries its own href/src; send those through the same rewrite
     const rewriteRawHtml = (html: string): string =>
         html.replace(/\b(href|src)="([^"]+)"/g, (_match, name: string, value: string) => `${name}="${resolveHref(value, source, routes)}"`);
     md.renderer.rules.html_block = (tokens, idx) => rewriteRawHtml(tokens[idx].content);
     md.renderer.rules.html_inline = (tokens, idx) => rewriteRawHtml(tokens[idx].content);
-    md.renderer.rules.link_open = rewrite('href', md.renderer.rules.link_open ?? renderToken);
-    md.renderer.rules.image = rewrite('src', md.renderer.rules.image ?? renderToken);
+    const rewriteAttr = (token: Token, attr: string): void => {
+        const value = token.attrGet(attr);
+        if (value) {
+            token.attrSet(attr, resolveHref(value, source, routes));
+        }
+    };
+    md.renderer.rules.link_open = (tokens, idx, options, _env, self) => {
+        rewriteAttr(tokens[idx], 'href');
+        return self.renderToken(tokens, idx, options);
+    };
+    // The default image rule fills alt from the token's children, so it stays in the chain
+    const renderImage = md.renderer.rules.image;
+    md.renderer.rules.image = (tokens, idx, options, env, self) => {
+        rewriteAttr(tokens[idx], 'src');
+        return renderImage ? renderImage(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options);
+    };
     return md;
 };
 
-const plainText = (markdown: string): string =>
-    markdown
-        .replace(/<[^>]+>/g, '')
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-        .replace(/[`*_]/g, '')
-        .trim();
+const plainText = stripInline;
 
 /** Every H2 phrased as a question, with the prose and commands under it until the next H1/H2 */
 export const extractFaqs = (tokens: Token[]): Faq[] => {

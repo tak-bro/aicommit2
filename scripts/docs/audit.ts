@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { BASE_PATH, OUT_DIR } from './build-site.js';
 import { listFiles } from './generate.js';
-import { SITE_URL, githubSlug } from './site-paths.js';
+import { SITE_URL, createSlugger, routeUrl } from './site-paths.js';
 
 // pnpm docs:audit checks the built site; pnpm docs:audit --links checks relative links in README.md and docs/**/*.md
 const root = process.cwd();
@@ -40,6 +40,7 @@ const auditSite = async (): Promise<string[]> => {
     const problems: string[] = [];
     const pages = await htmlFiles(out);
     const html = new Map(await Promise.all(pages.map(async file => [file, await readFile(file, 'utf8')] as const)));
+    const pageIds = new Map([...html].map(([file, page]) => [file, ids(page)]));
     const sitemap = await readFile(path.join(out, 'sitemap.xml'), 'utf8').catch(() => '');
 
     for (const name of ['robots.txt', 'llms.txt', 'llms-full.txt', 'sitemap.xml']) {
@@ -50,7 +51,7 @@ const auditSite = async (): Promise<string[]> => {
 
     for (const [file, page] of html) {
         const route = path.relative(out, path.dirname(file)).split(path.sep).join('/');
-        const url = new URL(route ? `${route}/` : '', SITE_URL).href;
+        const url = routeUrl(route ? `${route}/` : '');
         const where = route || '(home)';
         if (!attr(page, /<title>([^<]+)<\/title>/)) {
             problems.push(`${where}: no title`);
@@ -87,7 +88,7 @@ const auditSite = async (): Promise<string[]> => {
         }
         for (const [, href] of page.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
             if (href.startsWith('#')) {
-                if (!ids(page).has(href.slice(1))) {
+                if (!pageIds.get(file)?.has(href.slice(1))) {
                     problems.push(`${where}: dead anchor ${href}`);
                 }
                 continue;
@@ -100,10 +101,10 @@ const auditSite = async (): Promise<string[]> => {
                 continue;
             }
             const target = targetOf(href);
-            const targetHtml = html.get(target.file);
-            if (!targetHtml && !(await exists(target.file))) {
+            const targetIds = pageIds.get(target.file);
+            if (!targetIds && !(await exists(target.file))) {
                 problems.push(`${where}: dead link ${href}`);
-            } else if (target.anchor && targetHtml && !ids(targetHtml).has(target.anchor)) {
+            } else if (target.anchor && targetIds && !targetIds.has(target.anchor)) {
                 problems.push(`${where}: dead anchor ${href}`);
             }
         }
@@ -123,7 +124,7 @@ const auditSite = async (): Promise<string[]> => {
 
 const headingSlugs = (markdown: string): Set<string> => {
     const slugs = new Set<string>();
-    const seen = new Map<string, number>();
+    const slug = createSlugger();
     let fenced = false;
     for (const line of markdown.split('\n')) {
         if (/^\s*(```|~~~)/.test(line)) {
@@ -131,10 +132,7 @@ const headingSlugs = (markdown: string): Set<string> => {
         }
         const heading = !fenced && line.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);
         if (heading) {
-            const base = githubSlug(heading[1]);
-            const count = seen.get(base) ?? 0;
-            seen.set(base, count + 1);
-            slugs.add(count === 0 ? base : `${base}-${count}`);
+            slugs.add(slug(heading[1]));
         }
     }
     [...markdown.matchAll(/<a (?:name|id)="([^"]+)"/g)].forEach(match => slugs.add(match[1]));
