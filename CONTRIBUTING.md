@@ -90,6 +90,19 @@ Now, you can run the branch in your project:
 $ pnpm dlx 'tak-bro/aicommit2#npm/develop' # same as running `npx aicommit2`
 ```
 
+## Documentation
+
+The docs site (https://tak-bro.github.io/aicommit2/) is built from `docs/` by `.github/workflows/docs.yml`. Pages under `docs/reference/`, the facts block at the top of each provider page and `llms.txt`/`llms-full.txt` are generated from the source (`BUILTIN_SERVICES`, `PROVIDER_INFO`, the config parsers and each command's `--help`), so edit the source and regenerate instead of editing them:
+
+```sh
+pnpm docs:gen      # regenerate after changing providers, commands, flags or config keys
+pnpm docs:check    # what CI runs: fails if the generated files are out of date
+pnpm docs:build && pnpm docs:audit && pnpm docs:audit --links
+sh scripts/docs/lighthouse.sh   # Lighthouse SEO score of three pages (needs Chrome)
+```
+
+Only `docs/index.md`, `docs/{guide,providers,reference}/**` and `docs/{settings,compare}.md` are published. Give a new page a question-form heading (`## How do I …?`); it becomes the page's FAQ structured data.
+
 ## Contributors ✨
 
 Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):

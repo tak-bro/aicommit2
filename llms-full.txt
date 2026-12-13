@@ -2198,7 +2198,7 @@ The Cohere API key. If you don't have one, please sign up and get the API key in
 
 Default: `command-a-03-2025`
 
-You can use any Cohere model name. The system no longer validates specific model names, allowing you to use new models as soon as they become available. 
+You can use any Cohere model name. The system no longer validates specific model names, allowing you to use new models as soon as they become available.
 
 For the most up-to-date list of available models, please check [Cohere Dashboard](https://dashboard.cohere.com/).
 
@@ -2617,7 +2617,7 @@ Current API models and roles (see [Models & Pricing](https://api-docs.deepseek.c
 - **`deepseek-chat`** — **Legacy alias** for `deepseek-v4-flash` in **non-thinking** mode; DeepSeek has indicated these names may be deprecated later.
 - **`deepseek-reasoner`** — **Legacy alias** for `deepseek-v4-flash` in **thinking** mode; same deprecation note.
 
-> [!TIP] 
+> [!TIP]
 > We gently recommend using the newer model names (like `deepseek-v4-flash`) instead of the legacy `chat` and `reasoner` names. As noted in the [official pricing documentation](https://api-docs.deepseek.com/quick_start/pricing):
 >
 > *The model names `deepseek-chat` and `deepseek-reasoner` will be deprecated in the future. For compatibility, they correspond to the non-thinking mode and thinking mode of `deepseek-v4-flash`, respectively.*

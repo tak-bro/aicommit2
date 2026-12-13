@@ -329,6 +329,12 @@ const renderLlms = (pages: Map<string, string>): { index: string; full: string }
     return { index, full };
 };
 
+/** What the repo's pre-commit hooks enforce: one final newline, and no trailing spaces in text files (Markdown keeps them, they are line breaks) */
+const normalizeFile = (rel: string, content: string): string => {
+    const lines = rel.endsWith('.txt') ? content.split('\n').map(line => line.trimEnd()) : content.split('\n');
+    return `${lines.join('\n').replace(/\n*$/, '')}\n`;
+};
+
 /** Every generated file, keyed by repo-relative path. Pure apart from reading hand-written docs and capturing help. */
 export const renderDocs = async (root: string, capture: HelpCapture): Promise<RenderedDocs> => {
     const rendered: RenderedDocs = new Map();
@@ -351,7 +357,7 @@ export const renderDocs = async (root: string, capture: HelpCapture): Promise<Re
     const llms = renderLlms(allPages);
     rendered.set('llms.txt', llms.index);
     rendered.set('llms-full.txt', llms.full);
-    return rendered;
+    return new Map([...rendered].map(([rel, content]) => [rel, normalizeFile(rel, content)]));
 };
 
 /** Files that differ from a fresh render: stale or missing outputs, and CLI pages for commands that are gone */

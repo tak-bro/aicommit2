@@ -1,6 +1,8 @@
 import path from 'node:path';
 
-export const SITE_URL = 'https://tak-bro.github.io/aicommit2/';
+// DOCS_SITE_URL is only for scripts/docs/lighthouse.sh, which serves the site locally: Lighthouse fails a canonical URL
+// on another origin than the page
+export const SITE_URL = process.env.DOCS_SITE_URL ?? 'https://tak-bro.github.io/aicommit2/';
 
 // Only these pages are published and listed for answer engines; any other file under docs/ stays internal
 const PUBLISHED = [/^docs\/index\.md$/, /^docs\/(guide|providers|reference)\/.+\.md$/, /^docs\/(settings|compare)\.md$/];
@@ -39,7 +41,13 @@ export const docDescription = (markdown: string, maxLength = 160): string => {
     const paragraphs = markdown.split(/\n\s*\n/).map(block => block.trim());
     const prose = paragraphs.find(block => block && !/^(#|\||-|\*|>|```|<|!\[|\d+\.)/.test(block));
     const text = prose ? stripInline(prose.replace(/\s+/g, ' ')) : '';
-    return text.length > maxLength ? `${text.slice(0, maxLength - 1).trimEnd()}…` : text;
+    if (text.length <= maxLength) {
+        return text;
+    }
+    // Cut at a word boundary so a description never ends in half a word
+    const cut = text.slice(0, maxLength - 1);
+    const space = cut.lastIndexOf(' ');
+    return `${(space > 0 ? cut.slice(0, space) : cut).replace(/[,;:]$/, '')}…`;
 };
 
 /** GitHub's heading anchor: lower case, punctuation and emoji dropped, each space becomes a hyphen */

@@ -122,6 +122,16 @@ export default testSuite(({ describe }) => {
             expect(docs.get(providerDocPath('OLLAMA'))).toMatch('| Authentication | None required |');
         });
 
+        test('generated files pass the end-of-file and trailing-whitespace hooks', async () => {
+            const docs = await renderDocs(root, fakeHelp);
+            for (const [rel, content] of docs) {
+                expect(content.endsWith('\n') && !content.endsWith('\n\n')).toBe(true);
+                if (rel.endsWith('.txt')) {
+                    expect(content.split('\n').some(line => line !== line.trimEnd())).toBe(false);
+                }
+            }
+        });
+
         test('rendering twice gives the same facts block, not a second one', async () => {
             const docs = await renderDocs(root, fakeHelp);
             const dir = await mkdtemp(path.join(tmpdir(), 'aic2-docs-'));
