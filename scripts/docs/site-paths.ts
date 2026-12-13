@@ -1,0 +1,43 @@
+import path from 'node:path';
+
+export const SITE_URL = 'https://tak-bro.github.io/aicommit2/';
+
+// Only these pages are published and listed for answer engines; any other file under docs/ stays internal
+const PUBLISHED = [/^docs\/index\.md$/, /^docs\/(guide|providers|reference)\/.+\.md$/, /^docs\/(settings|compare)\.md$/];
+
+export const isPublished = (rel: string): boolean => PUBLISHED.some(pattern => pattern.test(rel));
+
+/** docs/providers/openai.md → providers/openai/ · docs/index.md → '' (site root) */
+export const docRoute = (rel: string): string => {
+    const withoutDocs = rel.replace(/^docs\//, '').replace(/\.md$/, '');
+    if (withoutDocs === 'index') {
+        return '';
+    }
+    return `${withoutDocs.replace(/\/index$/, '')}/`;
+};
+
+export const docUrl = (rel: string): string => new URL(docRoute(rel), SITE_URL).href;
+
+export const providerDocPath = (service: string): string =>
+    path.posix.join('docs/providers', `${service.toLowerCase().replace(/_/g, '-')}.md`);
+
+export const docTitle = (markdown: string, fallback: string): string => {
+    const heading = markdown.split('\n').find(line => line.startsWith('# '));
+    return heading ? stripInline(heading.slice(2)) : fallback;
+};
+
+const stripInline = (text: string): string =>
+    text
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/[`*_]/g, '')
+        .replace(/<[^>]+>/g, '')
+        .trim();
+
+/** The first prose paragraph: no heading, table, list, quote, fence, HTML comment or image-only line */
+export const docDescription = (markdown: string, maxLength = 160): string => {
+    const paragraphs = markdown.split(/\n\s*\n/).map(block => block.trim());
+    const prose = paragraphs.find(block => block && !/^(#|\||-|\*|>|```|<|!\[|\d+\.)/.test(block));
+    const text = prose ? stripInline(prose.replace(/\s+/g, ' ')) : '';
+    return text.length > maxLength ? `${text.slice(0, maxLength - 1).trimEnd()}…` : text;
+};

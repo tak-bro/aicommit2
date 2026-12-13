@@ -1,0 +1,54 @@
+# aicommit2
+
+> A Reactive CLI that generates commit messages for Git and Jujutsu with various AI
+
+Install with `npm install -g aicommit2` or `brew install aicommit2`, then run `aicommit2` in a repository with staged changes. Site: https://tak-bro.github.io/aicommit2/
+
+## Providers
+
+- [Anthropic](https://tak-bro.github.io/aicommit2/providers/anthropic/): The Anthropic API key. To get started with Anthropic Claude, request access to their API at anthropic.com/earlyaccess.
+- [Amazon Bedrock](https://tak-bro.github.io/aicommit2/providers/bedrock/): Requires AWS credentials. Configure via AWS CLI or set region + access keys.
+- [Claude Code (Preview)](https://tak-bro.github.io/aicommit2/providers/claude-code/): Use your locally installed Claude Code CLI as a commit message provider. Requests run through your Claude subscription (Pro/Max) — no API key required.
+- [Codestral](https://tak-bro.github.io/aicommit2/providers/codestral/)
+- [Cohere](https://tak-bro.github.io/aicommit2/providers/cohere/): The Cohere API key. If you don't have one, please sign up and get the API key in Cohere Dashboard.
+- [OpenAI API-Compatible Services](https://tak-bro.github.io/aicommit2/providers/compatible/): You can configure any OpenAI API-compatible service by adding a configuration section with the compatible=true option. This allows you to use services that imp…
+- [GitHub Copilot SDK (Preview)](https://tak-bro.github.io/aicommit2/providers/copilot-sdk/): Uses local Copilot SDK auth flow (via Copilot CLI session), not GitHub Models API keys. Install/authenticate Copilot CLI first.
+- [Deepseek](https://tak-bro.github.io/aicommit2/providers/deepseek/): aicommit2 does not maintain a strict allowlist of model names; unsupported names surface as API errors from DeepSeek.
+- [Gemini CLI (Preview)](https://tak-bro.github.io/aicommit2/providers/gemini-cli/): Use your locally installed Gemini CLI as a commit message provider. Requests run through your Gemini CLI login (free tier or Google AI subscription) — no API k…
+- [Gemini](https://tak-bro.github.io/aicommit2/providers/gemini/): The Gemini API key. If you don't have one, create a key in Google AI Studio.
+- [GitHub Models](https://tak-bro.github.io/aicommit2/providers/github-models/): Use a GitHub personal access token (including githubpat...). Run aic2 github-login for browser-based auth.
+- [Groq](https://tak-bro.github.io/aicommit2/providers/groq/): The Groq API key. If you don't have one, please sign up and get the API key in Groq Console.
+- [Hugging Face](https://tak-bro.github.io/aicommit2/providers/huggingface/): Requires a Hugging Face cookie for authentication.
+- [Mistral & Codestral](https://tak-bro.github.io/aicommit2/providers/mistral/): The Mistral API key. If you don't have one, please sign up and subscribe in Mistral Console.
+- [Ollama](https://tak-bro.github.io/aicommit2/providers/ollama/): Ollama runs locally — no API key needed. Make sure Ollama is running.
+- [OpenAI](https://tak-bro.github.io/aicommit2/providers/openai/): The OpenAI API key. You can retrieve it from OpenAI API Keys page.
+- [OpenRouter](https://tak-bro.github.io/aicommit2/providers/openrouter/): OpenRouter supports many upstream models. Keep openrouter/auto, choose a specific model slug, or set free to race JSON-capable free models.
+- [Perplexity](https://tak-bro.github.io/aicommit2/providers/perplexity/): The Perplexity API key. If you don't have one, please sign up and get the API key in Perplexity
+
+## CLI reference
+
+- [aicommit2](https://tak-bro.github.io/aicommit2/reference/cli/aicommit2/): A Reactive CLI that generates commit messages for Git and Jujutsu with various AI.
+- [aicommit2 config add](https://tak-bro.github.io/aicommit2/reference/cli/config-add/): Add new model to existing configuration. Only Ollama.model can be added.
+- [aicommit2 config del](https://tak-bro.github.io/aicommit2/reference/cli/config-del/): Delete a configuration setting or section.
+- [aicommit2 config get](https://tak-bro.github.io/aicommit2/reference/cli/config-get/): Retrieve configuration values for specified AI provider.
+- [aicommit2 config list](https://tak-bro.github.io/aicommit2/reference/cli/config-list/): Display all configuration keys and their values.
+- [aicommit2 config path](https://tak-bro.github.io/aicommit2/reference/cli/config-path/): Display the path of the loaded configuration file.
+- [aicommit2 config set](https://tak-bro.github.io/aicommit2/reference/cli/config-set/): Set configuration values. Multiple key-value pairs can be set at once.
+- [aicommit2 config validate](https://tak-bro.github.io/aicommit2/reference/cli/config-validate/): Check the configuration file for ignored sections, unknown options and invalid values.
+- [aicommit2 config](https://tak-bro.github.io/aicommit2/reference/cli/config/): Manage configuration settings.
+- [aicommit2 doctor](https://tak-bro.github.io/aicommit2/reference/cli/doctor/): Check health status of configured AI providers.
+- [aicommit2 github-login](https://tak-bro.github.io/aicommit2/reference/cli/github-login/): Login to GitHub and setup access to GitHub Models.
+- [aicommit2 hook](https://tak-bro.github.io/aicommit2/reference/cli/hook/): Install or uninstall the Git prepare-commit-msg hook.
+- [aicommit2 log](https://tak-bro.github.io/aicommit2/reference/cli/log/): Manage log files generated by the application.
+- [aicommit2 rewrite](https://tak-bro.github.io/aicommit2/reference/cli/rewrite/): Rewrite the commit message of a commit using AI (defaults to HEAD).
+- [aicommit2 setup](https://tak-bro.github.io/aicommit2/reference/cli/setup/): Interactive setup wizard for configuring AI providers, or set up integrations.
+- [aicommit2 stats](https://tak-bro.github.io/aicommit2/reference/cli/stats/): View AI request statistics and performance metrics.
+- [Configuration keys](https://tak-bro.github.io/aicommit2/reference/config/): Every key aicommit2 reads from its INI config file, taken from the config parsers in the source. A default is what aicommit2 uses when the key is not set.
+
+## More
+
+- [General Settings](https://tak-bro.github.io/aicommit2/settings/): The following settings can be applied to most models, but support may vary. Please check the documentation for each specific model to confirm which settings ar…
+
+## Optional
+
+- [Every page in one file](https://tak-bro.github.io/aicommit2/llms-full.txt): the full text of all pages above
