@@ -45,7 +45,7 @@ Please check the documentation for each specific model to confirm which settings
 > aicommit2 config set GEMINI.includeBody=true
 > ```
 
-> **Project config:** a repository can set most of these settings in `.aicommit2/config.ini`, layered over the global config. Keys, endpoints and settings that could turn a provider on are ignored there. See [Project Configuration](../README.md#project-configuration).
+> **Project config:** a repository can set most of these settings in `.aicommit2/config.ini`, layered over the global config. Keys, endpoints and settings that could turn a provider on are ignored there. See [Project Configuration](guide/project-config.md#how-do-i-configure-aicommit2-for-one-repository).
 
 ## Detailed Settings
 
@@ -74,7 +74,7 @@ aicommit2 config set systemPrompt="Generate git commit message."
 ### systemPromptPath
 
 - Allow users to specify a custom file path for their own system prompt template
-- Please see [Custom Prompt Template](../README.md#custom-prompt-template)
+- Please see [Custom Prompt Template](guide/custom-prompt.md#how-do-i-use-my-own-prompt-with-aicommit2)
 - **Note**: Paths can be absolute or relative to the configuration file location.
 
 ```bash
@@ -151,7 +151,7 @@ aicommit2 config set generate=2
 
 Default: `true`
 
-This boolean option controls whether the application generates log files. When enabled, both the general application logs and the AI request/response logs are written to their respective paths. For a detailed explanation of all logging settings, including how to enable/disable logging and manage log files, please refer to the main [Logging](../README.md#logging) section.
+This boolean option controls whether the application generates log files. When enabled, both the general application logs and the AI request/response logs are written to their respective paths. For a detailed explanation of all logging settings, including how to enable/disable logging and manage log files, please refer to the main [Logging](guide/logging.md#where-does-aicommit2-write-its-logs) section.
 
 - **Log File Example**:
   ![log-path](https://github.com/tak-bro/aicommit2/blob/main/img/log_path.png?raw=true)

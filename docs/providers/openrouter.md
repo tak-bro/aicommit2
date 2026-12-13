@@ -26,8 +26,8 @@ aicommit2
 
 **Before configuring, please review:**
 
-- [Configuration Guide](../../README.md#configuration) - How to configure providers
-- [General Settings](../../README.md#general-settings) - Common settings applicable to all providers
+- [Configuration Guide](../guide/configuration.md#how-do-i-configure-aicommit2) - How to configure providers
+- [General Settings](../guide/configuration.md#general-settings) - Common settings applicable to all providers
 
 ## Example Configuration
 
