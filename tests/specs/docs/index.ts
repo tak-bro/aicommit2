@@ -4,4 +4,5 @@ import { describe } from 'manten';
 describe('aicommit2', ({ runTestSuite }) => {
     runTestSuite(import('./generate.js'));
     runTestSuite(import('./site.js'));
+    runTestSuite(import('./checks.js'));
 });
