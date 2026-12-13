@@ -4,6 +4,44 @@
 
 ---
 
+Source: https://tak-bro.github.io/aicommit2/
+
+# aicommit2
+
+aicommit2 writes your commit messages with AI. It reads the staged diff of a Git, Jujutsu or YADM repository, asks every AI provider you configure at the same time, and lets you pick the message you like.
+
+## What is aicommit2?
+
+A command-line tool that turns a staged diff into a commit message. It supports cloud providers such as OpenAI, Anthropic Claude, Google Gemini, Mistral and Groq, local models through Ollama, and any OpenAI-compatible API. See the [provider list](providers/openai.md) and the [CLI reference](reference/cli/aicommit2.md).
+
+## How do I install aicommit2?
+
+```sh
+brew install aicommit2
+# or
+npm install -g aicommit2
+```
+
+## How do I generate a commit message with aicommit2?
+
+Set up a provider once, stage your changes, then run aicommit2:
+
+```sh
+aicommit2 setup
+git add <files>
+aicommit2
+```
+
+## Does aicommit2 work with Jujutsu and YADM?
+
+Yes. aicommit2 detects Jujutsu, Git and YADM repositories on its own. Force one with `--jj`, `--git` or `--yadm`.
+
+## Where are all the settings?
+
+Every config key and its default is in the [configuration reference](reference/config.md). Settings shared by all providers are explained in [General Settings](settings.md).
+
+---
+
 Source: https://tak-bro.github.io/aicommit2/providers/anthropic/
 
 # <a href="https://console.anthropic.com/" target="_blank">Anthropic</a>
@@ -808,7 +846,7 @@ Source: https://tak-bro.github.io/aicommit2/providers/compatible/
 - [Configuration Guide](../../README.md#configuration) - How to configure providers
 - [General Settings](../../README.md#general-settings) - Common settings applicable to all providers
 
-## Configuration
+## How do I use an OpenAI-compatible API with aicommit2?
 
 You can configure any OpenAI API-compatible service by adding a configuration section with the `compatible=true` option. This allows you to use services that implement the OpenAI API specification.
 
@@ -3907,7 +3945,7 @@ Source: https://tak-bro.github.io/aicommit2/settings/
 The following settings can be applied to most models, but support may vary.
 Please check the documentation for each specific model to confirm which settings are supported.
 
-## Settings Reference
+## Which settings apply to every provider?
 
 | Setting                | Description                                                         | Default      |
 | ---------------------- | ------------------------------------------------------------------- | ------------ |

@@ -47,6 +47,7 @@ Install with `npm install -g aicommit2` or `brew install aicommit2`, then run `a
 
 ## More
 
+- [aicommit2](https://tak-bro.github.io/aicommit2/): aicommit2 writes your commit messages with AI. It reads the staged diff of a Git, Jujutsu or YADM repository, asks every AI provider you configure at the same…
 - [General Settings](https://tak-bro.github.io/aicommit2/settings/): The following settings can be applied to most models, but support may vary. Please check the documentation for each specific model to confirm which settings ar…
 
 ## Optional

@@ -24,4 +24,5 @@ describe('aicommit2', ({ runTestSuite }) => {
     runTestSuite(import('./specs/doctor.js'));
     runTestSuite(import('./specs/stats.js'));
     runTestSuite(import('./specs/docs/generate.js'));
+    runTestSuite(import('./specs/docs/site.js'));
 });

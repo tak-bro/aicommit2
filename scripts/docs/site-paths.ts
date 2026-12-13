@@ -41,3 +41,15 @@ export const docDescription = (markdown: string, maxLength = 160): string => {
     const text = prose ? stripInline(prose.replace(/\s+/g, ' ')) : '';
     return text.length > maxLength ? `${text.slice(0, maxLength - 1).trimEnd()}…` : text;
 };
+
+/** GitHub's heading anchor: lower case, punctuation and emoji dropped, each space becomes a hyphen */
+export const githubSlug = (heading: string): string =>
+    heading
+        .replace(/<[^>]+>/g, '')
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/[`*]/g, '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+        .replace(/\s/g, '-');
