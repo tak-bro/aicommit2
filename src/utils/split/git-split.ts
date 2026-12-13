@@ -20,7 +20,7 @@ interface SplitState {
     readonly tree: string;
     /** Index tree holding only the pending group: what an interrupted commit leaves */
     readonly groupTree: string;
-    readonly groups: ReadonlyArray<{ readonly message: string; readonly patch: string }>;
+    readonly groups: readonly SplitGroup[];
 }
 
 export type SplitOutcome =

@@ -111,20 +111,39 @@ const confirmMessages = async (messages: string[], describe: (current: readonly 
     }
 };
 
-const report = (outcome: SplitOutcome): void => {
-    if (outcome.ok) {
-        consoleManager.printSuccess(`Created ${outcome.commits.length} ${outcome.commits.length === 1 ? 'commit' : 'commits'}.`);
+/** -e edits every message, then the y/n/e question unless -y; null when the user cancels */
+const reviewMessages = async (
+    messages: readonly string[],
+    { edit, confirm }: Pick<SplitFlags, 'edit' | 'confirm'>,
+    describe: (current: readonly string[]) => string
+): Promise<string[] | null> => {
+    const edited = edit ? await editMessages(messages) : [...messages];
+    return confirm ? edited : confirmMessages(edited, describe);
+};
+
+/** "Created N commits", or the stop: which group, why, and what the user has now (detail) */
+const reportSplit = (made: number, stop?: { readonly message: string; readonly reason: string; readonly detail: string }): void => {
+    if (!stop) {
+        consoleManager.printSuccess(`Created ${made} ${made === 1 ? 'commit' : 'commits'}.`);
         return;
     }
-    const total = outcome.commits.length + outcome.remaining;
-    throw new KnownError(
-        [
-            `Stopped at "${subjectOf(outcome.failedMessage)}": ${outcome.reason}.`,
-            `Committed ${outcome.commits.length} of ${total}; the other ${outcome.remaining} stay staged.`,
-            'Fix the problem, then run "aicommit2 split --continue", or "aicommit2 split --abort" to stop here.',
-        ].join('\n')
-    );
+    throw new KnownError([`Stopped at "${subjectOf(stop.message)}": ${stop.reason}.`, stop.detail].join('\n'));
 };
+
+const report = (outcome: SplitOutcome): void =>
+    reportSplit(
+        outcome.commits.length,
+        outcome.ok
+            ? undefined
+            : {
+                  message: outcome.failedMessage,
+                  reason: outcome.reason,
+                  detail: [
+                      `Committed ${outcome.commits.length} of ${outcome.commits.length + outcome.remaining}; the other ${outcome.remaining} stay staged.`,
+                      'Fix the problem, then run "aicommit2 split --continue", or "aicommit2 split --abort" to stop here.',
+                  ].join('\n'),
+              }
+    );
 
 const progress = (index: number, total: number, message: string): void =>
     consoleManager.printInfo(`[${index + 1}/${total}] ${subjectOf(message)}`);
@@ -148,18 +167,17 @@ const asKnown = async <T>(work: Promise<T>, root: string): Promise<T> => {
     }
 };
 
-const reportJj = (outcome: JjSplitOutcome, total: number): void => {
-    if (outcome.ok) {
-        consoleManager.printSuccess(`Created ${outcome.commits} ${outcome.commits === 1 ? 'commit' : 'commits'}.`);
-        return;
-    }
-    throw new KnownError(
-        [
-            `Stopped at "${subjectOf(outcome.failedMessage)}": ${outcome.reason}.`,
-            `Split off ${outcome.commits} of ${total}; the rest stay in the working-copy commit (@).`,
-        ].join('\n')
+const reportJj = (outcome: JjSplitOutcome, total: number): void =>
+    reportSplit(
+        outcome.commits,
+        outcome.ok
+            ? undefined
+            : {
+                  message: outcome.failedMessage,
+                  reason: outcome.reason,
+                  detail: `Split off ${outcome.commits} of ${total}; the rest stay in the working-copy commit (@).`,
+              }
     );
-};
 
 /** What differs between Git and jj: where the units come from and how a group becomes a commit */
 interface SplitBackend {
@@ -216,26 +234,20 @@ const continueSplit = async ({ confirm, edit }: SplitFlags, root: string): Promi
     if (!pending) {
         throw new KnownError('No stopped split to continue.');
     }
-    let messages = pending.map(group => group.message);
+    const messages = pending.map(group => group.message);
     // The last group landed before an interrupt: only the saved plan is left to clear
     if (messages.length === 0) {
         report(await asKnown(continueGitSplit({ cwd: root, onGroup: progress }), root));
         return;
     }
-    if (edit) {
-        messages = await editMessages(messages);
+    const reviewed = await reviewMessages(messages, { edit, confirm }, current =>
+        current.map((message, index) => `${index + 1}. ${subjectOf(message)}`).join('\n')
+    );
+    if (!reviewed) {
+        consoleManager.printCancelledCommit();
+        return;
     }
-    if (!confirm) {
-        const confirmed = await confirmMessages(messages, current =>
-            current.map((message, index) => `${index + 1}. ${subjectOf(message)}`).join('\n')
-        );
-        if (!confirmed) {
-            consoleManager.printCancelledCommit();
-            return;
-        }
-        messages = confirmed;
-    }
-    report(await asKnown(continueGitSplit({ cwd: root, onGroup: progress }, messages), root));
+    report(await asKnown(continueGitSplit({ cwd: root, onGroup: progress }, reviewed), root));
 };
 
 const startSplit = async (flags: SplitFlags, pipedDryRun: boolean, root: string, backend: SplitBackend): Promise<void> => {
@@ -277,35 +289,29 @@ const startSplit = async (flags: SplitFlags, pipedDryRun: boolean, root: string,
         throw new KnownError('No usable split plan was generated.');
     }
 
+    const note = backend.note();
     if (flags.dryRun) {
-        const note = backend.note();
         process.stdout.write(`${describePlan(plan, units)}${note ? `\n${note}` : ''}\n`);
         return;
     }
 
-    let messages = plan.groups.map(group => group.message);
-    if (flags.edit) {
-        messages = await editMessages(messages);
-    }
-    if (!flags.confirm) {
-        const note = backend.note();
-        const confirmed = await confirmMessages(messages, current => {
+    const messages = await reviewMessages(
+        plan.groups.map(group => group.message),
+        flags,
+        current => {
             const shown = describePlan(
                 { ...plan, groups: plan.groups.map((group, index) => ({ ...group, message: current[index] })) },
                 units
             );
             return note ? `${shown}\n${note}` : shown;
-        });
-        if (!confirmed) {
-            consoleManager.printCancelledCommit();
-            return;
         }
-        messages = confirmed;
+    );
+    if (!messages) {
+        consoleManager.printCancelledCommit();
+        return;
     }
-
-    const commitNote = backend.note();
-    if (flags.confirm && commitNote) {
-        consoleManager.printInfo(commitNote);
+    if (flags.confirm && note) {
+        consoleManager.printInfo(note);
     }
     await backend.commit(
         plan.groups.map((group, index) => {

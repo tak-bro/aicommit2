@@ -27,7 +27,9 @@ export const readJjUnits = async (cwd?: string): Promise<SplitUnit[]> => {
     const { stdout } = await execa('jj', ['diff', '--git', '--color', 'never'], { cwd, encoding: 'buffer', stripFinalNewline: false });
     const byPath = new Map<string, SplitUnit[]>();
     for (const unit of parseStagedPatch(Buffer.from(stdout).toString('latin1'))) {
-        byPath.set(unit.path, [...(byPath.get(unit.path) ?? []), unit]);
+        const parts = byPath.get(unit.path) ?? [];
+        parts.push(unit);
+        byPath.set(unit.path, parts);
     }
     return [...byPath.entries()].map(([path, parts], index) => ({
         id: `U${index + 1}`,

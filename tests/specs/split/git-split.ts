@@ -5,17 +5,9 @@ import path from 'node:path';
 import { execa } from 'execa';
 import { expect, testSuite } from 'manten';
 
+import { edit, lines } from './fixtures.js';
 import { abortGitSplit, continueGitSplit, pendingSplit, runGitSplit, statePath } from '../../../src/utils/split/git-split.js';
 import { SplitUnit, buildPatch, parseStagedPatch, readStagedPatch } from '../../../src/utils/split/hunks.js';
-
-const lines = (count: number, tag: string): string =>
-    Array.from({ length: count }, (_, index) => `${tag} line ${index + 1}`).join('\n') + '\n';
-
-const edit = (text: string, at: number[], tag: string): string =>
-    text
-        .split('\n')
-        .map((line, index) => (at.includes(index) ? `${line} ${tag}` : line))
-        .join('\n');
 
 interface Repo {
     dir: string;

@@ -4,19 +4,11 @@ import path from 'node:path';
 
 import { execa, execaNode } from 'execa';
 
+import { edit, lines } from './fixtures.js';
 import { MockServer, mockProvidersConfig, startMockServer } from './mock-server.js';
 import { SplitUnit, parseStagedPatch, readStagedPatch } from '../../../src/utils/split/hunks.js';
 
 const CLI = path.resolve('dist/cli.mjs');
-
-const lines = (count: number, tag: string): string =>
-    Array.from({ length: count }, (_, index) => `${tag} line ${index + 1}`).join('\n') + '\n';
-
-const edit = (text: string, at: number[], tag: string): string =>
-    text
-        .split('\n')
-        .map((line, index) => (at.includes(index) ? `${line} ${tag}` : line))
-        .join('\n');
 
 export interface RunResult {
     readonly exitCode: number | undefined;

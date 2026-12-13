@@ -1,5 +1,6 @@
 import { expect, testSuite } from 'manten';
 
+import { seeded } from './fixtures.js';
 import { DEFAULT_PROMPT_OPTIONS, splitPlanPrompt } from '../../../src/utils/prompt.js';
 import { SplitUnit } from '../../../src/utils/split/hunks.js';
 import { FALLBACK_MESSAGE, renderUnits, validatePlan } from '../../../src/utils/split/plan.js';
@@ -17,17 +18,6 @@ const unit = (index: number, extra: Partial<SplitUnit> = {}): SplitUnit => ({
 const UNITS = Array.from({ length: 6 }, (_, index) => unit(index));
 
 const answer = (groups: unknown): string => JSON.stringify({ groups });
-
-// Deterministic pseudo-random numbers so a failing plan can be replayed
-const seeded = (seed: number): (() => number) => {
-    let state = seed;
-    return () => {
-        state = (state + 0x6d2b79f5) | 0;
-        let t = Math.imul(state ^ (state >>> 15), 1 | state);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-};
 
 export default testSuite(({ describe }) => {
     describe('split plans', ({ test }) => {

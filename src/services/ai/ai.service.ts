@@ -251,21 +251,13 @@ export abstract class AIService {
         candidates.sort((left, right) => left.startIndex - right.startIndex);
 
         for (const candidate of candidates) {
-            const result = this.extractBalancedJson(response, candidate.startIndex, candidate.openChar, candidate.closeChar);
+            const result = extractBalancedJson(response, candidate.startIndex, candidate.openChar, candidate.closeChar);
             if (result && safeJsonParse(result).ok) {
                 return result;
             }
         }
 
         return null;
-    }
-
-    /**
-     * Extracts balanced JSON by matching opening and closing brackets.
-     * Handles nested structures, strings with escaped quotes, and special characters.
-     */
-    protected extractBalancedJson(text: string, startIndex: number, openChar: string, closeChar: string): string | null {
-        return extractBalancedJson(text, startIndex, openChar, closeChar);
     }
 
     /**
@@ -277,7 +269,7 @@ export abstract class AIService {
     private extractJsonObjectFromResponse = (response: string): string | null => {
         const startIndex = response.indexOf('{');
         if (startIndex !== -1) {
-            return this.extractBalancedJson(response, startIndex, '{', '}');
+            return extractBalancedJson(response, startIndex, '{', '}');
         }
         return null;
     };
