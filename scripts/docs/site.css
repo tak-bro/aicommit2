@@ -54,6 +54,7 @@ header nav {
 header nav a {
     display: inline-flex;
     align-items: center;
+    min-height: 2.5rem;
 }
 
 @media (max-width: 40rem) {
@@ -82,7 +83,7 @@ header nav a {
 
 .brand {
     font-weight: 700;
-    font-size: 1.15rem;
+    font-size: 1.25rem;
 }
 
 a {
@@ -143,8 +144,9 @@ h6 {
 }
 
 /* Prose keeps a readable measure; code blocks and tables use the full column */
+/* ch is the width of "0", wider than the average glyph, so 60ch lands near 75 characters */
 main > :is(p, ul, ol, blockquote) {
-    max-width: 70ch;
+    max-width: 60ch;
 }
 
 p,
