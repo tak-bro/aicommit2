@@ -23,13 +23,13 @@
         {
           packages.default = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
             pname = "aicommit2";
-            version = "v2.17.0";
+            version = "v2.17.1";
             src = self;
 
             pnpmDeps = pkgs.pnpm.fetchDeps {
               inherit (finalAttrs) pname version src;
               fetcherVersion = 3;
-              hash = "sha256-oemBe947Rq6toX7t+ukWzohwqBzbYqHlSSet3yoGBmY=";
+              hash = "sha256-l1CYSiQQyqYouv2LWYSTEYvHC9dXawePckxTRjaAZuU=";
             };
 
             nativeBuildInputs = [
