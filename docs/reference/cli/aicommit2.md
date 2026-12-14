@@ -37,59 +37,59 @@ aicommit2 <command>
 | Flag | Default | Description |
 |---|---|---|
 | `-g, --generate <number>` | `1` | Number of messages to generate (Warning: generating multiple costs more) |
-| `-i, --include-body` | | Force include commit body in all generated messages |
+| `-i, --include-body` | - | Force include commit body in all generated messages |
 | `-l, --locale <string>` | `en` | Locale to use for the generated commit messages |
-| `-p, --prompt <string>` | | Custom prompt to let users fine-tune provided prompt |
+| `-p, --prompt <string>` | - | Custom prompt to let users fine-tune provided prompt |
 | `-t, --type <string>` | `conventional` | Type of commit message to generate |
 
 ### Behavior
 
 | Flag | Default | Description |
 |---|---|---|
-| `-A, --add-all` | | Stage all changes, including untracked files, like git add -A (Git only) |
-| `-a, --all` | | Automatically stage changes in tracked files for the commit |
-| `-s, --auto-select` | | Automatically select the first successfully generated message (skips the picker and the final confirmation) |
-| `-c, --clipboard` | | Copy the selected message to the clipboard |
+| `-A, --add-all` | - | Stage all changes, including untracked files, like git add -A (Git only) |
+| `-a, --all` | - | Automatically stage changes in tracked files for the commit |
+| `-s, --auto-select` | - | Automatically select the first successfully generated message (skips the picker and the final confirmation) |
+| `-c, --clipboard` | - | Copy the selected message to the clipboard |
 | `-y, --confirm` | `false` | Skip confirmation when committing after message generation |
-| `-d, --dry-run` | | Generate commit message without committing (output only) |
-| `-e, --edit` | | Open the AI-generated commit message in your default editor |
-| `-o, --output <string>` | | Output format for non-interactive mode (json). For LazyGit integration |
+| `-d, --dry-run` | - | Generate commit message without committing (output only) |
+| `-e, --edit` | - | Open the AI-generated commit message in your default editor |
+| `-o, --output <string>` | - | Output format for non-interactive mode (json). For LazyGit integration |
 
 ### VCS selection
 
 | Flag | Default | Description |
 |---|---|---|
-| `--git` | | Force use Git (overrides auto-detection) |
-| `--jj` | | Force use Jujutsu (overrides auto-detection) |
+| `--git` | - | Force use Git (overrides auto-detection) |
+| `--jj` | - | Force use Jujutsu (overrides auto-detection) |
 | `--jj-auto-new` | `false, only describe` | Run jj new after jj describe |
-| `--yadm` | | Force use YADM (overrides auto-detection) |
+| `--yadm` | - | Force use YADM (overrides auto-detection) |
 
 ### Hook integration
 
 | Flag | Default | Description |
 |---|---|---|
-| `--hook-mode` | | Run in git hook mode, allowing chaining with other hooks |
-| `--pre-commit` | | Run in pre-commit Framework, allowing chaining with other hooks |
-| `--watch-commit` | | |
+| `--hook-mode` | - | Run in git hook mode, allowing chaining with other hooks |
+| `--pre-commit` | - | Run in pre-commit Framework, allowing chaining with other hooks |
+| `--watch-commit` | - | |
 
 ### Formatting
 
 | Flag | Default | Description |
 |---|---|---|
-| `--disable-lowercase` | | Disable automatic lowercase conversion of commit messages |
-| `-x, --exclude <string>` | | Files to exclude from AI analysis (they are still staged and committed) |
+| `--disable-lowercase` | - | Disable automatic lowercase conversion of commit messages |
+| `-x, --exclude <string>` | - | Files to exclude from AI analysis (they are still staged and committed) |
 
 ### Debug
 
 | Flag | Default | Description |
 |---|---|---|
-| `-v, --verbose` | | Enable verbose logging for this run |
+| `-v, --verbose` | - | Enable verbose logging for this run |
 
 ### Other
 
 | Flag | Default | Description |
 |---|---|---|
-| `-h, --help` | | Show help |
+| `-h, --help` | - | Show help |
 | `--include-generated` | `false, only their names are sent; lockfiles stay name-only` | Send generated-file diffs too |
-| `--retry` | | Commit the message a failed commit saved, without generating a new one |
-| `--version` | | Show version |
+| `--retry` | - | Commit the message a failed commit saved, without generating a new one |
+| `--version` | - | Show version |

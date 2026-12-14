@@ -20,18 +20,18 @@ aicommit2 rewrite [flags...] [commit-hash]
 
 | Flag | Default | Description |
 |---|---|---|
-| `-s, --auto-select` | | Automatically select the first successfully generated message (skips the picker and the final confirmation) |
+| `-s, --auto-select` | - | Automatically select the first successfully generated message (skips the picker and the final confirmation) |
 | `-y, --confirm` | `false` | Skip confirmation when rewriting after message generation |
-| `--disable-lowercase` | | Disable automatic lowercase conversion of commit messages |
-| `-d, --dry-run` | | Generate commit message without rewriting (output only) |
-| `-e, --edit` | | Open the AI-generated commit message in your default editor |
+| `--disable-lowercase` | - | Disable automatic lowercase conversion of commit messages |
+| `-d, --dry-run` | - | Generate commit message without rewriting (output only) |
+| `-e, --edit` | - | Open the AI-generated commit message in your default editor |
 | `-g, --generate <number>` | `1` | Number of messages to generate (Warning: generating multiple costs more) |
-| `-h, --help` | | Show help |
-| `-i, --include-body` | | Force include commit body in all generated messages |
+| `-h, --help` | - | Show help |
+| `-i, --include-body` | - | Force include commit body in all generated messages |
 | `-l, --locale <string>` | `en` | Locale to use for the generated commit messages |
-| `-p, --prompt <string>` | | Custom prompt to let users fine-tune provided prompt |
+| `-p, --prompt <string>` | - | Custom prompt to let users fine-tune provided prompt |
 | `-t, --type <string>` | `conventional` | Type of commit message to generate |
-| `-v, --verbose` | | Enable verbose logging for this run |
+| `-v, --verbose` | - | Enable verbose logging for this run |
 
 ## Examples
 

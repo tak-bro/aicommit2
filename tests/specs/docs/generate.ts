@@ -89,7 +89,7 @@ export default testSuite(({ describe }) => {
             expect(md).toMatch('| `-g, --generate <number>` | `1` | Number of messages |');
             expect(md).toMatch('### Behavior');
             expect(md).toMatch('| `-y, --confirm` | `false` | Skip confirmation \\| fast |');
-            expect(md).toMatch('| `--watch-commit` | | |');
+            expect(md).toMatch('| `--watch-commit` | - | |');
             expect(md).toMatch('## Examples\n\n```sh\naicommit2 rewrite -g 3\n```');
             expect(renderHelp('help for x', [])).toBe('```text\nhelp for x\n```');
         });

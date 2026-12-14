@@ -33,7 +33,7 @@ config <command>
 
 | Flag | Default | Description |
 |---|---|---|
-| `-h, --help` | | Show help |
+| `-h, --help` | - | Show help |
 
 ## Examples
 

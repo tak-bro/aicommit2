@@ -21,7 +21,7 @@ aicommit2 stats [flags...] [action]
 | Flag | Default | Description |
 |---|---|---|
 | `-d, --days <number>` | `30) (default: 30` | Number of days to include in statistics |
-| `-h, --help` | | Show help |
+| `-h, --help` | - | Show help |
 
 ## Examples
 

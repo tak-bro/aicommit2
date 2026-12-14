@@ -20,8 +20,8 @@ aicommit2 github-login [flags...]
 
 | Flag | Default | Description |
 |---|---|---|
-| `-h, --help` | | Show help |
-| `-t, --token <string>` | | Manually provide a GitHub token for authentication |
+| `-h, --help` | - | Show help |
+| `-t, --token <string>` | - | Manually provide a GitHub token for authentication |
 
 ## Examples
 

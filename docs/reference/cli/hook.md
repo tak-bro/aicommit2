@@ -20,7 +20,7 @@ aicommit2 hook [flags...] <install/uninstall>
 
 | Flag | Default | Description |
 |---|---|---|
-| `-h, --help` | | Show help |
+| `-h, --help` | - | Show help |
 
 ## Examples
 

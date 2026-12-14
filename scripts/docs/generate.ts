@@ -117,7 +117,8 @@ const flagRow = (line: string): string | undefined => {
     const [, flag, rest = ''] = match;
     const withDefault = rest.match(/^(.*?)\s*\(default: (.*)\)$/);
     const description = cell((withDefault ? withDefault[1] : rest).trim());
-    const defaultValue = withDefault ? `\`${withDefault[2]}\`` : '';
+    // "-" for no default, as the hand-written settings tables write it
+    const defaultValue = withDefault ? `\`${withDefault[2]}\`` : '-';
     return ['', `\`${flag.trim()}\``, defaultValue, description, ''].join(' | ').trim().replace(/ {2}/g, ' ');
 };
 

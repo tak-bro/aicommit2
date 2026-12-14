@@ -20,8 +20,8 @@ aicommit2 setup [flags...] [integration]
 
 | Flag | Default | Description |
 |---|---|---|
-| `--force` | | Overwrite an existing aicommit2 integration |
-| `-h, --help` | | Show help |
+| `--force` | - | Overwrite an existing aicommit2 integration |
+| `-h, --help` | - | Show help |
 | `--key <string>` | `c for simple, C for fzf` | lazygit keybinding for the custom command |
 | `--mode <string>` | `"simple"` | Integration mode for lazygit setup (simple\|fzf) |
 

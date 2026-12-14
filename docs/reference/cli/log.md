@@ -20,7 +20,7 @@ aicommit2 log [flags...] <action>
 
 | Flag | Default | Description |
 |---|---|---|
-| `-h, --help` | | Show help |
+| `-h, --help` | - | Show help |
 
 ## Examples
 
