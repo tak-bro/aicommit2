@@ -59,11 +59,11 @@ aicommit2 config set COHERE.key="your-api-key" \
 
 ## Configuration
 
-#### COHERE.key
+### COHERE.key
 
 The Cohere API key. If you don't have one, please sign up and get the API key in [Cohere Dashboard](https://dashboard.cohere.com/).
 
-#### COHERE.model
+### COHERE.model
 
 Default: `command-a-03-2025`
 

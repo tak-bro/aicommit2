@@ -104,7 +104,7 @@ aicommit2 config set OPENROUTER.key="your-api-key" \
 
 ## Configuration
 
-#### OPENROUTER.key
+### OPENROUTER.key
 
 Your OpenRouter API key. You can retrieve it from the OpenRouter dashboard.
 
@@ -112,7 +112,7 @@ Your OpenRouter API key. You can retrieve it from the OpenRouter dashboard.
 aicommit2 config set OPENROUTER.key="your api key"
 ```
 
-#### OPENROUTER.model
+### OPENROUTER.model
 
 Default: `openrouter/auto`
 
@@ -128,7 +128,7 @@ Or set the keyword `free` to race free models instead of calling one (see below)
 aicommit2 config set OPENROUTER.model="anthropic/claude"
 ```
 
-##### `model=free` (race free models, opt-in)
+#### `model=free` (race free models, opt-in)
 
 With `free` (case-insensitive), aicommit2:
 
@@ -159,7 +159,7 @@ Notes:
 - If every candidate fails, the error lists the failure reason per model.
 - If a specific model does not support `response_format`, JSON output cannot be enforced by the API and the raw model response is included in the error message to make the cause obvious.
 
-#### OPENROUTER.url
+### OPENROUTER.url
 
 Default: `https://openrouter.ai`
 
@@ -169,7 +169,7 @@ The service base URL.
 aicommit2 config set OPENROUTER.url="https://openrouter.ai"
 ```
 
-#### OPENROUTER.path
+### OPENROUTER.path
 
 Default: `/api/v1/chat/completions`
 

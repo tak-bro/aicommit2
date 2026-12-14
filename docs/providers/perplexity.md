@@ -59,11 +59,11 @@ aicommit2 config set PERPLEXITY.key="your-api-key" \
 
 ## Configuration
 
-#### PERPLEXITY.key
+### PERPLEXITY.key
 
 The Perplexity API key. If you don't have one, please sign up and get the API key in [Perplexity](https://docs.perplexity.ai/)
 
-#### PERPLEXITY.model
+### PERPLEXITY.model
 
 Default: `sonar`
 

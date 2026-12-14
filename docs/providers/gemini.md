@@ -59,7 +59,7 @@ aicommit2 config set GEMINI.key="your-api-key" \
 
 ## Configuration
 
-#### GEMINI.key
+### GEMINI.key
 
 The Gemini API key. If you don't have one, create a key in [Google AI Studio](https://aistudio.google.com/app/apikey).
 
@@ -67,7 +67,7 @@ The Gemini API key. If you don't have one, create a key in [Google AI Studio](ht
 aicommit2 config set GEMINI.key="your api key"
 ```
 
-#### GEMINI.model
+### GEMINI.model
 
 Default: `gemini-3-flash-preview`
 
@@ -85,7 +85,7 @@ For the most up-to-date list of available models, please check [Google AI Studio
 aicommit2 config set GEMINI.model="gemini-3-flash-preview"
 ```
 
-#### Unsupported Options
+### Unsupported Options
 
 Gemini does not support the following options in General Settings.
 

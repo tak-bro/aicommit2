@@ -59,11 +59,11 @@ aicommit2 config set GROQ.key="your-api-key" \
 
 ## Configuration
 
-#### GROQ.key
+### GROQ.key
 
 The Groq API key. If you don't have one, please sign up and get the API key in [Groq Console](https://console.groq.com).
 
-#### GROQ.model
+### GROQ.model
 
 Default: `llama-3.3-70b-versatile`
 

@@ -59,11 +59,11 @@ aicommit2 config set ANTHROPIC.key="your-api-key" \
 
 ## Configuration
 
-#### ANTHROPIC.key
+### ANTHROPIC.key
 
 The Anthropic API key. To get started with Anthropic Claude, request access to their API at [anthropic.com/earlyaccess](https://www.anthropic.com/earlyaccess).
 
-#### ANTHROPIC.model
+### ANTHROPIC.model
 
 Default: `claude-3-5-haiku-20241022`
 
