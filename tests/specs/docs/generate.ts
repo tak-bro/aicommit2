@@ -94,6 +94,13 @@ export default testSuite(({ describe }) => {
             expect(renderHelp('help for x', [])).toBe('```text\nhelp for x\n```');
         });
 
+        test('a provider page opens with its setup command, quoted for the shell', async () => {
+            const docs = await renderDocs(root, fakeHelp);
+            const page = docs.get(providerDocPath('OPENAI')) ?? '';
+            expect(page).toMatch('aicommit2 config set OPENAI.key="<your key>"');
+            expect(page.indexOf('## How do I use')).toBeLessThan(page.indexOf('| Fact | Value |'));
+        });
+
         test('environment values never reach the rendered docs', async () => {
             const clean = await renderDocs(root, fakeHelp);
             const canaries = {

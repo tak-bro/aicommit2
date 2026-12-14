@@ -309,7 +309,8 @@ const authLabel = (service: string, info: ProviderInfo | undefined): string | un
 
 const setupCommands = (service: string, info: ProviderInfo | undefined): string[] => {
     if (info?.authType === 'api-key') {
-        return [`aicommit2 config set ${service}.key=<your key>`];
+        // Quoted: an unquoted <your key> is read by the shell as a redirect
+        return [`aicommit2 config set ${service}.key="<your key>"`];
     }
     // A configured model is what turns a subscription-CLI provider on (src/utils/config.ts, issue #254)
     if (isSubscriptionCli(service) || info?.authType === 'none') {
@@ -333,13 +334,10 @@ export const renderFacts = (service: string, guideTitle?: string): string => {
         ...(info?.defaultModel ? [`| Default model | \`${info.defaultModel}\` |`] : []),
         `| Config keys | ${keys} |`,
     ];
+    // The setup command comes first; the facts sit under their own H2 so they stay out of the FAQ answer
     return [
         FACTS_START,
         GENERATED_NOTE,
-        '',
-        '| Fact | Value |',
-        '|---|---|',
-        ...rows,
         '',
         `## How do I use ${name} with aicommit2?`,
         '',
@@ -349,6 +347,12 @@ export const renderFacts = (service: string, guideTitle?: string): string => {
         'git add <files>',
         'aicommit2',
         '```',
+        '',
+        `## ${name} at a glance`,
+        '',
+        '| Fact | Value |',
+        '|---|---|',
+        ...rows,
         FACTS_END,
     ].join('\n');
 };
