@@ -50,7 +50,8 @@ export default testSuite(({ describe }) => {
                 { source: 'docs/x.md', route: 'x/', markdown: '# X\n\n## Config keys\n\n| a | b |\n|---|---|\n| 1 | 2 |\n' },
                 routes
             );
-            expect(html).toMatch('<div class="table-scroll" role="region" tabindex="0" aria-label="Config keys"><table>');
+            expect(html).toMatch('<div class="table-scroll" role="region" tabindex="0" aria-label="Config keys"><table role="table">');
+            expect(html).toMatch('<th scope="row" role="rowheader">1</th>\n<td role="cell" data-label="b">2</td>');
             expect(html).toMatch('</table>\n</div>');
         });
 

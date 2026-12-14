@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import MarkdownIt from 'markdown-it';
@@ -74,6 +74,49 @@ const createRenderer = (source: string, routes: Map<string, string>): MarkdownIt
             token.attrSet(attr, resolveHref(value, source, routes));
         }
     };
+    // Tables: the first cell of each body row is its row header, and every cell carries its column name so narrow
+    // screens can stack rows (site.css); explicit ARIA roles keep the table semantics when CSS changes display
+    md.core.ruler.push('table_cells', state => {
+        let headers: string[] = [];
+        let column = 0;
+        state.tokens.forEach((token, index) => {
+            switch (token.type) {
+                case 'table_open':
+                    headers = [];
+                    token.attrSet('role', 'table');
+                    break;
+                case 'thead_open':
+                case 'tbody_open':
+                    token.attrSet('role', 'rowgroup');
+                    break;
+                case 'tr_open':
+                    column = 0;
+                    token.attrSet('role', 'row');
+                    break;
+                case 'th_open':
+                    headers.push(plainText(state.tokens[index + 1]?.content ?? ''));
+                    token.attrSet('role', 'columnheader');
+                    break;
+                case 'td_open':
+                    if (column === 0) {
+                        token.tag = 'th';
+                        token.attrSet('scope', 'row');
+                        token.attrSet('role', 'rowheader');
+                    } else {
+                        token.attrSet('role', 'cell');
+                        token.attrSet('data-label', headers[column] ?? '');
+                    }
+                    column += 1;
+                    break;
+                case 'td_close':
+                    if (column === 1) {
+                        token.tag = 'th';
+                    }
+                    break;
+                default:
+            }
+        });
+    });
     // A wide table scrolls inside a region the keyboard can reach, named by the heading above it
     md.renderer.rules.table_open = (tokens, idx, options, _env, self) => {
         const heading = tokens
@@ -178,7 +221,15 @@ const NAV = [
     { label: 'Providers', route: 'providers/' },
     { label: 'CLI', route: 'reference/cli/' },
     { label: 'Config', route: 'reference/config/' },
+    { label: 'Compare', route: 'compare/' },
 ];
+
+/** The pages of one nav section, listed beside each page in that section */
+export interface Desk {
+    readonly label: string;
+    readonly route: string;
+    readonly items: { route: string; title: string }[];
+}
 
 // Fills each code block's copy button; without JavaScript the bar stays hidden (site.css .code-bar)
 const COPY_SCRIPT = `<script>
@@ -200,17 +251,64 @@ document.querySelectorAll('.code-block .copy').forEach(button => {
 });
 </script>`;
 
-const layout = (page: Page, title: string, description: string, body: string, jsonLd: object, routes: Set<string>): string => {
+// The home page's demonstration: one staged diff and what three providers might file for it (example output, not a benchmark)
+const STORY = `<figure class="story" aria-labelledby="story-caption">
+<p class="story-slug">The story · <span class="slug-wide">staged diff · src/auth/client.ts</span><span class="slug-phone">one staged diff, three providers</span></p>
+<pre class="story-diff" aria-label="Staged diff"><code><span class="del">- if (res.status === 401) throw new AuthError()</span>
+<span class="add">+ if (res.status === 401) {</span>
+<span class="add">+     await refreshToken()</span>
+<span class="add">+     return retry(req)</span>
+<span class="add">+ }</span></code></pre>
+<ol class="slips">
+<li class="slip"><span class="slip-head">Slip 1 · OpenAI</span><code>feat(auth): add token refresh on 401</code></li>
+<li class="slip slip-kept"><span class="slip-head">Slip 2 · Anthropic</span><code>fix(auth): retry request after refreshing the token</code><svg class="pencil" viewBox="0 0 64 40" role="img" aria-label="Kept"><path d="M4 22 L22 36 L60 4" /></svg></li>
+<li class="slip"><span class="slip-head">Slip 3 · Gemini</span><code>feat: refresh expired tokens automatically</code></li>
+</ol>
+<figcaption id="story-caption">Example output. aicommit2 sends the staged diff to every provider you configure at the same time; you keep one message.</figcaption>
+</figure>`;
+
+const layout = (
+    page: Page,
+    title: string,
+    description: string,
+    body: string,
+    jsonLd: object,
+    routes: Set<string>,
+    desks: Map<string, Desk>
+): string => {
     const url = pageUrl(page.route);
-    const fullTitle = page.route === '' ? `aicommit2: AI commit messages for Git, Jujutsu and YADM` : `${title} | aicommit2`;
+    const home = page.route === '';
+    const fullTitle = home ? `aicommit2: AI commit messages for Git, Jujutsu and YADM` : `${title} | aicommit2`;
+    const section = NAV.find(item => page.route.startsWith(item.route));
     const nav = NAV.filter(item => routes.has(item.route))
         .map(item => {
-            const current =
-                page.route === item.route ? ' aria-current="page"' : page.route.startsWith(item.route) ? ' aria-current="true"' : '';
+            const current = page.route === item.route ? ' aria-current="page"' : item === section ? ' aria-current="true"' : '';
             return `<a href="${BASE_PATH}${item.route}"${current}>${item.label}</a>`;
         })
         .join('');
-    const edit = page.source.endsWith('.md') ? `<a href="${REPO_URL}/blob/main/${page.source}">Edit this page on GitHub</a> · ` : '';
+    const crumbs = [
+        `<li><a href="${BASE_PATH}">aicommit2 docs</a></li>`,
+        ...(section && page.route !== section.route ? [`<li><a href="${BASE_PATH}${section.route}">${section.label}</a></li>`] : []),
+        ...(home ? [] : [`<li aria-current="page">${escapeHtml(section && page.route === section.route ? section.label : title)}</li>`]),
+    ].join('');
+    const desk = section ? desks.get(section.route) : undefined;
+    const deskNav = desk
+        ? [
+              `<nav class="desk-list" aria-label="${desk.label} pages">`,
+              `<p class="desk-head"><a href="${BASE_PATH}${desk.route}"${page.route === desk.route ? ' aria-current="page"' : ''}>${desk.label}</a></p>`,
+              '<ul>',
+              ...desk.items.map(
+                  item =>
+                      `<li><a href="${BASE_PATH}${item.route}"${item.route === page.route ? ' aria-current="page"' : ''}>${escapeHtml(item.title)}</a></li>`
+              ),
+              '</ul>',
+              '</nav>',
+          ].join('\n')
+        : '';
+    const edit = page.source.endsWith('.md') ? `<a href="${REPO_URL}/blob/main/${page.source}">Edit this page on GitHub</a>` : '';
+    const main = home
+        ? ['<main id="main" class="front">', `<div class="front-copy">${body}</div>`, STORY, '</main>']
+        : [`<div class="desk${desk ? '' : ' desk-solo'}">`, '<main id="main">', body, '</main>', deskNav, '</div>'];
     return [
         '<!doctype html>',
         '<html lang="en">',
@@ -228,17 +326,19 @@ const layout = (page: Page, title: string, description: string, body: string, js
         `<meta property="og:image" content="${OG_IMAGE}">`,
         '<meta name="twitter:card" content="summary_large_image">',
         `<link rel="icon" href="${BASE_PATH}favicon.svg" type="image/svg+xml">`,
+        `<link rel="preload" href="${BASE_PATH}fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>`,
         "<script>document.documentElement.classList.add('js')</script>",
         `<link rel="stylesheet" href="${BASE_PATH}site.css">`,
         `<script type="application/ld+json">${safeJson(jsonLd)}</script>`,
         '</head>',
         '<body>',
         '<a class="skip" href="#main">Skip to content</a>',
-        `<header><a class="brand" href="${BASE_PATH}">aicommit2</a><nav aria-label="Main">${nav}<a href="${REPO_URL}">GitHub</a></nav></header>`,
-        '<main id="main">',
-        body,
-        '</main>',
-        `<footer>${edit}MIT License · <a href="${BASE_PATH}llms.txt">llms.txt</a></footer>`,
+        '<header class="masthead">',
+        `<div class="slugline"><nav aria-label="Breadcrumb"><ol>${crumbs}</ol></nav><p>Every configured AI, asked at once</p></div>`,
+        `<div class="flag"><a class="brand" href="${BASE_PATH}">aicommit2</a><nav class="sections" aria-label="Main">${nav}<a href="${REPO_URL}">GitHub</a></nav></div>`,
+        '</header>',
+        ...main,
+        `<footer><p><a class="brand" href="${BASE_PATH}">aicommit2</a> writes commit messages with AI. MIT License.</p><p>${edit}${edit ? ' · ' : ''}<a href="${BASE_PATH}llms.txt">llms.txt</a> · <a href="${REPO_URL}">GitHub</a></p></footer>`,
         COPY_SCRIPT,
         '</body>',
         '</html>',
@@ -303,10 +403,29 @@ export const loadPages = async (root: string): Promise<Page[]> => {
     return [...pages, ...sectionIndexes(pages)].sort((a, b) => a.route.localeCompare(b.route));
 };
 
+/** Each nav section with a generated index, listing its pages by title */
+const deskLists = (pages: Page[]): Map<string, Desk> =>
+    new Map(
+        SECTIONS.map(section => {
+            const label = NAV.find(item => item.route === section.route)?.label ?? section.title;
+            const items = pages
+                .filter(page => page.source.startsWith(section.prefix))
+                .map(page => ({ route: page.route, title: docTitle(page.markdown, page.source) }))
+                .sort((a, b) => a.title.localeCompare(b.title));
+            return [section.route, { label, route: section.route, items }] as const;
+        })
+    );
+
+const copyFonts = async (root: string, out: string): Promise<void> => {
+    const from = path.join(root, 'scripts/docs/fonts');
+    await cp(from, path.join(out, 'fonts'), { recursive: true });
+};
+
 export const buildSite = async (root: string): Promise<Page[]> => {
     const pages = await loadPages(root);
     const routes = new Map(pages.filter(page => page.source.endsWith('.md')).map(page => [page.source, page.route]));
     const routeSet = new Set(pages.map(page => page.route));
+    const desks = deskLists(pages);
     const out = path.join(root, OUT_DIR);
     await rm(out, { recursive: true, force: true });
 
@@ -317,7 +436,7 @@ export const buildSite = async (root: string): Promise<Page[]> => {
             const title = docTitle(page.markdown, 'aicommit2');
             const description = docDescription(page.markdown) || pkg.description;
             const jsonLd = structuredData(page, title, description, extractFaqs(tokens));
-            const html = layout(page, title, description, md.renderer.render(tokens, md.options, {}), jsonLd, routeSet);
+            const html = layout(page, title, description, md.renderer.render(tokens, md.options, {}), jsonLd, routeSet, desks);
             const file = path.join(out, page.route, 'index.html');
             await mkdir(path.dirname(file), { recursive: true });
             await writeFile(file, html);
@@ -338,6 +457,7 @@ export const buildSite = async (root: string): Promise<Page[]> => {
         copyFile(path.join(root, 'llms.txt'), path.join(out, 'llms.txt')),
         copyFile(path.join(root, 'llms-full.txt'), path.join(out, 'llms-full.txt')),
         copyFile(path.join(root, 'scripts/docs/site.css'), path.join(out, 'site.css')),
+        copyFonts(root, out),
         copyFile(path.join(root, 'scripts/docs/favicon.svg'), path.join(out, 'favicon.svg')),
     ]);
     return pages;

@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T03:58:14.065Z",
+  "title": "Design System: aicommit2 docs",
+  "extensions": {
+    "colorMeta": {
+      "newsprint": {
+        "role": "neutral",
+        "displayName": "Newsprint",
+        "canonical": "#f7f7f5",
+        "tonalRamp": [
+          "#222221",
+          "#3b3a39",
+          "#555554",
+          "#727270",
+          "#8f8f8d",
+          "#b4b4b3",
+          "#d7d7d6",
+          "#f2f2f1"
+        ],
+        "scheme": "light"
+      },
+      "newsprint-shade": {
+        "role": "neutral",
+        "displayName": "Newsprint Shade",
+        "canonical": "#ecece9",
+        "tonalRamp": [
+          "#222220",
+          "#3b3b39",
+          "#555553",
+          "#72726f",
+          "#8f8f8d",
+          "#b4b4b2",
+          "#d7d7d5",
+          "#f2f2f0"
+        ],
+        "scheme": "light"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#161616",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "light"
+      },
+      "ink-faded": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#58585c",
+        "tonalRamp": [
+          "#212123",
+          "#3a3a3d",
+          "#555558",
+          "#717175",
+          "#8f8f93",
+          "#b4b4b7",
+          "#d7d7da",
+          "#f1f1f4"
+        ],
+        "scheme": "light"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d8d8d4",
+        "tonalRamp": [
+          "#222220",
+          "#3b3b38",
+          "#555553",
+          "#72726e",
+          "#8f8f8c",
+          "#b4b4b1",
+          "#d8d8d5",
+          "#f2f2ef"
+        ],
+        "scheme": "light"
+      },
+      "masthead": {
+        "role": "primary",
+        "displayName": "Masthead Ink",
+        "canonical": "#161616",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "light"
+      },
+      "on-masthead": {
+        "role": "primary",
+        "displayName": "On Masthead",
+        "canonical": "#f7f7f5",
+        "tonalRamp": [
+          "#222221",
+          "#3b3a39",
+          "#555554",
+          "#727270",
+          "#8f8f8d",
+          "#b4b4b3",
+          "#d7d7d6",
+          "#f2f2f1"
+        ],
+        "scheme": "light"
+      },
+      "card": {
+        "role": "primary",
+        "displayName": "Card",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "light"
+      },
+      "pencil": {
+        "role": "secondary",
+        "displayName": "Editor's Red Pencil",
+        "canonical": "#c8361b",
+        "tonalRamp": [
+          "#490000",
+          "#700e00",
+          "#982510",
+          "#c33c23",
+          "#e65d43",
+          "#ff8d75",
+          "#ffb8a2",
+          "#ffd7c3"
+        ],
+        "scheme": "light"
+      },
+      "teletype": {
+        "role": "neutral",
+        "displayName": "Teletype",
+        "canonical": "#1b1b1b",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "light"
+      },
+      "teletype-ink": {
+        "role": "neutral",
+        "displayName": "Teletype Ink",
+        "canonical": "#ededea",
+        "tonalRamp": [
+          "#222220",
+          "#3b3b39",
+          "#555553",
+          "#72726f",
+          "#8f8f8d",
+          "#b4b4b2",
+          "#d7d7d5",
+          "#f2f2f0"
+        ],
+        "scheme": "light"
+      },
+      "diff-add": {
+        "role": "neutral",
+        "displayName": "Diff Green",
+        "canonical": "#8fd18a",
+        "tonalRamp": [
+          "#082a07",
+          "#1c451a",
+          "#31632e",
+          "#478243",
+          "#65a160",
+          "#90c48c",
+          "#b9e6b5",
+          "#d8fed4"
+        ],
+        "scheme": "light"
+      },
+      "diff-del": {
+        "role": "neutral",
+        "displayName": "Diff Red",
+        "canonical": "#f09a8a",
+        "tonalRamp": [
+          "#3a140e",
+          "#5c2a21",
+          "#7f4136",
+          "#a45a4c",
+          "#c57769",
+          "#e5a093",
+          "#ffc7bb",
+          "#ffe3d9"
+        ],
+        "scheme": "light"
+      },
+      "newsprint-dark": {
+        "role": "neutral",
+        "displayName": "Newsprint (dark scheme)",
+        "canonical": "#121212",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "dark"
+      },
+      "newsprint-shade-dark": {
+        "role": "neutral",
+        "displayName": "Newsprint Shade (dark scheme)",
+        "canonical": "#1d1d1d",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "dark"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark scheme)",
+        "canonical": "#ececea",
+        "tonalRamp": [
+          "#222221",
+          "#3b3b39",
+          "#555554",
+          "#727270",
+          "#8f8f8d",
+          "#b4b4b3",
+          "#d7d7d6",
+          "#f2f2f1"
+        ],
+        "scheme": "dark"
+      },
+      "ink-faded-dark": {
+        "role": "neutral",
+        "displayName": "Faded Ink (dark scheme)",
+        "canonical": "#a3a3a0",
+        "tonalRamp": [
+          "#222220",
+          "#3b3b39",
+          "#555553",
+          "#72726f",
+          "#8f8f8c",
+          "#b4b4b2",
+          "#d7d7d5",
+          "#f2f2f0"
+        ],
+        "scheme": "dark"
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark scheme)",
+        "canonical": "#2f2f2f",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "dark"
+      },
+      "masthead-dark": {
+        "role": "primary",
+        "displayName": "Masthead Ink (dark scheme)",
+        "canonical": "#1d1d1d",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "dark"
+      },
+      "on-masthead-dark": {
+        "role": "primary",
+        "displayName": "On Masthead (dark scheme)",
+        "canonical": "#ececea",
+        "tonalRamp": [
+          "#222221",
+          "#3b3b39",
+          "#555554",
+          "#727270",
+          "#8f8f8d",
+          "#b4b4b3",
+          "#d7d7d6",
+          "#f2f2f1"
+        ],
+        "scheme": "dark"
+      },
+      "card-dark": {
+        "role": "primary",
+        "displayName": "Card (dark scheme)",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "dark"
+      },
+      "note-edge-dark": {
+        "role": "neutral",
+        "displayName": "Note Edge (dark scheme)",
+        "canonical": "#3d3d3d",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "dark"
+      },
+      "pencil-dark": {
+        "role": "secondary",
+        "displayName": "Editor's Red Pencil (dark scheme)",
+        "canonical": "#ff7b5e",
+        "tonalRamp": [
+          "#460300",
+          "#6b1906",
+          "#922f19",
+          "#bb452c",
+          "#de654b",
+          "#fd937a",
+          "#ffbca7",
+          "#ffdbc7"
+        ],
+        "scheme": "dark"
+      },
+      "teletype-dark": {
+        "role": "neutral",
+        "displayName": "Teletype (dark scheme)",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#8f8f8f",
+          "#b4b4b4",
+          "#d7d7d7",
+          "#f2f2f2"
+        ],
+        "scheme": "dark"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Front-page title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "h1 on every other page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h2, always under a 2px ink rule."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "h3."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "aicommit2 wordmark in the flag; 1rem in the footer."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one-paragraph answer under the front-page title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, max 66ch."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Italic figure captions in faded ink."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase section tabs, desk heads, table headers."
+      },
+      "agate": {
+        "displayName": "Agate",
+        "purpose": "Table cells, tabular figures."
+      },
+      "slug": {
+        "displayName": "Slug",
+        "purpose": "Mono uppercase slug line identifying copy."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks; 0.85em inline."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-slip",
+        "value": "0 1px 2px rgb(0 0 0 / 0.08), 0 8px 18px -12px rgb(0 0 0 / 0.3)",
+        "purpose": "Filed slips on the front page only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "pencil-draw",
+        "value": "stroke-dashoffset 80 to 0, 0.7s cubic-bezier(0.22, 1, 0.36, 1), 0.4s delay",
+        "purpose": "The red-pencil tick draws itself once on the kept slip; none under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "front-stack",
+        "value": "60rem"
+      },
+      {
+        "name": "phone",
+        "value": "48rem"
+      }
+    ],
+    "schemes": {
+      "mode": "prefers-color-scheme",
+      "note": "Every colour token switches with the scheme, the pencil included: the current-section bar on the masthead uses the scheme's pencil value. Teletype ink, diff colours and the light-mode note edge (ink) have no dark override."
+    }
+  },
+  "components": [
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "The only button: outlined on the teletype bar, copies a code block; sits right-aligned above it.",
+      "html": "<div class=\"ds-code-bar\"><button type=\"button\" class=\"ds-copy\">Copy</button></div>",
+      "css": ".ds-code-bar{display:flex;justify-content:flex-end;padding:0.25rem 0.25rem 0;background:var(--tty,#1b1b1b);border-radius:4px 4px 0 0}.ds-copy{min-height:1.75rem;padding:0 0.75rem;border:1px solid color-mix(in srgb,var(--tty-ink,#ededea) 35%,transparent);border-radius:2px;background:transparent;color:var(--tty-ink,#ededea);font:700 0.8125rem/1 'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;letter-spacing:0.02em;cursor:pointer}.ds-copy:hover{background:color-mix(in srgb,var(--tty-ink,#ededea) 12%,transparent)}.ds-copy:focus-visible{outline:2px solid var(--pencil,#c8361b);outline-offset:2px}"
+    },
+    {
+      "name": "Masthead Flag and Section Bar",
+      "kind": "nav",
+      "refersTo": "masthead-flag",
+      "description": "Ink flag with the wordmark and the uppercase section bar; the current section gets a red-pencil bar.",
+      "html": "<div class=\"ds-flag\"><a class=\"ds-brand\" href=\"#\">aicommit2</a><nav class=\"ds-sections\"><a href=\"#\" aria-current=\"page\">Guides</a><a href=\"#\">Providers</a><a href=\"#\">CLI</a><a href=\"#\">Config</a><a href=\"#\">Compare</a></nav></div>",
+      "css": ".ds-flag{display:flex;flex-wrap:wrap;gap:0.75rem 2.5rem;align-items:end;justify-content:space-between;padding:1rem 1.5rem 0;background:var(--wire,#161616);color:var(--on-wire,#f7f7f5);border-bottom:3px solid var(--ink,#161616)}.ds-brand{padding-bottom:0.75rem;color:inherit;font:700 2.25rem/1 'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;letter-spacing:-0.035em;text-decoration:none}.ds-sections{display:flex;border-top:3px solid var(--on-wire,#f7f7f5)}.ds-sections a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 0.75rem;border-bottom:4px solid transparent;color:var(--on-wire,#f7f7f5);font:700 0.8125rem/1 'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none}.ds-sections a+a{border-left:1px solid var(--on-wire,#f7f7f5)}.ds-sections a:hover{border-bottom-color:var(--on-wire,#f7f7f5)}.ds-sections a[aria-current]{border-bottom-color:var(--pencil,#c8361b)}.ds-sections a:focus-visible{outline:2px solid var(--pencil,#c8361b);outline-offset:2px}"
+    },
+    {
+      "name": "Slug Line",
+      "kind": "nav",
+      "refersTo": "slug",
+      "description": "Mono uppercase breadcrumb above the flag, tagline on the right.",
+      "html": "<div class=\"ds-slug\"><ol><li><a href=\"#\">aicommit2 docs</a></li><li><a href=\"#\">Guides</a></li><li>Installation</li></ol><p>Every configured AI, asked at once</p></div>",
+      "css": ".ds-slug{display:flex;justify-content:space-between;gap:0.25rem 1.5rem;padding:0.5rem 1.5rem;font:400 0.75rem/1.4 'IBM Plex Mono',ui-monospace,Menlo,monospace;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink,#161616)}.ds-slug ol{display:flex;margin:0;padding:0;list-style:none}.ds-slug li+li::before{content:'/';margin:0 0.6em;color:var(--ink-2,#58585c)}.ds-slug a{color:inherit;text-decoration:none}.ds-slug a:hover{text-decoration:underline}.ds-slug p{margin:0;color:var(--ink-2,#58585c)}"
+    },
+    {
+      "name": "Desk List",
+      "kind": "nav",
+      "refersTo": "desk-list-item",
+      "description": "The section's page list beside the reading column; current page in red pencil.",
+      "html": "<nav class=\"ds-desk\"><p class=\"ds-desk-head\">Guides</p><ul><li><a href=\"#\">Configuration</a></li><li><a href=\"#\" aria-current=\"page\">Installation</a></li><li><a href=\"#\">Usage</a></li></ul></nav>",
+      "css": ".ds-desk{width:15rem;border-top:3px solid var(--ink,#161616);font:500 0.875rem/1.35 'IBM Plex Sans','Helvetica Neue',Arial,sans-serif}.ds-desk-head{margin:0;padding:0.5rem 0;border-bottom:1px solid var(--rule,#d8d8d4);font-weight:700;text-transform:uppercase;letter-spacing:0.02em}.ds-desk ul{margin:0;padding:0;list-style:none}.ds-desk li{border-bottom:1px solid var(--rule,#d8d8d4)}.ds-desk li a{display:block;padding:0.3rem 0;color:var(--ink,#161616);font-size:0.8125rem;text-decoration:none}.ds-desk li a:hover{color:var(--pencil,#c8361b)}.ds-desk li a[aria-current]{color:var(--pencil,#c8361b);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.25em}.ds-desk a:focus-visible{outline:2px solid var(--pencil,#c8361b);outline-offset:2px}"
+    },
+    {
+      "name": "Note",
+      "kind": "card",
+      "refersTo": "note-slip",
+      "description": "A filed slip in the reading column: card ground, ink edge.",
+      "html": "<blockquote class=\"ds-note\"><p><strong>Note:</strong> Homebrew installation does not include Copilot SDK support. Use npm if you need it.</p></blockquote>",
+      "css": ".ds-note{margin:0;padding:0.75rem 1rem;border:1px solid var(--ink,#161616);border-radius:2px;background:var(--card,#ffffff);color:var(--ink,#161616);font:400 1.0625rem/1.6 'IBM Plex Sans','Helvetica Neue',Arial,sans-serif}.ds-note p{margin:0}"
+    },
+    {
+      "name": "Agate Table",
+      "kind": "custom",
+      "refersTo": "agate-table",
+      "description": "Reference table set as agate: small grotesk, tabular figures, hairline rules.",
+      "html": "<div class=\"ds-agate\"><table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>generate</code></td><td>1</td><td>Messages per provider</td></tr><tr><td><code>timeout</code></td><td>10000</td><td>Request timeout in ms</td></tr></tbody></table></div>",
+      "css": ".ds-agate{border-top:2px solid var(--ink,#161616);border-bottom:1px solid var(--ink,#161616)}.ds-agate table{width:100%;border-collapse:collapse;font:400 0.8125rem/1.3 'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#161616)}.ds-agate th{padding:0.25rem 0.5rem;border-bottom:1px solid var(--ink,#161616);font-weight:700;letter-spacing:0.02em;text-align:left;text-transform:uppercase}.ds-agate td{padding:0.25rem 0.5rem;border-bottom:1px solid var(--rule,#d8d8d4);vertical-align:top}.ds-agate tbody tr:last-child td{border-bottom:0}.ds-agate code{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:0.85em;white-space:nowrap}"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Teletype strip: near-black, warm ink, mono, wrapping.",
+      "html": "<pre class=\"ds-tty\"><code>aicommit2 setup\ngit add &lt;files&gt;\naicommit2</code></pre>",
+      "css": ".ds-tty{margin:0;padding:1rem;border-radius:4px;background:var(--tty,#1b1b1b);color:var(--tty-ink,#ededea);font:400 0.875rem/1.6 'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere}"
+    },
+    {
+      "name": "The Story",
+      "kind": "custom",
+      "refersTo": "filed-slip",
+      "description": "Signature front-page figure: a staged diff and three filed slips on white card, one red-pencilled as kept.",
+      "html": "<figure class=\"ds-story\"><p class=\"ds-story-slug\">The story · staged diff · src/auth/client.ts</p><pre class=\"ds-story-diff\"><code><span class=\"ds-del\">- throw new AuthError()</span>\n<span class=\"ds-add\">+ await refreshToken()</span></code></pre><ol class=\"ds-slips\"><li class=\"ds-slip ds-r1\"><span>Slip 1 · OpenAI</span><code>feat(auth): add token refresh on 401</code></li><li class=\"ds-slip ds-kept\"><span>Slip 2 · Anthropic</span><code>fix(auth): retry request after refreshing the token</code><svg class=\"ds-pencil\" viewBox=\"0 0 64 40\" aria-label=\"Kept\"><path d=\"M4 22 L22 36 L60 4\"/></svg></li><li class=\"ds-slip ds-r3\"><span>Slip 3 · Gemini</span><code>feat: refresh expired tokens automatically</code></li></ol><figcaption>Example output. You keep one message.</figcaption></figure>",
+      "css": ".ds-story{margin:0;padding:1rem;border:2px solid var(--ink,#161616);background:var(--paper,#f7f7f5);color:var(--ink,#161616)}.ds-story-slug{margin:0 0 0.75rem;font:400 0.75rem/1.4 'IBM Plex Mono',ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:0.02em}.ds-story-diff{margin:0 0 1rem;padding:1rem;border-radius:2px;background:var(--tty,#1b1b1b);color:var(--tty-ink,#ededea);font:400 0.875rem/1.6 'IBM Plex Mono',ui-monospace,Menlo,monospace;white-space:pre-wrap}.ds-add{color:#8fd18a}.ds-del{color:#f09a8a}.ds-slips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem;margin:0 0 0.75rem;padding:0;list-style:none}.ds-slip{position:relative;padding:0.75rem;border:1px solid var(--rule,#d8d8d4);background:var(--card,#ffffff);color:var(--ink,#161616);box-shadow:0 1px 2px rgb(0 0 0 / 0.08),0 8px 18px -12px rgb(0 0 0 / 0.3)}.ds-r1{transform:rotate(-0.6deg)}.ds-r3{transform:rotate(0.5deg)}.ds-slip span{display:block;margin-bottom:0.5rem;font:700 0.75rem/1.2 'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;letter-spacing:0.04em;text-transform:uppercase}.ds-slip code{display:block;font:400 0.875rem/1.45 'IBM Plex Mono',ui-monospace,Menlo,monospace}.ds-kept{outline:3px solid #c8361b;outline-offset:3px}.ds-pencil{position:absolute;top:-1.4rem;right:-0.9rem;width:3.25rem;fill:none;stroke:#c8361b;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;animation:ds-pencil 0.7s cubic-bezier(0.22,1,0.36,1) 0.4s both}@keyframes ds-pencil{from{stroke-dashoffset:80}}@media (prefers-reduced-motion:reduce){.ds-pencil{animation:none}}.ds-story figcaption{color:var(--ink-2,#58585c);font:italic 400 0.9375rem/1.45 'IBM Plex Sans','Helvetica Neue',Arial,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Wire Desk",
+    "overview": "A wire desk takes the same story from several agencies and the editor keeps one. aicommit2 does that to a staged diff, and the docs site is laid out like the desk that does it. Near-white newsprint ground, graphite ink, an ink masthead as the one page-scale field, white slips for filed copy, and the editor's red pencil for whatever has been chosen: the link to follow, the current page, the kept slip, the focused control. Type works like a newspaper's: one grotesk family sets the masthead and the headlines in bold and carries the reading at regular weight, and a mono appears only where copy is identified or quoted (slug lines, code).\n\nDensity is a reference desk's, not a brochure's. Pages open with a three-rule masthead (slug line, ink flag, section bar), then a reading column with the section's page list beside it. Reference tables are set as agate: small, tight and tabular. Ornament comes from the trade: heavy rules over headlines, hairlines between rows, paper slips lying slightly crooked. Glow, gradients, boxed sections and accent-coloured docs chrome do not appear.\n\nBoth colour schemes are first-class and follow `prefers-color-scheme`. Dark mode makes the paper charcoal and the ink pale. The masthead lifts one step above the paper (#1d1d1d on #121212), the slips and notes become a charcoal card with a soft grey edge, and the red pencil lightens to a coral that stays legible on charcoal.",
+    "keyCharacteristics": [
+      "Near-white newsprint, never cream; graphite ink; one ink field, the masthead.",
+      "The red pencil is the only hue. It marks every chosen or current thing, and nothing else.",
+      "IBM Plex Sans bold for masthead and headlines and regular for reading, IBM Plex Mono for slugs and code only.",
+      "Rules, not boxes: 3px ink rules frame the masthead and footer, a 2px rule opens each section, and 1px hairlines separate rows.",
+      "Agate tables: 13px grotesk with tabular figures and hairline rules. On phones they stack into labelled rows."
+    ],
+    "rules": [
+      {
+        "name": "The One Field Rule",
+        "body": "The ink masthead is the only page-scale field. Below it, nothing fills an area in colour: slips and notes sit on the neutral card, code on teletype. Do not add a coloured fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Pencil Rule",
+        "body": "Red is the only hue, and it marks what is chosen, current or followable: links, the current page and section, focus, the kept slip and the step numbers. It never decorates and never fills an area.",
+        "section": "colors"
+      },
+      {
+        "name": "The Newsprint Rule",
+        "body": "The ground is near-white with no tint (newsprint), never cream or warm off-white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Wire Rule",
+        "body": "IBM Plex Mono appears only in code and in slug lines that identify copy (a breadcrumb, a file path or a source). It never sets prose or headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Agate Rule",
+        "body": "Reference tables are set small and tight in the grotesk, with tabular figures and hairline rules. They are never zebra-striped and never boxed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rules Not Boxes Rule",
+        "body": "Depth and grouping come from horizontal ink rules of 3, 2 or 1px. Sections are never boxed and panels cast no shadow. The card surface belongs to filed slips and notes alone, and the paper-slip shadow to filed slips alone.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the ink masthead the only page-scale field, and lay slips and notes on the neutral card.",
+      "**Do** use the red pencil for links, the current page and section, focus and the kept choice, and for nothing decorative.",
+      "**Do** open every h2 with a 2px ink rule and separate rows with 1px hairlines.",
+      "**Do** set reference tables as agate (0.8125rem, tabular figures) and stack them into labelled rows below 48rem.",
+      "**Do** cap reading text at 66ch and set it in IBM Plex Sans at 400.",
+      "**Do** give every motion a `prefers-reduced-motion` stop and every scroll region a focusable, labelled wrapper."
+    ],
+    "donts": [
+      "**Don't** use a cream or warm off-white ground. Newsprint is untinted near-white.",
+      "**Don't** add a second accent hue, gradients or glow.",
+      "**Don't** box sections or give panels shadows. The card is for filed slips and notes, and only filed slips cast a shadow.",
+      "**Don't** set prose or headings in the mono. It is for code and identifying slug lines only.",
+      "**Don't** add a sidebar docs theme with a coloured accent bar or a hero card. That is the category default this world refuses."
+    ]
+  }
+}
