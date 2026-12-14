@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <style>
+        .mark { stroke: #1f2328; }
+        @media (prefers-color-scheme: dark) { .mark { stroke: #e6edf3; } }
+    </style>
+    <!-- a commit on a line: the git log glyph, in the site's text colours -->
+    <path class="mark" d="M2 16h8M22 16h8" fill="none" stroke-width="3" stroke-linecap="round" />
+    <circle class="mark" cx="16" cy="16" r="6" fill="none" stroke-width="3" />
+</svg>

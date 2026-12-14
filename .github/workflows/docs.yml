@@ -1,0 +1,69 @@
+name: Docs
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: docs-${{ github.ref }}
+    # A newer PR push cancels the old run; a main run (it may be deploying) always finishes
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    build:
+        name: Check, build and audit docs
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version-file: '.nvmrc'
+
+            - uses: pnpm/action-setup@v4
+              with:
+                  version: 10
+
+            - run: pnpm install --frozen-lockfile
+
+            - name: Generated docs match the source
+              run: pnpm docs:check
+
+            - name: Build the site
+              run: pnpm docs:build
+
+            - name: Audit pages and links
+              run: |
+                  pnpm docs:audit
+                  pnpm docs:audit --links
+
+            # Deploys only after a maintainer turns on Pages (Settings → Pages → GitHub Actions)
+            # and sets the repository variable DOCS_PAGES_ENABLED=true, so main stays green until then
+            - uses: actions/upload-pages-artifact@v3
+              if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DOCS_PAGES_ENABLED == 'true'
+              with:
+                  path: site-dist
+
+    deploy:
+        name: Deploy to GitHub Pages
+        needs: build
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DOCS_PAGES_ENABLED == 'true'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - id: deployment
+              uses: actions/deploy-pages@v4

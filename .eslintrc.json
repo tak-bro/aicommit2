@@ -1,4 +1,5 @@
 {
+    "root": true,
     "parser": "@typescript-eslint/parser",
     "plugins": ["@typescript-eslint", "unused-imports", "import"],
     "extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended"],

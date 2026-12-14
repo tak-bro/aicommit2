@@ -23,4 +23,7 @@ describe('aicommit2', ({ runTestSuite }) => {
     runTestSuite(import('./specs/diff-compressor.js'));
     runTestSuite(import('./specs/doctor.js'));
     runTestSuite(import('./specs/stats.js'));
+    runTestSuite(import('./specs/docs/generate.js'));
+    runTestSuite(import('./specs/docs/site.js'));
+    runTestSuite(import('./specs/docs/checks.js'));
 });

@@ -4,10 +4,10 @@
 
 **Before configuring, please review:**
 
-- [Configuration Guide](../../README.md#configuration) - How to configure providers
-- [General Settings](../../README.md#general-settings) - Common settings applicable to all providers
+- [Configuration Guide](../guide/configuration.md#how-do-i-configure-aicommit2) - How to configure providers
+- [General Settings](../guide/configuration.md#general-settings) - Common settings applicable to all providers
 
-## Configuration
+## How do I use an OpenAI-compatible API with aicommit2?
 
 You can configure any OpenAI API-compatible service by adding a configuration section with the `compatible=true` option. This allows you to use services that implement the OpenAI API specification.
 

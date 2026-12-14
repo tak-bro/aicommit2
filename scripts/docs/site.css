@@ -1,0 +1,955 @@
+/* aicommit2 docs: the wire desk. Several agencies file the same story; the editor keeps one. */
+
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url('fonts/ibm-plex-sans-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url('fonts/ibm-plex-sans-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-style: italic;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url('fonts/ibm-plex-sans-italic-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-style: italic;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url('fonts/ibm-plex-sans-italic-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/ibm-plex-mono-400-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/ibm-plex-mono-600-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/ibm-plex-mono-600-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    color-scheme: light dark;
+    /* ground and ink: graphite on near-white newsprint, no tint */
+    --paper: #f7f7f5;
+    --paper-2: #ecece9;
+    --ink: #161616;
+    --ink-2: #58585c;
+    --rule: #d8d8d4;
+    /* the masthead: the one page-scale field, set in ink */
+    --wire: #161616;
+    --on-wire: #f7f7f5;
+    /* filed copy: the slips and notes laid on the desk */
+    --card: #ffffff;
+    /* the editor's red pencil, the only hue: links, the current section, focus, the kept mark */
+    --pencil: #c8361b;
+    /* teletype: code */
+    --tty: #1b1b1b;
+    --tty-ink: #ededea;
+    --add: #8fd18a;
+    --del: #f09a8a;
+
+    --display: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --text: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2.5rem;
+    --space-7: 4rem;
+    --page: 78rem;
+    --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #121212;
+        --paper-2: #1d1d1d;
+        --ink: #ececea;
+        --ink-2: #a3a3a0;
+        --rule: #2f2f2f;
+        --wire: #1d1d1d;
+        --on-wire: #ececea;
+        --card: #1a1a1a;
+        --pencil: #ff7b5e;
+        --tty: #0a0a0a;
+        --note-edge: #3d3d3d;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--pencil) 25%, transparent);
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--text);
+    text-rendering: optimizeLegibility;
+}
+
+a {
+    color: var(--pencil);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--pencil);
+    outline-offset: 2px;
+}
+
+.skip {
+    position: absolute;
+    top: -4rem;
+    left: var(--space-4);
+    z-index: 2;
+    padding: var(--space-2) var(--space-3);
+    background: var(--ink);
+    color: var(--paper);
+    font: 700 0.9375rem/1 var(--display);
+}
+
+.skip:focus {
+    top: var(--space-2);
+}
+
+/* ---- masthead: slug line, then the ink flag with the section bar ---- */
+
+.masthead {
+    border-bottom: 3px solid var(--ink);
+}
+
+.slugline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: var(--space-2) var(--gutter);
+    font: 400 0.75rem/1.4 var(--mono);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.slugline p {
+    margin: 0;
+    color: var(--ink-2);
+}
+
+.slugline ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.slugline li + li::before {
+    content: '/';
+    margin: 0 0.6em;
+    color: var(--ink-2);
+}
+
+.slugline a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.slugline a:hover {
+    text-decoration: underline;
+}
+
+.flag {
+    background: var(--wire);
+    color: var(--on-wire);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    align-items: end;
+    justify-content: space-between;
+    padding: var(--space-4) max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 0;
+}
+
+.brand {
+    color: inherit;
+    font: 700 2.25rem/1 var(--display);
+    letter-spacing: -0.035em;
+    text-decoration: none;
+}
+
+.flag .brand {
+    padding-bottom: var(--space-3);
+}
+
+.sections {
+    display: flex;
+    border-top: 3px solid var(--on-wire);
+}
+
+.sections a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--space-3);
+    border-bottom: 4px solid transparent;
+    color: var(--on-wire);
+    font: 700 0.8125rem/1 var(--display);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sections a + a {
+    border-left: 1px solid var(--on-wire);
+}
+
+.sections a:hover {
+    border-bottom-color: var(--on-wire);
+}
+
+.sections a[aria-current] {
+    border-bottom-color: var(--pencil);
+}
+
+/* ---- the desk: reading column plus the section's page list ---- */
+
+.desk {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-6);
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: var(--space-6) var(--gutter) var(--space-7);
+}
+
+.desk > main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.desk-solo {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.desk-solo > main {
+    grid-column: 1;
+}
+
+.desk-list {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: var(--space-4);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    border-top: 3px solid var(--ink);
+    font: 500 0.875rem/1.35 var(--display);
+}
+
+.desk-head {
+    margin: 0;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.desk-list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.desk-list li {
+    border-bottom: 1px solid var(--rule);
+}
+
+.desk-list li a {
+    display: block;
+    padding: 0.3rem 0;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    text-decoration: none;
+}
+
+.desk-head a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.desk-list a:hover {
+    color: var(--pencil);
+}
+
+.desk-list li a[aria-current] {
+    color: var(--pencil);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+}
+
+/* ---- reading column ---- */
+
+main > :is(p, blockquote, dl),
+main :is(ul, ol) > li > :is(p, ul, ol) {
+    max-width: 66ch;
+}
+
+main :is(ul, ol) {
+    padding-left: 1.75rem;
+}
+
+/* a note inside a list item is shortened by the list indent, so every note ends on the same edge */
+main > :is(ul, ol) > li > blockquote {
+    max-width: calc(66ch - 1.75rem);
+}
+
+p,
+li {
+    text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--display);
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+h1 {
+    margin: 0 0 var(--space-5);
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+}
+
+h2 {
+    margin: var(--space-7) 0 var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--ink);
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+h1 + h2,
+h1 + p + h2 {
+    margin-top: var(--space-6);
+}
+
+h3 {
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+h4,
+h5,
+h6 {
+    margin: var(--space-5) 0 var(--space-2);
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+main img {
+    max-width: 100%;
+    height: auto;
+}
+
+hr {
+    margin: var(--space-6) 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+}
+
+/* ---- code: teletype copy ---- */
+
+code,
+pre {
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+}
+
+code {
+    font-size: 0.85em;
+}
+
+:not(pre) > code {
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    background: var(--paper-2);
+    white-space: nowrap;
+}
+
+pre {
+    margin: 0 0 var(--space-5);
+    padding: var(--space-4);
+    overflow-x: auto;
+    border-radius: 0 0 4px 4px;
+    background: var(--tty);
+    color: var(--tty-ink);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+pre code {
+    font-size: inherit;
+}
+
+.code-block {
+    margin: 0 0 var(--space-5);
+}
+
+.code-block pre {
+    margin: 0;
+}
+
+.js .code-block pre {
+    padding-top: var(--space-1);
+}
+
+.code-bar {
+    display: none;
+}
+
+.js .code-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-1) var(--space-1) 0;
+    border-radius: 4px 4px 0 0;
+    background: var(--tty);
+}
+
+.copy {
+    min-height: 1.75rem;
+    padding: 0 var(--space-3);
+    border: 1px solid color-mix(in srgb, var(--tty-ink) 35%, transparent);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--tty-ink);
+    font: 700 0.8125rem/1 var(--display);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+}
+
+@media (pointer: coarse) {
+    .copy {
+        min-height: 2.75rem;
+    }
+}
+
+@media (hover: hover) {
+    .copy:hover {
+        background: color-mix(in srgb, var(--tty-ink) 12%, transparent);
+    }
+}
+
+/* ---- tables: agate ---- */
+
+.table-scroll {
+    margin: 0 0 var(--space-5);
+    overflow-x: auto;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    background:
+        linear-gradient(to right, var(--paper) 30%, transparent) left / 2.5rem 100% no-repeat local,
+        linear-gradient(to left, var(--paper) 30%, transparent) right / 2.5rem 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 25%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 25%, transparent), transparent) right / 0.75rem 100% no-repeat scroll;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 400 0.8125rem/1.3 var(--display);
+    font-variant-numeric: tabular-nums;
+}
+
+th {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--ink);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    text-align: left;
+    text-transform: uppercase;
+    vertical-align: bottom;
+}
+
+td,
+tbody th {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+}
+
+tbody th {
+    font-size: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 700;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ---- notes: a filed slip ---- */
+
+blockquote {
+    margin: 0 0 var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--note-edge, var(--ink));
+    border-radius: 2px;
+    background: var(--card);
+}
+
+blockquote > :first-child {
+    margin-top: 0;
+}
+
+blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+/* ---- the front page: copy on the left, the story on the right ---- */
+
+.front {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: var(--space-6) var(--gutter) var(--space-7);
+}
+
+.front-copy > h1 {
+    font-size: clamp(3rem, 2rem + 3vw, 4.25rem);
+    letter-spacing: -0.045em;
+}
+
+.front-copy > h1 + p {
+    font-size: 1.1875rem;
+    line-height: 1.5;
+}
+
+.front-copy h2 {
+    margin-top: var(--space-6);
+}
+
+.front-copy > ol {
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+    counter-reset: desk;
+    border-top: 1px solid var(--ink);
+}
+
+.front-copy > ol > li {
+    position: relative;
+    padding: var(--space-2) 0 var(--space-2) 2rem;
+    border-bottom: 1px solid var(--rule);
+    counter-increment: desk;
+}
+
+.front-copy > ol > li::before {
+    position: absolute;
+    top: var(--space-2);
+    left: 0;
+    content: counter(desk, decimal-leading-zero);
+    color: var(--pencil);
+    font: 600 0.875rem/1.7 var(--mono);
+}
+
+.story {
+    position: sticky;
+    top: var(--space-4);
+    margin: 0;
+    padding: var(--space-4);
+    border: 2px solid var(--ink);
+    background: var(--paper);
+}
+
+.slug-phone {
+    display: none;
+}
+
+.story-slug {
+    margin: 0 0 var(--space-3);
+    font: 400 0.75rem/1.4 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.story-diff {
+    margin: 0 0 var(--space-4);
+    border-radius: 2px;
+}
+
+.story-diff .add {
+    color: var(--add);
+}
+
+.story-diff .del {
+    color: var(--del);
+}
+
+.slips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    list-style: none;
+}
+
+.slip {
+    position: relative;
+    padding: var(--space-3);
+    border: 1px solid var(--rule);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 18px -12px rgb(0 0 0 / 0.3);
+}
+
+.slip:nth-child(1) {
+    transform: rotate(-0.6deg);
+}
+
+.slip:nth-child(3) {
+    transform: rotate(0.5deg);
+}
+
+.slip-head {
+    display: block;
+    margin-bottom: var(--space-2);
+    font: 700 0.75rem/1.2 var(--display);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.slip code {
+    display: block;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    white-space: normal;
+}
+
+.slip-kept {
+    outline: 3px solid var(--pencil);
+    outline-offset: 3px;
+}
+
+.pencil {
+    position: absolute;
+    top: -1.4rem;
+    right: -0.9rem;
+    width: 3.25rem;
+    height: auto;
+    fill: none;
+    stroke: var(--pencil);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 80;
+    animation: pencil 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+@keyframes pencil {
+    from {
+        stroke-dashoffset: 80;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pencil {
+        animation: none;
+    }
+}
+
+.story figcaption {
+    color: var(--ink-2);
+    font: italic 400 0.9375rem/1.45 var(--text);
+}
+
+/* ---- footer: colophon ---- */
+
+footer {
+    margin: 0 max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
+    padding: var(--space-5) 0 var(--space-6);
+    border-top: 3px solid var(--ink);
+    color: var(--ink-2);
+    font: 400 0.875rem/1.5 var(--display);
+}
+
+footer p {
+    margin: 0 0 var(--space-1);
+}
+
+footer .brand {
+    font-size: 1rem;
+    color: var(--ink);
+}
+
+/* ---- narrow screens ---- */
+
+@media (max-width: 60rem) {
+    /* one column: title and answer, then the story, then the rest of the copy */
+    .front {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .front-copy {
+        display: contents;
+    }
+
+    .front-copy > * {
+        order: 2;
+    }
+
+    /* title and answer, then the story, then the install section (h2, two labels, two blocks), then the rest */
+    .front-copy > :is(h1, p):nth-child(-n + 2) {
+        order: 0;
+    }
+
+    .front-copy > :nth-child(n + 8) {
+        order: 3;
+    }
+
+    .story {
+        position: static;
+        order: 1;
+        margin: var(--space-2) 0 var(--space-4);
+    }
+}
+
+@media (max-width: 48rem) {
+    .desk {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-6);
+    }
+
+    .desk > main,
+    .desk-list {
+        grid-column: 1;
+    }
+
+    .desk-list {
+        grid-row: 2;
+        position: static;
+        max-height: none;
+    }
+
+    .slips {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2);
+    }
+
+    .brand {
+        font-size: 1.875rem;
+    }
+
+    .slugline p {
+        display: none;
+    }
+
+    .flag {
+        padding-top: var(--space-3);
+        gap: 0;
+    }
+
+    .front-copy > h1 {
+        margin-bottom: var(--space-3);
+        font-size: 2.5rem;
+    }
+
+    .front-copy > h1 + p {
+        font-size: 1.0625rem;
+        margin-bottom: var(--space-3);
+    }
+
+    .story {
+        padding: var(--space-3);
+    }
+
+    /* phone front page: tighten the run from the answer through the story to the install line */
+    .slugline:has(ol > li:only-child) {
+        display: none;
+    }
+
+    .front {
+        padding-top: var(--space-4);
+    }
+
+    .front-copy h2 {
+        margin-top: var(--space-4);
+        font-size: 1.375rem;
+    }
+
+    .front-copy > h2 + p {
+        margin: 0 0 var(--space-2);
+    }
+
+    .story figcaption {
+        font-size: 0.8125rem;
+    }
+
+    /* the phone keeps the slips (the mechanism) and drops the diff they answer */
+    .story-diff,
+    .slug-wide {
+        display: none;
+    }
+
+    .slug-phone {
+        display: inline;
+    }
+
+    .slip {
+        padding: var(--space-2) var(--space-3);
+    }
+
+    .slip-head {
+        margin-bottom: var(--space-1);
+    }
+
+    .sections {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .sections a {
+        padding: 0 var(--space-2);
+        font-size: 0.75rem;
+        letter-spacing: 0.03em;
+    }
+
+    /* tables stack: one block per row, each value labelled with its column */
+    .table-scroll {
+        overflow: visible;
+        background: none;
+    }
+
+    .table-scroll thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .table-scroll tr {
+        display: block;
+        padding: var(--space-2) 0;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .table-scroll tbody tr:last-child {
+        border-bottom: 0;
+    }
+
+    .table-scroll :is(td, tbody th) {
+        display: block;
+        position: relative;
+        padding: 0.15rem 0 0.15rem 36%;
+        border: 0;
+    }
+
+    .table-scroll tbody th {
+        padding: 0 0 var(--space-1);
+        font-size: 0.9375rem;
+    }
+
+    .table-scroll td::before {
+        position: absolute;
+        top: 0.25rem;
+        left: 0;
+        width: 34%;
+        content: attr(data-label);
+        color: var(--ink-2);
+        font-weight: 700;
+        font-size: 0.6875rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+}

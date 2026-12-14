@@ -81,3 +81,6 @@ tests/eval/golden/corpus.json
 
 # zvec-grep local index
 /.zvec-grep/
+
+# Built docs site (pnpm docs:build)
+site-dist/
