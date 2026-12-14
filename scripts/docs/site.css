@@ -83,10 +83,61 @@ main img {
     height: auto;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 2rem 0 0.75rem;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+h4,
+h5,
+h6 {
+    font-size: 1rem;
+}
+
+/* Prose keeps a readable measure; code blocks and tables use the full column */
+main > :is(p, ul, ol, blockquote) {
+    max-width: 70ch;
+}
+
+p,
+li {
+    text-wrap: pretty;
+}
+
 pre,
 code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+pre {
     font-size: 0.875rem;
+}
+
+code {
+    font-size: 0.875em;
+}
+
+pre code {
+    font-size: inherit;
 }
 
 pre {
