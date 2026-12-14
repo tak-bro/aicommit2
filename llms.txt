@@ -13,7 +13,7 @@ Install with `npm install -g aicommit2` or `brew install aicommit2`, then run `a
 - [Git hooks](https://tak-bro.github.io/aicommit2/guide/git-hooks/): You can integrate aicommit2 with Git via the prepare-commit-msg hook. This lets you use Git like you normally would, and edit the commit message before…
 - [Git](https://tak-bro.github.io/aicommit2/guide/git/)
 - [Health check](https://tak-bro.github.io/aicommit2/guide/health-check/): Use the doctor command to check the status of your configured AI providers and integrations:
-- [Installation](https://tak-bro.github.io/aicommit2/guide/installation/): If you use the Nix package manager, aicommit2 can be installed directly using the provided flake:
+- [Installation](https://tak-bro.github.io/aicommit2/guide/installation/): Via Homebrew (recommended for macOS/Linux):
 - [Jujutsu (jj)](https://tak-bro.github.io/aicommit2/guide/jujutsu/): aicommit2 also supports Jujutsu (jj) repositories:
 - [LazyGit integration](https://tak-bro.github.io/aicommit2/guide/lazygit/): aicommit2 integrates with LazyGit so you can generate commit messages without leaving the LazyGit UI.
 - [Logging](https://tak-bro.github.io/aicommit2/guide/logging/): The application utilizes two distinct logging systems to provide comprehensive insights into its operations:
