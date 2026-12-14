@@ -223,6 +223,7 @@ const layout = (page: Page, title: string, description: string, body: string, js
         `<meta property="og:url" content="${url}">`,
         `<meta property="og:image" content="${OG_IMAGE}">`,
         '<meta name="twitter:card" content="summary_large_image">',
+        `<link rel="icon" href="${BASE_PATH}favicon.svg" type="image/svg+xml">`,
         "<script>document.documentElement.classList.add('js')</script>",
         `<link rel="stylesheet" href="${BASE_PATH}site.css">`,
         `<script type="application/ld+json">${safeJson(jsonLd)}</script>`,
@@ -333,6 +334,7 @@ export const buildSite = async (root: string): Promise<Page[]> => {
         copyFile(path.join(root, 'llms.txt'), path.join(out, 'llms.txt')),
         copyFile(path.join(root, 'llms-full.txt'), path.join(out, 'llms-full.txt')),
         copyFile(path.join(root, 'scripts/docs/site.css'), path.join(out, 'site.css')),
+        copyFile(path.join(root, 'scripts/docs/favicon.svg'), path.join(out, 'favicon.svg')),
     ]);
     return pages;
 };
