@@ -9,6 +9,11 @@ OpenRouter supports many upstream models. Keep openrouter/auto, choose a specifi
 
 ```sh
 aicommit2 config set OPENROUTER.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```

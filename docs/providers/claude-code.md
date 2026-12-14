@@ -7,6 +7,11 @@
 
 ```sh
 aicommit2 config set CLAUDE_CODE.model=<model>
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```

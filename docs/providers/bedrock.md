@@ -9,6 +9,11 @@ Requires AWS credentials. Configure via AWS CLI or set region + access keys.
 
 ```sh
 aicommit2 setup
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```

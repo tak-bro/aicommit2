@@ -9,6 +9,11 @@ Uses local Copilot SDK auth flow (via Copilot CLI session), not GitHub Models AP
 
 ```sh
 aicommit2 config set COPILOT_SDK.model=gpt-4.1
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```

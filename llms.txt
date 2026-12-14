@@ -26,24 +26,24 @@ Install with `npm install -g aicommit2` or `brew install aicommit2`, then run `a
 
 ## Providers
 
-- [Anthropic](https://tak-bro.github.io/aicommit2/providers/anthropic/): The Anthropic API key. To get started with Anthropic Claude, request access to their API at anthropic.com/earlyaccess.
+- [Anthropic](https://tak-bro.github.io/aicommit2/providers/anthropic/): Then stage your changes and run it:
 - [Amazon Bedrock](https://tak-bro.github.io/aicommit2/providers/bedrock/): Requires AWS credentials. Configure via AWS CLI or set region + access keys.
-- [Claude Code (Preview)](https://tak-bro.github.io/aicommit2/providers/claude-code/): Use your locally installed Claude Code CLI as a commit message provider. Requests run through your Claude subscription (Pro/Max) — no API key required.
-- [Codestral](https://tak-bro.github.io/aicommit2/providers/codestral/)
-- [Cohere](https://tak-bro.github.io/aicommit2/providers/cohere/): The Cohere API key. If you don't have one, please sign up and get the API key in Cohere Dashboard.
+- [Claude Code (Preview)](https://tak-bro.github.io/aicommit2/providers/claude-code/): Then stage your changes and run it:
+- [Codestral](https://tak-bro.github.io/aicommit2/providers/codestral/): Then stage your changes and run it:
+- [Cohere](https://tak-bro.github.io/aicommit2/providers/cohere/): Then stage your changes and run it:
 - [OpenAI API-Compatible Services](https://tak-bro.github.io/aicommit2/providers/compatible/): You can configure any OpenAI API-compatible service by adding a configuration section with the compatible=true option. This allows you to use services that…
 - [GitHub Copilot SDK (Preview)](https://tak-bro.github.io/aicommit2/providers/copilot-sdk/): Uses local Copilot SDK auth flow (via Copilot CLI session), not GitHub Models API keys. Install/authenticate Copilot CLI first.
-- [Deepseek](https://tak-bro.github.io/aicommit2/providers/deepseek/): aicommit2 does not maintain a strict allowlist of model names; unsupported names surface as API errors from DeepSeek.
-- [Gemini CLI (Preview)](https://tak-bro.github.io/aicommit2/providers/gemini-cli/): Use your locally installed Gemini CLI as a commit message provider. Requests run through your Gemini CLI login (free tier or Google AI subscription) — no API…
-- [Gemini](https://tak-bro.github.io/aicommit2/providers/gemini/): The Gemini API key. If you don't have one, create a key in Google AI Studio.
+- [Deepseek](https://tak-bro.github.io/aicommit2/providers/deepseek/): Then stage your changes and run it:
+- [Gemini CLI (Preview)](https://tak-bro.github.io/aicommit2/providers/gemini-cli/): Then stage your changes and run it:
+- [Gemini](https://tak-bro.github.io/aicommit2/providers/gemini/): Then stage your changes and run it:
 - [GitHub Models](https://tak-bro.github.io/aicommit2/providers/github-models/): Use a GitHub personal access token (including githubpat...). Run aic2 github-login for browser-based auth.
-- [Groq](https://tak-bro.github.io/aicommit2/providers/groq/): The Groq API key. If you don't have one, please sign up and get the API key in Groq Console.
+- [Groq](https://tak-bro.github.io/aicommit2/providers/groq/): Then stage your changes and run it:
 - [Hugging Face](https://tak-bro.github.io/aicommit2/providers/huggingface/): Requires a Hugging Face cookie for authentication.
-- [Mistral & Codestral](https://tak-bro.github.io/aicommit2/providers/mistral/): The Mistral API key. If you don't have one, please sign up and subscribe in Mistral Console.
+- [Mistral & Codestral](https://tak-bro.github.io/aicommit2/providers/mistral/): Then stage your changes and run it:
 - [Ollama](https://tak-bro.github.io/aicommit2/providers/ollama/): Ollama runs locally — no API key needed. Make sure Ollama is running.
-- [OpenAI](https://tak-bro.github.io/aicommit2/providers/openai/): The OpenAI API key. You can retrieve it from OpenAI API Keys page.
+- [OpenAI](https://tak-bro.github.io/aicommit2/providers/openai/): Then stage your changes and run it:
 - [OpenRouter](https://tak-bro.github.io/aicommit2/providers/openrouter/): OpenRouter supports many upstream models. Keep openrouter/auto, choose a specific model slug, or set free to race JSON-capable free models.
-- [Perplexity](https://tak-bro.github.io/aicommit2/providers/perplexity/): The Perplexity API key. If you don't have one, please sign up and get the API key in Perplexity
+- [Perplexity](https://tak-bro.github.io/aicommit2/providers/perplexity/): Then stage your changes and run it:
 
 ## CLI reference
 

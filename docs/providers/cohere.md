@@ -7,6 +7,11 @@
 
 ```sh
 aicommit2 config set COHERE.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```

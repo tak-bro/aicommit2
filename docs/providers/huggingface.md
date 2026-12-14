@@ -9,6 +9,11 @@ Requires a Hugging Face cookie for authentication.
 
 ```sh
 aicommit2 setup
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```

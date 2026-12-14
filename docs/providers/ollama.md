@@ -9,6 +9,11 @@ Ollama runs locally — no API key needed. Make sure Ollama is running.
 
 ```sh
 aicommit2 config set OLLAMA.model=llama3.2
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```

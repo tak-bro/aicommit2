@@ -9,6 +9,11 @@ Use a GitHub personal access token (including github_pat_...). Run `aic2 github-
 
 ```sh
 aicommit2 config set GITHUB_MODELS.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```

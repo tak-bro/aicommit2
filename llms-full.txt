@@ -1393,9 +1393,15 @@ A command-line tool that turns a staged diff into a commit message. It supports 
 
 ## How do I install aicommit2?
 
+With Homebrew:
+
 ```sh
 brew install aicommit2
-# or
+```
+
+Or with npm:
+
+```sh
 npm install -g aicommit2
 ```
 
@@ -1430,6 +1436,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/anthropic/
 
 ```sh
 aicommit2 config set ANTHROPIC.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -1522,6 +1533,11 @@ Requires AWS credentials. Configure via AWS CLI or set region + access keys.
 
 ```sh
 aicommit2 setup
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -2044,6 +2060,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/claude-code/
 
 ```sh
 aicommit2 config set CLAUDE_CODE.model=<model>
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -2124,6 +2145,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/codestral/
 
 ```sh
 aicommit2 config set CODESTRAL.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -2152,6 +2178,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/cohere/
 
 ```sh
 aicommit2 config set COHERE.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -2309,6 +2340,11 @@ Uses local Copilot SDK auth flow (via Copilot CLI session), not GitHub Models AP
 
 ```sh
 aicommit2 config set COPILOT_SDK.model=gpt-4.1
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -2538,6 +2574,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/deepseek/
 
 ```sh
 aicommit2 config set DEEPSEEK.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -2670,6 +2711,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/gemini-cli/
 
 ```sh
 aicommit2 config set GEMINI_CLI.model=<model>
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -2755,6 +2801,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/gemini/
 
 ```sh
 aicommit2 config set GEMINI.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -2854,6 +2905,11 @@ Use a GitHub personal access token (including github_pat_...). Run `aic2 github-
 
 ```sh
 aicommit2 config set GITHUB_MODELS.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -3167,6 +3223,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/groq/
 
 ```sh
 aicommit2 config set GROQ.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -3257,6 +3318,11 @@ Requires a Hugging Face cookie for authentication.
 
 ```sh
 aicommit2 setup
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -3284,6 +3350,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/mistral/
 
 ```sh
 aicommit2 config set MISTRAL.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -3400,6 +3471,11 @@ Ollama runs locally — no API key needed. Make sure Ollama is running.
 
 ```sh
 aicommit2 config set OLLAMA.model=llama3.2
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -3625,6 +3701,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/openai/
 
 ```sh
 aicommit2 config set OPENAI.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -3743,6 +3824,11 @@ OpenRouter supports many upstream models. Keep openrouter/auto, choose a specifi
 
 ```sh
 aicommit2 config set OPENROUTER.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
@@ -3922,6 +4008,11 @@ Source: https://tak-bro.github.io/aicommit2/providers/perplexity/
 
 ```sh
 aicommit2 config set PERPLEXITY.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
