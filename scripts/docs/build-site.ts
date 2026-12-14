@@ -200,7 +200,11 @@ const layout = (page: Page, title: string, description: string, body: string, js
     const url = pageUrl(page.route);
     const fullTitle = page.route === '' ? `aicommit2: AI commit messages for Git, Jujutsu and YADM` : `${title} | aicommit2`;
     const nav = NAV.filter(item => routes.has(item.route))
-        .map(item => `<a href="${BASE_PATH}${item.route}">${item.label}</a>`)
+        .map(item => {
+            const current =
+                page.route === item.route ? ' aria-current="page"' : page.route.startsWith(item.route) ? ' aria-current="true"' : '';
+            return `<a href="${BASE_PATH}${item.route}"${current}>${item.label}</a>`;
+        })
         .join('');
     const edit = page.source.endsWith('.md') ? `<a href="${REPO_URL}/blob/main/${page.source}">Edit this page on GitHub</a> · ` : '';
     return [
@@ -224,8 +228,9 @@ const layout = (page: Page, title: string, description: string, body: string, js
         `<script type="application/ld+json">${safeJson(jsonLd)}</script>`,
         '</head>',
         '<body>',
-        `<header><a class="brand" href="${BASE_PATH}">aicommit2</a><nav>${nav}<a href="${REPO_URL}">GitHub</a></nav></header>`,
-        '<main>',
+        '<a class="skip" href="#main">Skip to content</a>',
+        `<header><a class="brand" href="${BASE_PATH}">aicommit2</a><nav aria-label="Main">${nav}<a href="${REPO_URL}">GitHub</a></nav></header>`,
+        '<main id="main">',
         body,
         '</main>',
         `<footer>${edit}MIT License · <a href="${BASE_PATH}llms.txt">llms.txt</a></footer>`,

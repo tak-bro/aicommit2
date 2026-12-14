@@ -48,7 +48,36 @@ header {
 header nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1rem;
+    gap: 0.25rem 1.5rem;
+}
+
+header nav a {
+    display: inline-flex;
+    align-items: center;
+}
+
+@media (max-width: 40rem) {
+    header nav a {
+        min-height: 2.75rem;
+    }
+}
+
+.skip {
+    position: absolute;
+    top: -3rem;
+    left: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    background: var(--bg);
+}
+
+.skip:focus {
+    top: 0.5rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
 }
 
 .brand {
