@@ -171,5 +171,5 @@ jobs:
                   fi
 
                   git add flake.nix
-                  git commit -m "chore(nix): update flake.nix to version v${{ needs.release.outputs.new_release_version }} [skip ci]"
+                  git commit -m "ci(nix): update flake.nix to version v${{ needs.release.outputs.new_release_version }} [skip ci]"
                   git push origin main
