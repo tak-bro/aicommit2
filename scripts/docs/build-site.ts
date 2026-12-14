@@ -183,15 +183,19 @@ const NAV = [
 // Fills each code block's copy button; without JavaScript the bar stays hidden (site.css .code-bar)
 const COPY_SCRIPT = `<script>
 document.querySelectorAll('.code-block .copy').forEach(button => {
+    const code = button.parentElement.nextElementSibling.textContent.replace(/\\n$/, '');
+    const first = code.split('\\n').find(line => line.trim() && !line.trim().startsWith('#')) ?? '';
+    const label = 'Copy: ' + (first.length > 48 ? first.slice(0, 47) + '…' : first.trim());
+    const show = (text, name) => { button.textContent = text; button.setAttribute('aria-label', name); };
+    show('Copy', label);
     button.addEventListener('click', async () => {
-        const code = button.parentElement.nextElementSibling.textContent.replace(/\\n$/, '');
         try {
             await navigator.clipboard.writeText(code);
-            button.textContent = 'Copied';
+            show('Copied', 'Copied');
         } catch {
-            button.textContent = 'Copy failed';
+            show('Copy failed, select the text', 'Copy failed, select the text');
         }
-        setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+        setTimeout(() => show('Copy', label), 2000);
     });
 });
 </script>`;
