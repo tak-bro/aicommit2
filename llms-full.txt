@@ -14,15 +14,15 @@ Three open-source CLIs that write commit messages with AI. This page compares wh
 
 | Feature | aicommit2 | aicommits | opencommit | Sources |
 |---|---|---|---|---|
-| Install | npm, Homebrew, Nix | npm | npm | [aicommit2](https://github.com/tak-bro/aicommit2/blob/main/docs/guide/installation.md) · [aicommits](https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L26) · [opencommit](https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L28) |
-| Built-in providers | 17, plus any OpenAI-compatible API | Claude Agent, Codex, OpenCode Go, Together AI, OpenAI, Anthropic, Groq, xAI, OpenRouter, Ollama, LM Studio, plus any OpenAI-compatible endpoint | openai, anthropic, azure, ollama, llamacpp, mlx, gemini, flowise, groq, mistral, deepseek, minimax, openrouter | [aicommit2](https://github.com/tak-bro/aicommit2/blob/main/src/utils/config.ts) · [aicommits](https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L12-L16) · [opencommit](https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L171) |
-| Several providers in one run, pick a message | Yes, requests run at the same time | One `provider` setting | One `OCO_AI_PROVIDER` setting | [aicommit2](https://github.com/tak-bro/aicommit2/blob/main/README.md#key-features) · [aicommits](https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L40) · [opencommit](https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L171) |
-| Local models | Ollama | Ollama, LM Studio | Ollama, llama.cpp, MLX | [aicommit2](https://github.com/tak-bro/aicommit2/blob/main/docs/providers/ollama.md) · [aicommits](https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L59-L60) · [opencommit](https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L171) |
-| Uses a subscription CLI login instead of an API key | Claude Code, Gemini CLI, Copilot SDK | Claude, Codex, OpenCode Go | Not in README | [aicommit2](https://github.com/tak-bro/aicommit2/blob/main/src/utils/config.ts) · [aicommits](https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L12) · [opencommit](https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md) |
-| Jujutsu (jj) repositories | Yes | Not in README | Not in README | [aicommit2](https://github.com/tak-bro/aicommit2/blob/main/docs/guide/jujutsu.md) · [aicommits](https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md) · [opencommit](https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md) |
-| YADM (dotfiles) repositories | Yes | Not in README | Not in README | [aicommit2](https://github.com/tak-bro/aicommit2/blob/main/docs/guide/yadm.md) · [aicommits](https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md) · [opencommit](https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md) |
-| `prepare-commit-msg` Git hook | Yes | Yes | Yes | [aicommit2](https://github.com/tak-bro/aicommit2/blob/main/docs/guide/git-hooks.md) · [aicommits](https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L212-L218) · [opencommit](https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L514-L521) |
-| AI code review before committing | Yes | Not in README | Not in README | [aicommit2](https://github.com/tak-bro/aicommit2/blob/main/docs/guide/code-review.md) · [aicommits](https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md) · [opencommit](https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md) |
+| Install | npm, Homebrew, Nix | npm | npm | <a href="https://github.com/tak-bro/aicommit2/blob/main/docs/guide/installation.md" aria-label="Install: aicommit2 source">aicommit2</a> · <a href="https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L26" aria-label="Install: aicommits source">aicommits</a> · <a href="https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L28" aria-label="Install: opencommit source">opencommit</a> |
+| Built-in providers | 17, plus any OpenAI-compatible API | Claude Agent, Codex, OpenCode Go, Together AI, OpenAI, Anthropic, Groq, xAI, OpenRouter, Ollama, LM Studio, plus any OpenAI-compatible endpoint | openai, anthropic, azure, ollama, llamacpp, mlx, gemini, flowise, groq, mistral, deepseek, minimax, openrouter | <a href="https://github.com/tak-bro/aicommit2/blob/main/src/utils/config.ts" aria-label="Built-in providers: aicommit2 source">aicommit2</a> · <a href="https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L12-L16" aria-label="Built-in providers: aicommits source">aicommits</a> · <a href="https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L171" aria-label="Built-in providers: opencommit source">opencommit</a> |
+| Several providers in one run, pick a message | Yes, requests run at the same time | One `provider` setting | One `OCO_AI_PROVIDER` setting | <a href="https://github.com/tak-bro/aicommit2/blob/main/README.md#key-features" aria-label="Several providers in one run, pick a message: aicommit2 source">aicommit2</a> · <a href="https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L40" aria-label="Several providers in one run, pick a message: aicommits source">aicommits</a> · <a href="https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L171" aria-label="Several providers in one run, pick a message: opencommit source">opencommit</a> |
+| Local models | Ollama | Ollama, LM Studio | Ollama, llama.cpp, MLX | <a href="https://github.com/tak-bro/aicommit2/blob/main/docs/providers/ollama.md" aria-label="Local models: aicommit2 source">aicommit2</a> · <a href="https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L59-L60" aria-label="Local models: aicommits source">aicommits</a> · <a href="https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L171" aria-label="Local models: opencommit source">opencommit</a> |
+| Uses a subscription CLI login instead of an API key | Claude Code, Gemini CLI, Copilot SDK | Claude, Codex, OpenCode Go | Not in README | <a href="https://github.com/tak-bro/aicommit2/blob/main/src/utils/config.ts" aria-label="Uses a subscription CLI login instead of an API key: aicommit2 source">aicommit2</a> · <a href="https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L12" aria-label="Uses a subscription CLI login instead of an API key: aicommits source">aicommits</a> · <a href="https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md" aria-label="Uses a subscription CLI login instead of an API key: opencommit source">opencommit</a> |
+| Jujutsu (jj) repositories | Yes | Not in README | Not in README | <a href="https://github.com/tak-bro/aicommit2/blob/main/docs/guide/jujutsu.md" aria-label="Jujutsu (jj) repositories: aicommit2 source">aicommit2</a> · <a href="https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md" aria-label="Jujutsu (jj) repositories: aicommits source">aicommits</a> · <a href="https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md" aria-label="Jujutsu (jj) repositories: opencommit source">opencommit</a> |
+| YADM (dotfiles) repositories | Yes | Not in README | Not in README | <a href="https://github.com/tak-bro/aicommit2/blob/main/docs/guide/yadm.md" aria-label="YADM (dotfiles) repositories: aicommit2 source">aicommit2</a> · <a href="https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md" aria-label="YADM (dotfiles) repositories: aicommits source">aicommits</a> · <a href="https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md" aria-label="YADM (dotfiles) repositories: opencommit source">opencommit</a> |
+| `prepare-commit-msg` Git hook | Yes | Yes | Yes | <a href="https://github.com/tak-bro/aicommit2/blob/main/docs/guide/git-hooks.md" aria-label="prepare-commit-msg Git hook: aicommit2 source">aicommit2</a> · <a href="https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md#L212-L218" aria-label="prepare-commit-msg Git hook: aicommits source">aicommits</a> · <a href="https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md#L514-L521" aria-label="prepare-commit-msg Git hook: opencommit source">opencommit</a> |
+| AI code review before committing | Yes | Not in README | Not in README | <a href="https://github.com/tak-bro/aicommit2/blob/main/docs/guide/code-review.md" aria-label="AI code review before committing: aicommit2 source">aicommit2</a> · <a href="https://github.com/Nutlope/aicommits/blob/98e9c4e4ea025053d4ede2ed4ee08aed9b7e0419/README.md" aria-label="AI code review before committing: aicommits source">aicommits</a> · <a href="https://github.com/di-sukharev/opencommit/blob/4eaa4f6a6128730a224bcbe64fde05efc8a0543c/README.md" aria-label="AI code review before committing: opencommit source">opencommit</a> |
 
 ## Which one should I use?
 
@@ -602,51 +602,55 @@ Source: https://tak-bro.github.io/aicommit2/guide/installation/
 
 ## How do I install aicommit2?
 
-1. Install _aicommit2_:
+1. Install _aicommit2_.
 
-**Via Homebrew (recommended for macOS/Linux):**
-```bash
-brew install aicommit2
-```
+   Via Homebrew (recommended for macOS/Linux):
 
-**Via npm:**
-```bash
-npm install -g aicommit2
-```
+   ```bash
+   brew install aicommit2
+   ```
 
-> ⚠️ For npm installation, the minimum supported version of Node.js is v18. Check your Node.js version with `node --version`.
-> Git 2.13 or later is required (for `.gitattributes`-aware diff filtering).
+   Via npm:
 
-> ⚠️ Homebrew installation does not include [Copilot SDK](../providers/copilot-sdk.md) support due to its proprietary dependency. Use npm if you need Copilot SDK.
+   ```bash
+   npm install -g aicommit2
+   ```
 
-2. Configure your AI provider(s) (**at least ONE provider must be configured**):
+   > **Note:** For npm installation, the minimum supported version of Node.js is v18. Check your Node.js version with `node --version`.
+   > Git 2.13 or later is required (for `.gitattributes`-aware diff filtering).
 
-**Option A: Interactive setup wizard (recommended)**
-```bash
-aicommit2 setup
-```
+   > **Note:** Homebrew installation does not include [Copilot SDK](../providers/copilot-sdk.md) support due to its proprietary dependency. Use npm if you need Copilot SDK.
 
-> 👉 The setup wizard guides you through provider selection, API key entry, and model configuration in one step.
+2. Configure your AI provider(s). At least one provider must be configured.
 
-**Option B: Manual configuration**
-```bash
-aicommit2 config set OPENAI.key=<your key>
-aicommit2 config set ANTHROPIC.key=<your key>
-# ... (similar commands for other providers)
-```
+   ### Option A: Interactive setup wizard (recommended)
+
+   ```bash
+   aicommit2 setup
+   ```
+
+   > **Tip:** The setup wizard guides you through provider selection, API key entry, and model configuration in one step.
+
+   ### Option B: Manual configuration
+
+   ```bash
+   aicommit2 config set OPENAI.key="<your key>"
+   aicommit2 config set ANTHROPIC.key="<your key>"
+   # ... (similar commands for other providers)
+   ```
 
 3. Run _aicommit2_ in your Git or Jujutsu repository:
 
-```bash
-# For Git repositories
-git add <files...>
-aicommit2
+   ```bash
+   # For Git repositories
+   git add <files...>
+   aicommit2
 
-# Works with Jujutsu too (auto-detected, no staging needed)
-aicommit2
-```
+   # Works with Jujutsu too (auto-detected, no staging needed)
+   aicommit2
+   ```
 
-> 👉 **Tip:** Use the `aic2` alias if `aicommit2` is too long for you.
+> **Tip:** Use the `aic2` alias if `aicommit2` is too long for you.
 
 ### Alternative Installation Methods
 
@@ -1389,9 +1393,15 @@ A command-line tool that turns a staged diff into a commit message. It supports 
 
 ## How do I install aicommit2?
 
+With Homebrew:
+
 ```sh
 brew install aicommit2
-# or
+```
+
+Or with npm:
+
+```sh
 npm install -g aicommit2
 ```
 
@@ -1422,6 +1432,21 @@ Source: https://tak-bro.github.io/aicommit2/providers/anthropic/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use Anthropic (Claude) with aicommit2?
+
+```sh
+aicommit2 config set ANTHROPIC.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## Anthropic (Claude) at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `ANTHROPIC` |
@@ -1429,14 +1454,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/anthropic/
 | Key shown by `aicommit2 setup` | `ANTHROPIC_API_KEY` |
 | Default model | `claude-sonnet-4-20250514` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use Anthropic (Claude) with aicommit2?
-
-```sh
-aicommit2 config set ANTHROPIC.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -1476,11 +1493,11 @@ aicommit2 config set ANTHROPIC.key="your-api-key" \
 
 ## Configuration
 
-#### ANTHROPIC.key
+### ANTHROPIC.key
 
 The Anthropic API key. To get started with Anthropic Claude, request access to their API at [anthropic.com/earlyaccess](https://www.anthropic.com/earlyaccess).
 
-#### ANTHROPIC.model
+### ANTHROPIC.model
 
 Default: `claude-3-5-haiku-20241022`
 
@@ -1510,21 +1527,28 @@ Source: https://tak-bro.github.io/aicommit2/providers/bedrock/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
-| Fact | Value |
-|---|---|
-| Config section | `BEDROCK` |
-| Authentication | Several methods — pick one in `aicommit2 setup` |
-| Config keys | `accessKeyId`, `applicationBaseUrl`, `applicationEndpointId`, `applicationInferenceProfileArn`, `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `inferenceParameters`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `profile`, `region`, `runtimeMode`, `secretAccessKey`, `sessionToken`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
 ## How do I use AWS Bedrock with aicommit2?
 
 Requires AWS credentials. Configure via AWS CLI or set region + access keys.
 
 ```sh
 aicommit2 setup
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
+
+## AWS Bedrock at a glance
+
+| Fact | Value |
+|---|---|
+| Config section | `BEDROCK` |
+| Authentication | Several methods — pick one in `aicommit2 setup` |
+| Config keys | `accessKeyId`, `applicationBaseUrl`, `applicationEndpointId`, `applicationInferenceProfileArn`, `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `inferenceParameters`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `profile`, `region`, `runtimeMode`, `secretAccessKey`, `sessionToken`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -2032,19 +2056,26 @@ Source: https://tak-bro.github.io/aicommit2/providers/claude-code/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use Claude Code (Preview) with aicommit2?
+
+```sh
+aicommit2 config set CLAUDE_CODE.model=<model>
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## Claude Code (Preview) at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `CLAUDE_CODE` |
 | Authentication | Your local CLI login |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use Claude Code (Preview) with aicommit2?
-
-```sh
-aicommit2 config set CLAUDE_CODE.model=<model>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 Use your locally installed [Claude Code CLI](https://claude.com/claude-code) as a commit message provider. Requests run through your Claude subscription (Pro/Max) — **no API key required**.
@@ -2110,6 +2141,21 @@ Source: https://tak-bro.github.io/aicommit2/providers/codestral/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use Codestral with aicommit2?
+
+```sh
+aicommit2 config set CODESTRAL.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## Codestral at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `CODESTRAL` |
@@ -2117,14 +2163,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/codestral/
 | Key shown by `aicommit2 setup` | `CODESTRAL_API_KEY` |
 | Default model | `codestral-latest` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use Codestral with aicommit2?
-
-```sh
-aicommit2 config set CODESTRAL.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ---
@@ -2136,6 +2174,21 @@ Source: https://tak-bro.github.io/aicommit2/providers/cohere/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use Cohere with aicommit2?
+
+```sh
+aicommit2 config set COHERE.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## Cohere at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `COHERE` |
@@ -2143,14 +2196,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/cohere/
 | Key shown by `aicommit2 setup` | `COHERE_API_KEY` |
 | Default model | `command-r-plus` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `url`, `watchMode` |
-
-## How do I use Cohere with aicommit2?
-
-```sh
-aicommit2 config set COHERE.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -2190,11 +2235,11 @@ aicommit2 config set COHERE.key="your-api-key" \
 
 ## Configuration
 
-#### COHERE.key
+### COHERE.key
 
 The Cohere API key. If you don't have one, please sign up and get the API key in [Cohere Dashboard](https://dashboard.cohere.com/).
 
-#### COHERE.model
+### COHERE.model
 
 Default: `command-a-03-2025`
 
@@ -2289,22 +2334,29 @@ Source: https://tak-bro.github.io/aicommit2/providers/copilot-sdk/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
-| Fact | Value |
-|---|---|
-| Config section | `COPILOT_SDK` |
-| Authentication | Your local CLI login |
-| Default model | `gpt-4.1` |
-| Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
 ## How do I use GitHub Copilot SDK (Preview) with aicommit2?
 
 Uses local Copilot SDK auth flow (via Copilot CLI session), not GitHub Models API keys. Install/authenticate Copilot CLI first.
 
 ```sh
 aicommit2 config set COPILOT_SDK.model=gpt-4.1
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
+
+## GitHub Copilot SDK (Preview) at a glance
+
+| Fact | Value |
+|---|---|
+| Config section | `COPILOT_SDK` |
+| Authentication | Your local CLI login |
+| Default model | `gpt-4.1` |
+| Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
 <!-- docs:facts:end -->
 
 ## Important
@@ -2518,6 +2570,21 @@ Source: https://tak-bro.github.io/aicommit2/providers/deepseek/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use DeepSeek with aicommit2?
+
+```sh
+aicommit2 config set DEEPSEEK.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## DeepSeek at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `DEEPSEEK` |
@@ -2525,14 +2592,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/deepseek/
 | Key shown by `aicommit2 setup` | `DEEPSEEK_API_KEY` |
 | Default model | `deepseek-v4-flash` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `reasoningEffort`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `thinking`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use DeepSeek with aicommit2?
-
-```sh
-aicommit2 config set DEEPSEEK.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -2648,19 +2707,26 @@ Source: https://tak-bro.github.io/aicommit2/providers/gemini-cli/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use Gemini CLI (Preview) with aicommit2?
+
+```sh
+aicommit2 config set GEMINI_CLI.model=<model>
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## Gemini CLI (Preview) at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `GEMINI_CLI` |
 | Authentication | Your local CLI login |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use Gemini CLI (Preview) with aicommit2?
-
-```sh
-aicommit2 config set GEMINI_CLI.model=<model>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 Use your locally installed [Gemini CLI](https://github.com/google-gemini/gemini-cli) as a commit message provider. Requests run through your Gemini CLI login (free tier or Google AI subscription) — **no API key required**.
@@ -2731,6 +2797,21 @@ Source: https://tak-bro.github.io/aicommit2/providers/gemini/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use Google Gemini with aicommit2?
+
+```sh
+aicommit2 config set GEMINI.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## Google Gemini at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `GEMINI` |
@@ -2738,14 +2819,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/gemini/
 | Key shown by `aicommit2 setup` | `GEMINI_API_KEY` |
 | Default model | `gemini-1.5-flash` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use Google Gemini with aicommit2?
-
-```sh
-aicommit2 config set GEMINI.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -2785,7 +2858,7 @@ aicommit2 config set GEMINI.key="your-api-key" \
 
 ## Configuration
 
-#### GEMINI.key
+### GEMINI.key
 
 The Gemini API key. If you don't have one, create a key in [Google AI Studio](https://aistudio.google.com/app/apikey).
 
@@ -2793,7 +2866,7 @@ The Gemini API key. If you don't have one, create a key in [Google AI Studio](ht
 aicommit2 config set GEMINI.key="your api key"
 ```
 
-#### GEMINI.model
+### GEMINI.model
 
 Default: `gemini-3-flash-preview`
 
@@ -2811,7 +2884,7 @@ For the most up-to-date list of available models, please check [Google AI Studio
 aicommit2 config set GEMINI.model="gemini-3-flash-preview"
 ```
 
-#### Unsupported Options
+### Unsupported Options
 
 Gemini does not support the following options in General Settings.
 
@@ -2826,6 +2899,23 @@ Source: https://tak-bro.github.io/aicommit2/providers/github-models/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use GitHub Models with aicommit2?
+
+Use a GitHub personal access token (including github_pat_...). Run `aic2 github-login` for browser-based auth.
+
+```sh
+aicommit2 config set GITHUB_MODELS.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## GitHub Models at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `GITHUB_MODELS` |
@@ -2833,16 +2923,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/github-models/
 | Key shown by `aicommit2 setup` | `GITHUB_MODELS_API_KEY` |
 | Default model | `openai/gpt-4o-mini` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use GitHub Models with aicommit2?
-
-Use a GitHub personal access token (including github_pat_...). Run `aic2 github-login` for browser-based auth.
-
-```sh
-aicommit2 config set GITHUB_MODELS.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -3139,6 +3219,21 @@ Source: https://tak-bro.github.io/aicommit2/providers/groq/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use Groq with aicommit2?
+
+```sh
+aicommit2 config set GROQ.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## Groq at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `GROQ` |
@@ -3146,14 +3241,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/groq/
 | Key shown by `aicommit2 setup` | `GROQ_API_KEY` |
 | Default model | `llama-3.3-70b-versatile` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use Groq with aicommit2?
-
-```sh
-aicommit2 config set GROQ.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -3193,11 +3280,11 @@ aicommit2 config set GROQ.key="your-api-key" \
 
 ## Configuration
 
-#### GROQ.key
+### GROQ.key
 
 The Groq API key. If you don't have one, please sign up and get the API key in [Groq Console](https://console.groq.com).
 
-#### GROQ.model
+### GROQ.model
 
 Default: `llama-3.3-70b-versatile`
 
@@ -3225,22 +3312,29 @@ Source: https://tak-bro.github.io/aicommit2/providers/huggingface/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
-| Fact | Value |
-|---|---|
-| Config section | `HUGGINGFACE` |
-| Authentication | Browser cookie |
-| Default model | `CohereForAI/c4ai-command-r-plus` |
-| Config keys | `codeReview`, `codeReviewPromptPath`, `cookie`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `generate`, `includeBody`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
 ## How do I use Hugging Face with aicommit2?
 
 Requires a Hugging Face cookie for authentication.
 
 ```sh
 aicommit2 setup
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
+
+## Hugging Face at a glance
+
+| Fact | Value |
+|---|---|
+| Config section | `HUGGINGFACE` |
+| Authentication | Browser cookie |
+| Default model | `CohereForAI/c4ai-command-r-plus` |
+| Config keys | `codeReview`, `codeReviewPromptPath`, `cookie`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `generate`, `includeBody`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
 <!-- docs:facts:end -->
 
 ---
@@ -3252,6 +3346,21 @@ Source: https://tak-bro.github.io/aicommit2/providers/mistral/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use Mistral AI with aicommit2?
+
+```sh
+aicommit2 config set MISTRAL.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## Mistral AI at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `MISTRAL` |
@@ -3259,14 +3368,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/mistral/
 | Key shown by `aicommit2 setup` | `MISTRAL_API_KEY` |
 | Default model | `mistral-small-latest` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use Mistral AI with aicommit2?
-
-```sh
-aicommit2 config set MISTRAL.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -3364,22 +3465,29 @@ Source: https://tak-bro.github.io/aicommit2/providers/ollama/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
-| Fact | Value |
-|---|---|
-| Config section | `OLLAMA` |
-| Authentication | None required |
-| Default model | `llama3.2` |
-| Config keys | `auth`, `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `host`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `numCtx`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `think`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
 ## How do I use Ollama (Local) with aicommit2?
 
 Ollama runs locally — no API key needed. Make sure Ollama is running.
 
 ```sh
 aicommit2 config set OLLAMA.model=llama3.2
+```
+
+Then stage your changes and run it:
+
+```sh
 git add <files>
 aicommit2
 ```
+
+## Ollama (Local) at a glance
+
+| Fact | Value |
+|---|---|
+| Config section | `OLLAMA` |
+| Authentication | None required |
+| Default model | `llama3.2` |
+| Config keys | `auth`, `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `host`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `numCtx`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `think`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
 <!-- docs:facts:end -->
 
 ## Setup
@@ -3454,7 +3562,7 @@ aicommit2 config set OLLAMA.model="codellama" \
 
 ## Configuration
 
-#### OLLAMA.model
+### OLLAMA.model
 
 The Ollama Model. Please see [a list of models available](https://ollama.com/library)
 
@@ -3467,7 +3575,7 @@ aicommit2 config add OLLAMA.model="gemma2" # Only Ollama.model can be added.
 
 > OLLAMA.model is **string array** type to support multiple Ollama. Please see [this section](#loading-multiple-ollama-models).
 
-#### OLLAMA.host
+### OLLAMA.host
 
 Default: `http://localhost:11434`
 
@@ -3477,7 +3585,7 @@ The Ollama host
 aicommit2 config set OLLAMA.host=<host>
 ```
 
-#### OLLAMA.auth
+### OLLAMA.auth
 
 Not required. Use when your Ollama server requires authentication. Please see [this issue](https://github.com/tak-bro/aicommit2/issues/90).
 
@@ -3485,7 +3593,7 @@ Not required. Use when your Ollama server requires authentication. Please see [t
 aicommit2 config set OLLAMA.auth=<auth>
 ```
 
-#### OLLAMA.key
+### OLLAMA.key
 
 Not required. Use when your Ollama server requires authentication. Please see [this issue](https://github.com/tak-bro/aicommit2/issues/90).
 
@@ -3503,7 +3611,7 @@ Few examples of authentication methods:
 | OAuth 2.0                 | `Bearer`        | `<Access Token>`                      |
 | HMAC-SHA256               | `HMAC`          | `<Base64 Encoded clientId:signature>` |
 
-#### OLLAMA.numCtx
+### OLLAMA.numCtx
 
 The maximum number of tokens the model can process at once, determining its context length and memory usage.
 It is recommended to set it to 4096 or higher.
@@ -3512,7 +3620,7 @@ It is recommended to set it to 4096 or higher.
 aicommit2 config set OLLAMA.numCtx=4096
 ```
 
-#### OLLAMA.think
+### OLLAMA.think
 
 Default: unset (uses the model's default reasoning behavior).
 
@@ -3529,7 +3637,7 @@ To restore the model's default:
 aicommit2 config del OLLAMA.think
 ```
 
-#### OLLAMA.maxTokens
+### OLLAMA.maxTokens
 
 Default: `-1` (infinite generation)
 
@@ -3547,11 +3655,11 @@ You can load and make simultaneous requests to multiple models using Ollama's ex
 
 - `OLLAMA_MAX_LOADED_MODELS`: Load multiple models simultaneously
 
-#### Setup Guide
+### Setup Guide
 
 Follow these steps to set up and utilize multiple models simultaneously:
 
-##### 1. Running Ollama Server
+#### 1. Running Ollama Server
 
 First, launch the Ollama server with the `OLLAMA_MAX_LOADED_MODELS` environment variable set. This variable specifies the maximum number of models to be loaded simultaneously.
 For example, to load up to 3 models, use the following command:
@@ -3562,7 +3670,7 @@ OLLAMA_MAX_LOADED_MODELS=3 ollama serve
 
 > Refer to [configuration](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-do-i-configure-ollama-server) for detailed instructions.
 
-##### 2. Configuring _aicommit2_
+#### 2. Configuring _aicommit2_
 
 Next, set up _aicommit2_ to specify multiple models. You can assign a list of models, separated by **commas(`,`)**, to the OLLAMA.model environment variable. Here's how you do it:
 
@@ -3572,7 +3680,7 @@ aicommit2 config set OLLAMA.model="mistral,dolphin-llama3"
 
 With this command, _aicommit2_ is instructed to utilize both the "mistral" and "dolphin-llama3" models when making requests to the Ollama server.
 
-##### 3. Run _aicommit2_
+#### 3. Run _aicommit2_
 
 ```shell
 aicommit2
@@ -3584,10 +3692,25 @@ aicommit2
 
 Source: https://tak-bro.github.io/aicommit2/providers/openai/
 
-# <a href="https://openai.com/" target="_blank">OpenAI</a>
+# OpenAI
 
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
+
+## How do I use OpenAI (ChatGPT) with aicommit2?
+
+```sh
+aicommit2 config set OPENAI.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## OpenAI (ChatGPT) at a glance
 
 | Fact | Value |
 |---|---|
@@ -3596,36 +3719,22 @@ Source: https://tak-bro.github.io/aicommit2/providers/openai/
 | Key shown by `aicommit2 setup` | `OPENAI_API_KEY` |
 | Default model | `gpt-4o-mini` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `path`, `proxy`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `url`, `watchMode` |
-
-## How do I use OpenAI (ChatGPT) with aicommit2?
-
-```sh
-aicommit2 config set OPENAI.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
-## 📌 Important Note
+## Important Note
 
 **Before configuring, please review:**
 
 - [Configuration Guide](../guide/configuration.md#how-do-i-configure-aicommit2) - How to configure providers
 - [General Settings](../guide/configuration.md#general-settings) - Common settings applicable to all providers
+- [OpenAI](https://openai.com/) - Provider website
 
 ## Example Configuration
-
-### Basic Setup
-
-```sh
-aicommit2 config set OPENAI.key="your-api-key"
-aicommit2 config set OPENAI.model="gpt-4o"
-```
 
 ### Advanced Setup
 
 ```sh
-aicommit2 config set OPENAI.key="your-api-key" \
+aicommit2 config set OPENAI.key="<your key>" \
     OPENAI.model="gpt-4o" \
     OPENAI.temperature=0.7 \
     OPENAI.maxTokens=4000 \
@@ -3646,15 +3755,15 @@ aicommit2 config set OPENAI.key="your-api-key" \
 
 ## Configuration
 
-#### OPENAI.key
+### OPENAI.key
 
 The OpenAI API key. You can retrieve it from [OpenAI API Keys page](https://platform.openai.com/account/api-keys).
 
 ```sh
-aicommit2 config set OPENAI.key="your api key"
+aicommit2 config set OPENAI.key="<your key>"
 ```
 
-#### OPENAI.model
+### OPENAI.model
 
 Default: `gpt-4o-mini`
 
@@ -3672,7 +3781,7 @@ For the most up-to-date list of available models, please check [OpenAI Documenta
 aicommit2 config set OPENAI.model=gpt-4o
 ```
 
-#### OPENAI.url
+### OPENAI.url
 
 Default: `https://api.openai.com`
 
@@ -3682,13 +3791,13 @@ The OpenAI URL. Both https and http protocols supported. It allows to run local 
 aicommit2 config set OPENAI.url="<your-host>"
 ```
 
-#### OPENAI.path
+### OPENAI.path
 
 Default: `/v1/chat/completions`
 
 The OpenAI Path.
 
-#### OPENAI.topP
+### OPENAI.topP
 
 Default: `0.9`
 
@@ -3709,6 +3818,23 @@ Source: https://tak-bro.github.io/aicommit2/providers/openrouter/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use OpenRouter with aicommit2?
+
+OpenRouter supports many upstream models. Keep openrouter/auto, choose a specific model slug, or set free to race JSON-capable free models.
+
+```sh
+aicommit2 config set OPENROUTER.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## OpenRouter at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `OPENROUTER` |
@@ -3716,16 +3842,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/openrouter/
 | Key shown by `aicommit2 setup` | `OPENROUTER_API_KEY` |
 | Default model | `openrouter/auto` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `path`, `provider`, `reasoning`, `responseFormat`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `url`, `watchMode` |
-
-## How do I use OpenRouter with aicommit2?
-
-OpenRouter supports many upstream models. Keep openrouter/auto, choose a specific model slug, or set free to race JSON-capable free models.
-
-```sh
-aicommit2 config set OPENROUTER.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -3808,7 +3924,7 @@ aicommit2 config set OPENROUTER.key="your-api-key" \
 
 ## Configuration
 
-#### OPENROUTER.key
+### OPENROUTER.key
 
 Your OpenRouter API key. You can retrieve it from the OpenRouter dashboard.
 
@@ -3816,7 +3932,7 @@ Your OpenRouter API key. You can retrieve it from the OpenRouter dashboard.
 aicommit2 config set OPENROUTER.key="your api key"
 ```
 
-#### OPENROUTER.model
+### OPENROUTER.model
 
 Default: `openrouter/auto`
 
@@ -3832,7 +3948,7 @@ Or set the keyword `free` to race free models instead of calling one (see below)
 aicommit2 config set OPENROUTER.model="anthropic/claude"
 ```
 
-##### `model=free` (race free models, opt-in)
+#### `model=free` (race free models, opt-in)
 
 With `free` (case-insensitive), aicommit2:
 
@@ -3863,7 +3979,7 @@ Notes:
 - If every candidate fails, the error lists the failure reason per model.
 - If a specific model does not support `response_format`, JSON output cannot be enforced by the API and the raw model response is included in the error message to make the cause obvious.
 
-#### OPENROUTER.url
+### OPENROUTER.url
 
 Default: `https://openrouter.ai`
 
@@ -3873,7 +3989,7 @@ The service base URL.
 aicommit2 config set OPENROUTER.url="https://openrouter.ai"
 ```
 
-#### OPENROUTER.path
+### OPENROUTER.path
 
 Default: `/api/v1/chat/completions`
 
@@ -3888,6 +4004,21 @@ Source: https://tak-bro.github.io/aicommit2/providers/perplexity/
 <!-- docs:facts:start -->
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
+## How do I use Perplexity with aicommit2?
+
+```sh
+aicommit2 config set PERPLEXITY.key="<your key>"
+```
+
+Then stage your changes and run it:
+
+```sh
+git add <files>
+aicommit2
+```
+
+## Perplexity at a glance
+
 | Fact | Value |
 |---|---|
 | Config section | `PERPLEXITY` |
@@ -3895,14 +4026,6 @@ Source: https://tak-bro.github.io/aicommit2/providers/perplexity/
 | Key shown by `aicommit2 setup` | `PERPLEXITY_API_KEY` |
 | Default model | `sonar` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
-
-## How do I use Perplexity with aicommit2?
-
-```sh
-aicommit2 config set PERPLEXITY.key=<your key>
-git add <files>
-aicommit2
-```
 <!-- docs:facts:end -->
 
 ## 📌 Important Note
@@ -3942,11 +4065,11 @@ aicommit2 config set PERPLEXITY.key="your-api-key" \
 
 ## Configuration
 
-#### PERPLEXITY.key
+### PERPLEXITY.key
 
 The Perplexity API key. If you don't have one, please sign up and get the API key in [Perplexity](https://docs.perplexity.ai/)
 
-#### PERPLEXITY.model
+### PERPLEXITY.model
 
 Default: `sonar`
 
@@ -3972,8 +4095,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/aicommit2/
 
 # aicommit2
 
-A Reactive CLI that generates commit messages for Git and Jujutsu with various AI.
-
 ## What does `aicommit2` do?
 
 A Reactive CLI that generates commit messages for Git and Jujutsu with various AI. Every flag it takes is listed below; print the same list in your terminal with:
@@ -3982,66 +4103,89 @@ A Reactive CLI that generates commit messages for Git and Jujutsu with various A
 aicommit2 --help
 ```
 
-## Reference
+## Usage
 
-```text
-A Reactive CLI that generates commit messages for Git and Jujutsu with various AI
-
-USAGE:
-  aicommit2 [flags...]
-  aicommit2 <command>
-
-COMMANDS:
-  config              Manage configuration settings
-  doctor              Check health status of configured AI providers
-  github-login        Login to GitHub and setup access to GitHub Models
-  hook                Install or uninstall the Git prepare-commit-msg hook
-  log                 Manage log files generated by the application
-  rewrite             Rewrite the commit message of a commit using AI (defaults to HEAD)
-  setup               Interactive setup wizard for configuring AI providers, or set up integrations
-  stats               View AI request statistics and performance metrics
-
-FLAGS - MESSAGE OPTIONS:
-    -g, --generate <number>        Number of messages to generate (Warning: generating multiple costs more) (default: 1)
-    -i, --include-body             Force include commit body in all generated messages
-    -l, --locale <string>          Locale to use for the generated commit messages (default: en)
-    -p, --prompt <string>          Custom prompt to let users fine-tune provided prompt
-    -t, --type <string>            Type of commit message to generate (default: conventional)
-
-  BEHAVIOR:
-    -A, --add-all                Stage all changes, including untracked files, like git add -A (Git only)
-    -a, --all                    Automatically stage changes in tracked files for the commit
-    -s, --auto-select            Automatically select the first successfully generated message (skips the picker and the final confirmation)
-    -c, --clipboard              Copy the selected message to the clipboard
-    -y, --confirm                Skip confirmation when committing after message generation (default: false)
-    -d, --dry-run                Generate commit message without committing (output only)
-    -e, --edit                   Open the AI-generated commit message in your default editor
-    -o, --output <string>        Output format for non-interactive mode (json). For LazyGit integration
-
-  VCS SELECTION:
-        --git                Force use Git (overrides auto-detection)
-        --jj                 Force use Jujutsu (overrides auto-detection)
-        --jj-auto-new        Run jj new after jj describe (default: false, only describe)
-        --yadm               Force use YADM (overrides auto-detection)
-
-  HOOK INTEGRATION:
-        --hook-mode           Run in git hook mode, allowing chaining with other hooks
-        --pre-commit          Run in pre-commit Framework, allowing chaining with other hooks
-        --watch-commit
-
-  FORMATTING:
-        --disable-lowercase        Disable automatic lowercase conversion of commit messages
-    -x, --exclude <string>         Files to exclude from AI analysis (they are still staged and committed)
-
-  DEBUG:
-    -v, --verbose        Enable verbose logging for this run
-
-  OTHER:
-    -h, --help                     Show help
-        --include-generated        Send generated-file diffs too (default: false, only their names are sent; lockfiles stay name-only)
-        --retry                    Commit the message a failed commit saved, without generating a new one
-        --version                  Show version
+```sh
+aicommit2 [flags...]
+aicommit2 <command>
 ```
+
+## Commands
+
+| Command | Description |
+|---|---|
+| [`config`](config.md) | Manage configuration settings |
+| [`doctor`](doctor.md) | Check health status of configured AI providers |
+| [`github-login`](github-login.md) | Login to GitHub and setup access to GitHub Models |
+| [`hook`](hook.md) | Install or uninstall the Git prepare-commit-msg hook |
+| [`log`](log.md) | Manage log files generated by the application |
+| [`rewrite`](rewrite.md) | Rewrite the commit message of a commit using AI (defaults to HEAD) |
+| [`setup`](setup.md) | Interactive setup wizard for configuring AI providers, or set up integrations |
+| [`stats`](stats.md) | View AI request statistics and performance metrics |
+
+## Flags
+
+### Message options
+
+| Flag | Default | Description |
+|---|---|---|
+| `-g, --generate <number>` | `1` | Number of messages to generate (Warning: generating multiple costs more) |
+| `-i, --include-body` | - | Force include commit body in all generated messages |
+| `-l, --locale <string>` | `en` | Locale to use for the generated commit messages |
+| `-p, --prompt <string>` | - | Custom prompt to let users fine-tune provided prompt |
+| `-t, --type <string>` | `conventional` | Type of commit message to generate |
+
+### Behavior
+
+| Flag | Default | Description |
+|---|---|---|
+| `-A, --add-all` | - | Stage all changes, including untracked files, like git add -A (Git only) |
+| `-a, --all` | - | Automatically stage changes in tracked files for the commit |
+| `-s, --auto-select` | - | Automatically select the first successfully generated message (skips the picker and the final confirmation) |
+| `-c, --clipboard` | - | Copy the selected message to the clipboard |
+| `-y, --confirm` | `false` | Skip confirmation when committing after message generation |
+| `-d, --dry-run` | - | Generate commit message without committing (output only) |
+| `-e, --edit` | - | Open the AI-generated commit message in your default editor |
+| `-o, --output <string>` | - | Output format for non-interactive mode (json). For LazyGit integration |
+
+### VCS selection
+
+| Flag | Default | Description |
+|---|---|---|
+| `--git` | - | Force use Git (overrides auto-detection) |
+| `--jj` | - | Force use Jujutsu (overrides auto-detection) |
+| `--jj-auto-new` | `false, only describe` | Run jj new after jj describe |
+| `--yadm` | - | Force use YADM (overrides auto-detection) |
+
+### Hook integration
+
+| Flag | Default | Description |
+|---|---|---|
+| `--hook-mode` | - | Run in git hook mode, allowing chaining with other hooks |
+| `--pre-commit` | - | Run in pre-commit Framework, allowing chaining with other hooks |
+| `--watch-commit` | - | |
+
+### Formatting
+
+| Flag | Default | Description |
+|---|---|---|
+| `--disable-lowercase` | - | Disable automatic lowercase conversion of commit messages |
+| `-x, --exclude <string>` | - | Files to exclude from AI analysis (they are still staged and committed) |
+
+### Debug
+
+| Flag | Default | Description |
+|---|---|---|
+| `-v, --verbose` | - | Enable verbose logging for this run |
+
+### Other
+
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+| `--include-generated` | `false, only their names are sent; lockfiles stay name-only` | Send generated-file diffs too |
+| `--retry` | - | Commit the message a failed commit saved, without generating a new one |
+| `--version` | - | Show version |
 
 ---
 
@@ -4051,8 +4195,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/config-add/
 
 # aicommit2 config add
 
-Add new model to existing configuration. Only Ollama.model can be added.
-
 ## What does `aicommit2 config add` do?
 
 Add new model to existing configuration. Only Ollama.model can be added. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4061,33 +4203,39 @@ Add new model to existing configuration. Only Ollama.model can be added. Every f
 aicommit2 config add --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage configuration settings
+```sh
+aicommit2 config [flags...] <mode> [key=value...]
+config <command>
+```
 
-USAGE:
-  aicommit2 config [flags...] <mode> [key=value...]
-  config <command>
+## Commands
 
-COMMANDS:
-  set             Set configuration values. Multiple key-value pairs can be set at once.
-  get             Retrieve configuration values for specified AI provider.
-  add             Add new model to existing configuration. Only Ollama.model can be added.
-  list            Display all configuration keys and their values.
-  del             Delete a configuration setting or section.
-  path            Display the path of the loaded configuration file.
-  validate        Check the configuration file for ignored sections, unknown options and invalid values.
+| Command | Description |
+|---|---|
+| `set` | Set configuration values. Multiple key-value pairs can be set at once. |
+| `get` | Retrieve configuration values for specified AI provider. |
+| `add` | Add new model to existing configuration. Only Ollama.model can be added. |
+| `list` | Display all configuration keys and their values. |
+| `del` | Delete a configuration setting or section. |
+| `path` | Display the path of the loaded configuration file. |
+| `validate` | Check the configuration file for ignored sections, unknown options and invalid values. |
 
-FLAGS:
-  -h, --help        Show help
+## Flags
 
-EXAMPLES:
-  aic2 config set <key>=<value> [<key>=<value> ...]
-  aic2 config get [<key> [<key> ...]]
-  aic2 config add <key>=<value> [<key>=<value> ...]
-  aic2 config del <key>
-  aic2 config list
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+
+## Examples
+
+```sh
+aic2 config set <key>=<value> [<key>=<value> ...]
+aic2 config get [<key> [<key> ...]]
+aic2 config add <key>=<value> [<key>=<value> ...]
+aic2 config del <key>
+aic2 config list
 ```
 
 ---
@@ -4098,8 +4246,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/config-del/
 
 # aicommit2 config del
 
-Delete a configuration setting or section.
-
 ## What does `aicommit2 config del` do?
 
 Delete a configuration setting or section. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4108,33 +4254,39 @@ Delete a configuration setting or section. Every flag it takes is listed below; 
 aicommit2 config del --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage configuration settings
+```sh
+aicommit2 config [flags...] <mode> [key=value...]
+config <command>
+```
 
-USAGE:
-  aicommit2 config [flags...] <mode> [key=value...]
-  config <command>
+## Commands
 
-COMMANDS:
-  set             Set configuration values. Multiple key-value pairs can be set at once.
-  get             Retrieve configuration values for specified AI provider.
-  add             Add new model to existing configuration. Only Ollama.model can be added.
-  list            Display all configuration keys and their values.
-  del             Delete a configuration setting or section.
-  path            Display the path of the loaded configuration file.
-  validate        Check the configuration file for ignored sections, unknown options and invalid values.
+| Command | Description |
+|---|---|
+| `set` | Set configuration values. Multiple key-value pairs can be set at once. |
+| `get` | Retrieve configuration values for specified AI provider. |
+| `add` | Add new model to existing configuration. Only Ollama.model can be added. |
+| `list` | Display all configuration keys and their values. |
+| `del` | Delete a configuration setting or section. |
+| `path` | Display the path of the loaded configuration file. |
+| `validate` | Check the configuration file for ignored sections, unknown options and invalid values. |
 
-FLAGS:
-  -h, --help        Show help
+## Flags
 
-EXAMPLES:
-  aic2 config set <key>=<value> [<key>=<value> ...]
-  aic2 config get [<key> [<key> ...]]
-  aic2 config add <key>=<value> [<key>=<value> ...]
-  aic2 config del <key>
-  aic2 config list
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+
+## Examples
+
+```sh
+aic2 config set <key>=<value> [<key>=<value> ...]
+aic2 config get [<key> [<key> ...]]
+aic2 config add <key>=<value> [<key>=<value> ...]
+aic2 config del <key>
+aic2 config list
 ```
 
 ---
@@ -4145,8 +4297,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/config-get/
 
 # aicommit2 config get
 
-Retrieve configuration values for specified AI provider.
-
 ## What does `aicommit2 config get` do?
 
 Retrieve configuration values for specified AI provider. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4155,33 +4305,39 @@ Retrieve configuration values for specified AI provider. Every flag it takes is 
 aicommit2 config get --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage configuration settings
+```sh
+aicommit2 config [flags...] <mode> [key=value...]
+config <command>
+```
 
-USAGE:
-  aicommit2 config [flags...] <mode> [key=value...]
-  config <command>
+## Commands
 
-COMMANDS:
-  set             Set configuration values. Multiple key-value pairs can be set at once.
-  get             Retrieve configuration values for specified AI provider.
-  add             Add new model to existing configuration. Only Ollama.model can be added.
-  list            Display all configuration keys and their values.
-  del             Delete a configuration setting or section.
-  path            Display the path of the loaded configuration file.
-  validate        Check the configuration file for ignored sections, unknown options and invalid values.
+| Command | Description |
+|---|---|
+| `set` | Set configuration values. Multiple key-value pairs can be set at once. |
+| `get` | Retrieve configuration values for specified AI provider. |
+| `add` | Add new model to existing configuration. Only Ollama.model can be added. |
+| `list` | Display all configuration keys and their values. |
+| `del` | Delete a configuration setting or section. |
+| `path` | Display the path of the loaded configuration file. |
+| `validate` | Check the configuration file for ignored sections, unknown options and invalid values. |
 
-FLAGS:
-  -h, --help        Show help
+## Flags
 
-EXAMPLES:
-  aic2 config set <key>=<value> [<key>=<value> ...]
-  aic2 config get [<key> [<key> ...]]
-  aic2 config add <key>=<value> [<key>=<value> ...]
-  aic2 config del <key>
-  aic2 config list
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+
+## Examples
+
+```sh
+aic2 config set <key>=<value> [<key>=<value> ...]
+aic2 config get [<key> [<key> ...]]
+aic2 config add <key>=<value> [<key>=<value> ...]
+aic2 config del <key>
+aic2 config list
 ```
 
 ---
@@ -4192,8 +4348,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/config-list/
 
 # aicommit2 config list
 
-Display all configuration keys and their values.
-
 ## What does `aicommit2 config list` do?
 
 Display all configuration keys and their values. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4202,33 +4356,39 @@ Display all configuration keys and their values. Every flag it takes is listed b
 aicommit2 config list --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage configuration settings
+```sh
+aicommit2 config [flags...] <mode> [key=value...]
+config <command>
+```
 
-USAGE:
-  aicommit2 config [flags...] <mode> [key=value...]
-  config <command>
+## Commands
 
-COMMANDS:
-  set             Set configuration values. Multiple key-value pairs can be set at once.
-  get             Retrieve configuration values for specified AI provider.
-  add             Add new model to existing configuration. Only Ollama.model can be added.
-  list            Display all configuration keys and their values.
-  del             Delete a configuration setting or section.
-  path            Display the path of the loaded configuration file.
-  validate        Check the configuration file for ignored sections, unknown options and invalid values.
+| Command | Description |
+|---|---|
+| `set` | Set configuration values. Multiple key-value pairs can be set at once. |
+| `get` | Retrieve configuration values for specified AI provider. |
+| `add` | Add new model to existing configuration. Only Ollama.model can be added. |
+| `list` | Display all configuration keys and their values. |
+| `del` | Delete a configuration setting or section. |
+| `path` | Display the path of the loaded configuration file. |
+| `validate` | Check the configuration file for ignored sections, unknown options and invalid values. |
 
-FLAGS:
-  -h, --help        Show help
+## Flags
 
-EXAMPLES:
-  aic2 config set <key>=<value> [<key>=<value> ...]
-  aic2 config get [<key> [<key> ...]]
-  aic2 config add <key>=<value> [<key>=<value> ...]
-  aic2 config del <key>
-  aic2 config list
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+
+## Examples
+
+```sh
+aic2 config set <key>=<value> [<key>=<value> ...]
+aic2 config get [<key> [<key> ...]]
+aic2 config add <key>=<value> [<key>=<value> ...]
+aic2 config del <key>
+aic2 config list
 ```
 
 ---
@@ -4239,8 +4399,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/config-path/
 
 # aicommit2 config path
 
-Display the path of the loaded configuration file.
-
 ## What does `aicommit2 config path` do?
 
 Display the path of the loaded configuration file. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4249,33 +4407,39 @@ Display the path of the loaded configuration file. Every flag it takes is listed
 aicommit2 config path --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage configuration settings
+```sh
+aicommit2 config [flags...] <mode> [key=value...]
+config <command>
+```
 
-USAGE:
-  aicommit2 config [flags...] <mode> [key=value...]
-  config <command>
+## Commands
 
-COMMANDS:
-  set             Set configuration values. Multiple key-value pairs can be set at once.
-  get             Retrieve configuration values for specified AI provider.
-  add             Add new model to existing configuration. Only Ollama.model can be added.
-  list            Display all configuration keys and their values.
-  del             Delete a configuration setting or section.
-  path            Display the path of the loaded configuration file.
-  validate        Check the configuration file for ignored sections, unknown options and invalid values.
+| Command | Description |
+|---|---|
+| `set` | Set configuration values. Multiple key-value pairs can be set at once. |
+| `get` | Retrieve configuration values for specified AI provider. |
+| `add` | Add new model to existing configuration. Only Ollama.model can be added. |
+| `list` | Display all configuration keys and their values. |
+| `del` | Delete a configuration setting or section. |
+| `path` | Display the path of the loaded configuration file. |
+| `validate` | Check the configuration file for ignored sections, unknown options and invalid values. |
 
-FLAGS:
-  -h, --help        Show help
+## Flags
 
-EXAMPLES:
-  aic2 config set <key>=<value> [<key>=<value> ...]
-  aic2 config get [<key> [<key> ...]]
-  aic2 config add <key>=<value> [<key>=<value> ...]
-  aic2 config del <key>
-  aic2 config list
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+
+## Examples
+
+```sh
+aic2 config set <key>=<value> [<key>=<value> ...]
+aic2 config get [<key> [<key> ...]]
+aic2 config add <key>=<value> [<key>=<value> ...]
+aic2 config del <key>
+aic2 config list
 ```
 
 ---
@@ -4286,8 +4450,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/config-set/
 
 # aicommit2 config set
 
-Set configuration values. Multiple key-value pairs can be set at once.
-
 ## What does `aicommit2 config set` do?
 
 Set configuration values. Multiple key-value pairs can be set at once. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4296,33 +4458,39 @@ Set configuration values. Multiple key-value pairs can be set at once. Every fla
 aicommit2 config set --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage configuration settings
+```sh
+aicommit2 config [flags...] <mode> [key=value...]
+config <command>
+```
 
-USAGE:
-  aicommit2 config [flags...] <mode> [key=value...]
-  config <command>
+## Commands
 
-COMMANDS:
-  set             Set configuration values. Multiple key-value pairs can be set at once.
-  get             Retrieve configuration values for specified AI provider.
-  add             Add new model to existing configuration. Only Ollama.model can be added.
-  list            Display all configuration keys and their values.
-  del             Delete a configuration setting or section.
-  path            Display the path of the loaded configuration file.
-  validate        Check the configuration file for ignored sections, unknown options and invalid values.
+| Command | Description |
+|---|---|
+| `set` | Set configuration values. Multiple key-value pairs can be set at once. |
+| `get` | Retrieve configuration values for specified AI provider. |
+| `add` | Add new model to existing configuration. Only Ollama.model can be added. |
+| `list` | Display all configuration keys and their values. |
+| `del` | Delete a configuration setting or section. |
+| `path` | Display the path of the loaded configuration file. |
+| `validate` | Check the configuration file for ignored sections, unknown options and invalid values. |
 
-FLAGS:
-  -h, --help        Show help
+## Flags
 
-EXAMPLES:
-  aic2 config set <key>=<value> [<key>=<value> ...]
-  aic2 config get [<key> [<key> ...]]
-  aic2 config add <key>=<value> [<key>=<value> ...]
-  aic2 config del <key>
-  aic2 config list
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+
+## Examples
+
+```sh
+aic2 config set <key>=<value> [<key>=<value> ...]
+aic2 config get [<key> [<key> ...]]
+aic2 config add <key>=<value> [<key>=<value> ...]
+aic2 config del <key>
+aic2 config list
 ```
 
 ---
@@ -4333,8 +4501,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/config-validate/
 
 # aicommit2 config validate
 
-Check the configuration file for ignored sections, unknown options and invalid values.
-
 ## What does `aicommit2 config validate` do?
 
 Check the configuration file for ignored sections, unknown options and invalid values. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4343,33 +4509,39 @@ Check the configuration file for ignored sections, unknown options and invalid v
 aicommit2 config validate --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage configuration settings
+```sh
+aicommit2 config [flags...] <mode> [key=value...]
+config <command>
+```
 
-USAGE:
-  aicommit2 config [flags...] <mode> [key=value...]
-  config <command>
+## Commands
 
-COMMANDS:
-  set             Set configuration values. Multiple key-value pairs can be set at once.
-  get             Retrieve configuration values for specified AI provider.
-  add             Add new model to existing configuration. Only Ollama.model can be added.
-  list            Display all configuration keys and their values.
-  del             Delete a configuration setting or section.
-  path            Display the path of the loaded configuration file.
-  validate        Check the configuration file for ignored sections, unknown options and invalid values.
+| Command | Description |
+|---|---|
+| `set` | Set configuration values. Multiple key-value pairs can be set at once. |
+| `get` | Retrieve configuration values for specified AI provider. |
+| `add` | Add new model to existing configuration. Only Ollama.model can be added. |
+| `list` | Display all configuration keys and their values. |
+| `del` | Delete a configuration setting or section. |
+| `path` | Display the path of the loaded configuration file. |
+| `validate` | Check the configuration file for ignored sections, unknown options and invalid values. |
 
-FLAGS:
-  -h, --help        Show help
+## Flags
 
-EXAMPLES:
-  aic2 config set <key>=<value> [<key>=<value> ...]
-  aic2 config get [<key> [<key> ...]]
-  aic2 config add <key>=<value> [<key>=<value> ...]
-  aic2 config del <key>
-  aic2 config list
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+
+## Examples
+
+```sh
+aic2 config set <key>=<value> [<key>=<value> ...]
+aic2 config get [<key> [<key> ...]]
+aic2 config add <key>=<value> [<key>=<value> ...]
+aic2 config del <key>
+aic2 config list
 ```
 
 ---
@@ -4380,8 +4552,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/config/
 
 # aicommit2 config
 
-Manage configuration settings.
-
 ## What does `aicommit2 config` do?
 
 Manage configuration settings. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4390,33 +4560,39 @@ Manage configuration settings. Every flag it takes is listed below; print the sa
 aicommit2 config --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage configuration settings
+```sh
+aicommit2 config [flags...] <mode> [key=value...]
+config <command>
+```
 
-USAGE:
-  aicommit2 config [flags...] <mode> [key=value...]
-  config <command>
+## Commands
 
-COMMANDS:
-  set             Set configuration values. Multiple key-value pairs can be set at once.
-  get             Retrieve configuration values for specified AI provider.
-  add             Add new model to existing configuration. Only Ollama.model can be added.
-  list            Display all configuration keys and their values.
-  del             Delete a configuration setting or section.
-  path            Display the path of the loaded configuration file.
-  validate        Check the configuration file for ignored sections, unknown options and invalid values.
+| Command | Description |
+|---|---|
+| [`set`](config-set.md) | Set configuration values. Multiple key-value pairs can be set at once. |
+| [`get`](config-get.md) | Retrieve configuration values for specified AI provider. |
+| [`add`](config-add.md) | Add new model to existing configuration. Only Ollama.model can be added. |
+| [`list`](config-list.md) | Display all configuration keys and their values. |
+| [`del`](config-del.md) | Delete a configuration setting or section. |
+| [`path`](config-path.md) | Display the path of the loaded configuration file. |
+| [`validate`](config-validate.md) | Check the configuration file for ignored sections, unknown options and invalid values. |
 
-FLAGS:
-  -h, --help        Show help
+## Flags
 
-EXAMPLES:
-  aic2 config set <key>=<value> [<key>=<value> ...]
-  aic2 config get [<key> [<key> ...]]
-  aic2 config add <key>=<value> [<key>=<value> ...]
-  aic2 config del <key>
-  aic2 config list
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+
+## Examples
+
+```sh
+aic2 config set <key>=<value> [<key>=<value> ...]
+aic2 config get [<key> [<key> ...]]
+aic2 config add <key>=<value> [<key>=<value> ...]
+aic2 config del <key>
+aic2 config list
 ```
 
 ---
@@ -4427,8 +4603,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/doctor/
 
 # aicommit2 doctor
 
-Check health status of configured AI providers.
-
 ## What does `aicommit2 doctor` do?
 
 Check health status of configured AI providers. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4437,19 +4611,22 @@ Check health status of configured AI providers. Every flag it takes is listed be
 aicommit2 doctor --help
 ```
 
-## Reference
+## Usage
 
-```text
-Check health status of configured AI providers
+```sh
+aicommit2 doctor [flags...]
+```
 
-USAGE:
-  aicommit2 doctor [flags...]
+## Flags
 
-FLAGS:
-  -h, --help        Show help
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
 
-EXAMPLES:
-  aicommit2 doctor
+## Examples
+
+```sh
+aicommit2 doctor
 ```
 
 ---
@@ -4460,8 +4637,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/github-login/
 
 # aicommit2 github-login
 
-Login to GitHub and setup access to GitHub Models.
-
 ## What does `aicommit2 github-login` do?
 
 Login to GitHub and setup access to GitHub Models. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4470,21 +4645,24 @@ Login to GitHub and setup access to GitHub Models. Every flag it takes is listed
 aicommit2 github-login --help
 ```
 
-## Reference
+## Usage
 
-```text
-Login to GitHub and setup access to GitHub Models
+```sh
+aicommit2 github-login [flags...]
+```
 
-USAGE:
-  aicommit2 github-login [flags...]
+## Flags
 
-FLAGS:
-  -h, --help                  Show help
-  -t, --token <string>        Manually provide a GitHub token for authentication
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+| `-t, --token <string>` | - | Manually provide a GitHub token for authentication |
 
-EXAMPLES:
-  aic2 github-login
-  aic2 github-login --token github_pat_xxxxxxxxxxxxxxxxxxxx
+## Examples
+
+```sh
+aic2 github-login
+aic2 github-login --token github_pat_xxxxxxxxxxxxxxxxxxxx
 ```
 
 ---
@@ -4495,8 +4673,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/hook/
 
 # aicommit2 hook
 
-Install or uninstall the Git prepare-commit-msg hook.
-
 ## What does `aicommit2 hook` do?
 
 Install or uninstall the Git prepare-commit-msg hook. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4505,20 +4681,23 @@ Install or uninstall the Git prepare-commit-msg hook. Every flag it takes is lis
 aicommit2 hook --help
 ```
 
-## Reference
+## Usage
 
-```text
-Install or uninstall the Git prepare-commit-msg hook
+```sh
+aicommit2 hook [flags...] <install/uninstall>
+```
 
-USAGE:
-  aicommit2 hook [flags...] <install/uninstall>
+## Flags
 
-FLAGS:
-  -h, --help        Show help
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
 
-EXAMPLES:
-  aic2 hook install
-  aic2 hook uninstall
+## Examples
+
+```sh
+aic2 hook install
+aic2 hook uninstall
 ```
 
 ---
@@ -4529,8 +4708,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/log/
 
 # aicommit2 log
 
-Manage log files generated by the application.
-
 ## What does `aicommit2 log` do?
 
 Manage log files generated by the application. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4539,22 +4716,25 @@ Manage log files generated by the application. Every flag it takes is listed bel
 aicommit2 log --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage log files generated by the application
+```sh
+aicommit2 log [flags...] <action>
+```
 
-USAGE:
-  aicommit2 log [flags...] <action>
+## Flags
 
-FLAGS:
-  -h, --help        Show help
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
 
-EXAMPLES:
-  aic2 log list        # List all log files
-  aic2 log path        # Show logs directory path
-  aic2 log open        # Open logs directory
-  aic2 log removeAll   # Remove all log files
+## Examples
+
+```sh
+aic2 log list        # List all log files
+aic2 log path        # Show logs directory path
+aic2 log open        # Open logs directory
+aic2 log removeAll   # Remove all log files
 ```
 
 ---
@@ -4565,8 +4745,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/rewrite/
 
 # aicommit2 rewrite
 
-Rewrite the commit message of a commit using AI (defaults to HEAD).
-
 ## What does `aicommit2 rewrite` do?
 
 Rewrite the commit message of a commit using AI (defaults to HEAD). Every flag it takes is listed below; print the same list in your terminal with:
@@ -4575,33 +4753,36 @@ Rewrite the commit message of a commit using AI (defaults to HEAD). Every flag i
 aicommit2 rewrite --help
 ```
 
-## Reference
+## Usage
 
-```text
-Rewrite the commit message of a commit using AI (defaults to HEAD)
+```sh
+aicommit2 rewrite [flags...] [commit-hash]
+```
 
-USAGE:
-  aicommit2 rewrite [flags...] [commit-hash]
+## Flags
 
-FLAGS:
-  -s, --auto-select              Automatically select the first successfully generated message (skips the picker and the final confirmation)
-  -y, --confirm                  Skip confirmation when rewriting after message generation (default: false)
-      --disable-lowercase        Disable automatic lowercase conversion of commit messages
-  -d, --dry-run                  Generate commit message without rewriting (output only)
-  -e, --edit                     Open the AI-generated commit message in your default editor
-  -g, --generate <number>        Number of messages to generate (Warning: generating multiple costs more) (default: 1)
-  -h, --help                     Show help
-  -i, --include-body             Force include commit body in all generated messages
-  -l, --locale <string>          Locale to use for the generated commit messages (default: en)
-  -p, --prompt <string>          Custom prompt to let users fine-tune provided prompt
-  -t, --type <string>            Type of commit message to generate (default: conventional)
-  -v, --verbose                  Enable verbose logging for this run
+| Flag | Default | Description |
+|---|---|---|
+| `-s, --auto-select` | - | Automatically select the first successfully generated message (skips the picker and the final confirmation) |
+| `-y, --confirm` | `false` | Skip confirmation when rewriting after message generation |
+| `--disable-lowercase` | - | Disable automatic lowercase conversion of commit messages |
+| `-d, --dry-run` | - | Generate commit message without rewriting (output only) |
+| `-e, --edit` | - | Open the AI-generated commit message in your default editor |
+| `-g, --generate <number>` | `1` | Number of messages to generate (Warning: generating multiple costs more) |
+| `-h, --help` | - | Show help |
+| `-i, --include-body` | - | Force include commit body in all generated messages |
+| `-l, --locale <string>` | `en` | Locale to use for the generated commit messages |
+| `-p, --prompt <string>` | - | Custom prompt to let users fine-tune provided prompt |
+| `-t, --type <string>` | `conventional` | Type of commit message to generate |
+| `-v, --verbose` | - | Enable verbose logging for this run |
 
-EXAMPLES:
-  aicommit2 rewrite
-  aicommit2 rewrite -g 3
-  aicommit2 rewrite abc1234
-  aicommit2 rewrite HEAD~2 --dry-run
+## Examples
+
+```sh
+aicommit2 rewrite
+aicommit2 rewrite -g 3
+aicommit2 rewrite abc1234
+aicommit2 rewrite HEAD~2 --dry-run
 ```
 
 ---
@@ -4612,8 +4793,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/setup/
 
 # aicommit2 setup
 
-Interactive setup wizard for configuring AI providers, or set up integrations.
-
 ## What does `aicommit2 setup` do?
 
 Interactive setup wizard for configuring AI providers, or set up integrations. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4622,24 +4801,27 @@ Interactive setup wizard for configuring AI providers, or set up integrations. E
 aicommit2 setup --help
 ```
 
-## Reference
+## Usage
 
-```text
-Interactive setup wizard for configuring AI providers, or set up integrations
+```sh
+aicommit2 setup [flags...] [integration]
+```
 
-USAGE:
-  aicommit2 setup [flags...] [integration]
+## Flags
 
-FLAGS:
-      --force                Overwrite an existing aicommit2 integration
-  -h, --help                 Show help
-      --key <string>         lazygit keybinding for the custom command (default: c for simple, C for fzf)
-      --mode <string>        Integration mode for lazygit setup (simple|fzf) (default: "simple")
+| Flag | Default | Description |
+|---|---|---|
+| `--force` | - | Overwrite an existing aicommit2 integration |
+| `-h, --help` | - | Show help |
+| `--key <string>` | `c for simple, C for fzf` | lazygit keybinding for the custom command |
+| `--mode <string>` | `"simple"` | Integration mode for lazygit setup (simple\|fzf) |
 
-EXAMPLES:
-  aic2 setup
-  aic2 setup lazygit
-  aic2 setup lazygit --mode fzf
+## Examples
+
+```sh
+aic2 setup
+aic2 setup lazygit
+aic2 setup lazygit --mode fzf
 ```
 
 ---
@@ -4650,8 +4832,6 @@ Source: https://tak-bro.github.io/aicommit2/reference/cli/stats/
 
 # aicommit2 stats
 
-View AI request statistics and performance metrics.
-
 ## What does `aicommit2 stats` do?
 
 View AI request statistics and performance metrics. Every flag it takes is listed below; print the same list in your terminal with:
@@ -4660,22 +4840,25 @@ View AI request statistics and performance metrics. Every flag it takes is liste
 aicommit2 stats --help
 ```
 
-## Reference
+## Usage
 
-```text
-View AI request statistics and performance metrics
+```sh
+aicommit2 stats [flags...] [action]
+```
 
-USAGE:
-  aicommit2 stats [flags...] [action]
+## Flags
 
-FLAGS:
-  -d, --days <number>        Number of days to include in statistics (default: 30) (default: 30)
-  -h, --help                 Show help
+| Flag | Default | Description |
+|---|---|---|
+| `-d, --days <number>` | `30) (default: 30` | Number of days to include in statistics |
+| `-h, --help` | - | Show help |
 
-EXAMPLES:
-  aicommit2 stats           Show statistics for last 30 days
-  aicommit2 stats -d 7      Show statistics for last 7 days
-  aicommit2 stats clear     Clear all statistics
+## Examples
+
+```sh
+aicommit2 stats           Show statistics for last 30 days
+aicommit2 stats -d 7      Show statistics for last 7 days
+aicommit2 stats clear     Clear all statistics
 ```
 
 ---

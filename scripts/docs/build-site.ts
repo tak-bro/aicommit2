@@ -74,6 +74,22 @@ const createRenderer = (source: string, routes: Map<string, string>): MarkdownIt
             token.attrSet(attr, resolveHref(value, source, routes));
         }
     };
+    // A wide table scrolls inside a region the keyboard can reach, named by the heading above it
+    md.renderer.rules.table_open = (tokens, idx, options, _env, self) => {
+        const heading = tokens
+            .slice(0, idx)
+            .reverse()
+            .findIndex(token => token.type === 'heading_open');
+        const label = heading < 0 ? 'Table' : plainText(tokens[idx - heading]?.content ?? '') || 'Table';
+        return `<div class="table-scroll" role="region" tabindex="0" aria-label="${escapeHtml(label)}">${self.renderToken(tokens, idx, options)}`;
+    };
+    md.renderer.rules.table_close = (tokens, idx, options, _env, self) => `${self.renderToken(tokens, idx, options)}</div>\n`;
+    // Every code block gets a copy button; the bar stays hidden until COPY_SCRIPT runs
+    const renderFence = md.renderer.rules.fence;
+    md.renderer.rules.fence = (tokens, idx, options, env, self) =>
+        `<div class="code-block"><div class="code-bar"><button type="button" class="copy" aria-live="polite">Copy</button></div>${
+            renderFence ? renderFence(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options)
+        }</div>\n`;
     md.renderer.rules.link_open = (tokens, idx, options, _env, self) => {
         rewriteAttr(tokens[idx], 'href');
         return self.renderToken(tokens, idx, options);
@@ -164,11 +180,35 @@ const NAV = [
     { label: 'Config', route: 'reference/config/' },
 ];
 
+// Fills each code block's copy button; without JavaScript the bar stays hidden (site.css .code-bar)
+const COPY_SCRIPT = `<script>
+document.querySelectorAll('.code-block .copy').forEach(button => {
+    const code = button.parentElement.nextElementSibling.textContent.replace(/\\n$/, '');
+    const first = code.split('\\n').find(line => line.trim() && !line.trim().startsWith('#')) ?? '';
+    const label = 'Copy: ' + (first.length > 48 ? first.slice(0, 47) + '…' : first.trim());
+    const show = (text, name) => { button.textContent = text; button.setAttribute('aria-label', name); };
+    show('Copy', label);
+    button.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(code);
+            show('Copied', 'Copied');
+        } catch {
+            show('Copy failed, select the text', 'Copy failed, select the text');
+        }
+        setTimeout(() => show('Copy', label), 2000);
+    });
+});
+</script>`;
+
 const layout = (page: Page, title: string, description: string, body: string, jsonLd: object, routes: Set<string>): string => {
     const url = pageUrl(page.route);
     const fullTitle = page.route === '' ? `aicommit2: AI commit messages for Git, Jujutsu and YADM` : `${title} | aicommit2`;
     const nav = NAV.filter(item => routes.has(item.route))
-        .map(item => `<a href="${BASE_PATH}${item.route}">${item.label}</a>`)
+        .map(item => {
+            const current =
+                page.route === item.route ? ' aria-current="page"' : page.route.startsWith(item.route) ? ' aria-current="true"' : '';
+            return `<a href="${BASE_PATH}${item.route}"${current}>${item.label}</a>`;
+        })
         .join('');
     const edit = page.source.endsWith('.md') ? `<a href="${REPO_URL}/blob/main/${page.source}">Edit this page on GitHub</a> · ` : '';
     return [
@@ -187,15 +227,19 @@ const layout = (page: Page, title: string, description: string, body: string, js
         `<meta property="og:url" content="${url}">`,
         `<meta property="og:image" content="${OG_IMAGE}">`,
         '<meta name="twitter:card" content="summary_large_image">',
+        `<link rel="icon" href="${BASE_PATH}favicon.svg" type="image/svg+xml">`,
+        "<script>document.documentElement.classList.add('js')</script>",
         `<link rel="stylesheet" href="${BASE_PATH}site.css">`,
         `<script type="application/ld+json">${safeJson(jsonLd)}</script>`,
         '</head>',
         '<body>',
-        `<header><a class="brand" href="${BASE_PATH}">aicommit2</a><nav>${nav}<a href="${REPO_URL}">GitHub</a></nav></header>`,
-        '<main>',
+        '<a class="skip" href="#main">Skip to content</a>',
+        `<header><a class="brand" href="${BASE_PATH}">aicommit2</a><nav aria-label="Main">${nav}<a href="${REPO_URL}">GitHub</a></nav></header>`,
+        '<main id="main">',
         body,
         '</main>',
         `<footer>${edit}MIT License · <a href="${BASE_PATH}llms.txt">llms.txt</a></footer>`,
+        COPY_SCRIPT,
         '</body>',
         '</html>',
         '',
@@ -294,6 +338,7 @@ export const buildSite = async (root: string): Promise<Page[]> => {
         copyFile(path.join(root, 'llms.txt'), path.join(out, 'llms.txt')),
         copyFile(path.join(root, 'llms-full.txt'), path.join(out, 'llms-full.txt')),
         copyFile(path.join(root, 'scripts/docs/site.css'), path.join(out, 'site.css')),
+        copyFile(path.join(root, 'scripts/docs/favicon.svg'), path.join(out, 'favicon.svg')),
     ]);
     return pages;
 };

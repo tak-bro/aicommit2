@@ -2,8 +2,6 @@
 
 # aicommit2 hook
 
-Install or uninstall the Git prepare-commit-msg hook.
-
 ## What does `aicommit2 hook` do?
 
 Install or uninstall the Git prepare-commit-msg hook. Every flag it takes is listed below; print the same list in your terminal with:
@@ -12,18 +10,21 @@ Install or uninstall the Git prepare-commit-msg hook. Every flag it takes is lis
 aicommit2 hook --help
 ```
 
-## Reference
+## Usage
 
-```text
-Install or uninstall the Git prepare-commit-msg hook
+```sh
+aicommit2 hook [flags...] <install/uninstall>
+```
 
-USAGE:
-  aicommit2 hook [flags...] <install/uninstall>
+## Flags
 
-FLAGS:
-  -h, --help        Show help
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
 
-EXAMPLES:
-  aic2 hook install
-  aic2 hook uninstall
+## Examples
+
+```sh
+aic2 hook install
+aic2 hook uninstall
 ```

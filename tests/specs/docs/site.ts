@@ -45,6 +45,22 @@ export default testSuite(({ describe }) => {
             expect(html).toMatch('href="/aicommit2/settings/"');
         });
 
+        test('tables scroll inside a focusable region named by their heading', () => {
+            const html = renderPage(
+                { source: 'docs/x.md', route: 'x/', markdown: '# X\n\n## Config keys\n\n| a | b |\n|---|---|\n| 1 | 2 |\n' },
+                routes
+            );
+            expect(html).toMatch('<div class="table-scroll" role="region" tabindex="0" aria-label="Config keys"><table>');
+            expect(html).toMatch('</table>\n</div>');
+        });
+
+        test('code blocks carry a copy button', () => {
+            const html = renderPage({ source: 'docs/x.md', route: 'x/', markdown: '# X\n\n```sh\nnpm i -g x\n```\n' }, routes);
+            expect(html).toMatch(
+                '<div class="code-block"><div class="code-bar"><button type="button" class="copy" aria-live="polite">Copy</button></div><pre>'
+            );
+        });
+
         test('question H2s become FAQ entries with their commands', () => {
             const tokens = new MarkdownIt().parse(
                 '# T\n\n## How do I install it?\n\nRun:\n\n```sh\nnpm i -g x\nx setup\n```\n\n## Not a question\n\ntext\n',

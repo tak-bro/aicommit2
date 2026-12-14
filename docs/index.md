@@ -8,9 +8,15 @@ A command-line tool that turns a staged diff into a commit message. It supports 
 
 ## How do I install aicommit2?
 
+With Homebrew:
+
 ```sh
 brew install aicommit2
-# or
+```
+
+Or with npm:
+
+```sh
 npm install -g aicommit2
 ```
 

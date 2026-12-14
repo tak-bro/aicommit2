@@ -2,8 +2,6 @@
 
 # aicommit2 github-login
 
-Login to GitHub and setup access to GitHub Models.
-
 ## What does `aicommit2 github-login` do?
 
 Login to GitHub and setup access to GitHub Models. Every flag it takes is listed below; print the same list in your terminal with:
@@ -12,19 +10,22 @@ Login to GitHub and setup access to GitHub Models. Every flag it takes is listed
 aicommit2 github-login --help
 ```
 
-## Reference
+## Usage
 
-```text
-Login to GitHub and setup access to GitHub Models
+```sh
+aicommit2 github-login [flags...]
+```
 
-USAGE:
-  aicommit2 github-login [flags...]
+## Flags
 
-FLAGS:
-  -h, --help                  Show help
-  -t, --token <string>        Manually provide a GitHub token for authentication
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+| `-t, --token <string>` | - | Manually provide a GitHub token for authentication |
 
-EXAMPLES:
-  aic2 github-login
-  aic2 github-login --token github_pat_xxxxxxxxxxxxxxxxxxxx
+## Examples
+
+```sh
+aic2 github-login
+aic2 github-login --token github_pat_xxxxxxxxxxxxxxxxxxxx
 ```

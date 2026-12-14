@@ -12,6 +12,7 @@ import {
     parseCommands,
     renderDefault,
     renderDocs,
+    renderHelp,
     writeDocs,
 } from '../../../scripts/docs/generate.js';
 import { isPublished, providerDocPath } from '../../../scripts/docs/site-paths.js';
@@ -59,6 +60,45 @@ export default testSuite(({ describe }) => {
             }
             expect(docs.get('llms.txt')).toMatch('(https://tak-bro.github.io/aicommit2/providers/openai/)');
             expect(docs.get('llms.txt')).toMatch('(https://tak-bro.github.io/aicommit2/reference/cli/config-set/)');
+        });
+
+        test('CLI help renders as usage, a flag table with defaults, and examples', () => {
+            const help = [
+                'Rewrite a commit',
+                '',
+                'USAGE:',
+                '  aicommit2 rewrite [flags...]',
+                '',
+                'COMMANDS:',
+                '  set         Set configuration values.',
+                '',
+                'FLAGS - MESSAGE OPTIONS:',
+                '    -g, --generate <number>        Number of messages (default: 1)',
+                '',
+                '  BEHAVIOR:',
+                '    -y, --confirm                  Skip confirmation | fast (default: false)',
+                '        --watch-commit',
+                '',
+                'EXAMPLES:',
+                '  aicommit2 rewrite -g 3',
+            ].join('\n');
+            const md = renderHelp(help, ['config']);
+            expect(md).toMatch('## Usage\n\n```sh\naicommit2 rewrite [flags...]\n```');
+            expect(md).toMatch('| [`set`](config-set.md) | Set configuration values. |');
+            expect(md).toMatch('### Message options\n\n| Flag | Default | Description |');
+            expect(md).toMatch('| `-g, --generate <number>` | `1` | Number of messages |');
+            expect(md).toMatch('### Behavior');
+            expect(md).toMatch('| `-y, --confirm` | `false` | Skip confirmation \\| fast |');
+            expect(md).toMatch('| `--watch-commit` | - | |');
+            expect(md).toMatch('## Examples\n\n```sh\naicommit2 rewrite -g 3\n```');
+            expect(renderHelp('help for x', [])).toBe('```text\nhelp for x\n```');
+        });
+
+        test('a provider page opens with its setup command, quoted for the shell', async () => {
+            const docs = await renderDocs(root, fakeHelp);
+            const page = docs.get(providerDocPath('OPENAI')) ?? '';
+            expect(page).toMatch('aicommit2 config set OPENAI.key="<your key>"');
+            expect(page.indexOf('## How do I use')).toBeLessThan(page.indexOf('| Fact | Value |'));
         });
 
         test('environment values never reach the rendered docs', async () => {

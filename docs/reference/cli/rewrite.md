@@ -2,8 +2,6 @@
 
 # aicommit2 rewrite
 
-Rewrite the commit message of a commit using AI (defaults to HEAD).
-
 ## What does `aicommit2 rewrite` do?
 
 Rewrite the commit message of a commit using AI (defaults to HEAD). Every flag it takes is listed below; print the same list in your terminal with:
@@ -12,31 +10,34 @@ Rewrite the commit message of a commit using AI (defaults to HEAD). Every flag i
 aicommit2 rewrite --help
 ```
 
-## Reference
+## Usage
 
-```text
-Rewrite the commit message of a commit using AI (defaults to HEAD)
+```sh
+aicommit2 rewrite [flags...] [commit-hash]
+```
 
-USAGE:
-  aicommit2 rewrite [flags...] [commit-hash]
+## Flags
 
-FLAGS:
-  -s, --auto-select              Automatically select the first successfully generated message (skips the picker and the final confirmation)
-  -y, --confirm                  Skip confirmation when rewriting after message generation (default: false)
-      --disable-lowercase        Disable automatic lowercase conversion of commit messages
-  -d, --dry-run                  Generate commit message without rewriting (output only)
-  -e, --edit                     Open the AI-generated commit message in your default editor
-  -g, --generate <number>        Number of messages to generate (Warning: generating multiple costs more) (default: 1)
-  -h, --help                     Show help
-  -i, --include-body             Force include commit body in all generated messages
-  -l, --locale <string>          Locale to use for the generated commit messages (default: en)
-  -p, --prompt <string>          Custom prompt to let users fine-tune provided prompt
-  -t, --type <string>            Type of commit message to generate (default: conventional)
-  -v, --verbose                  Enable verbose logging for this run
+| Flag | Default | Description |
+|---|---|---|
+| `-s, --auto-select` | - | Automatically select the first successfully generated message (skips the picker and the final confirmation) |
+| `-y, --confirm` | `false` | Skip confirmation when rewriting after message generation |
+| `--disable-lowercase` | - | Disable automatic lowercase conversion of commit messages |
+| `-d, --dry-run` | - | Generate commit message without rewriting (output only) |
+| `-e, --edit` | - | Open the AI-generated commit message in your default editor |
+| `-g, --generate <number>` | `1` | Number of messages to generate (Warning: generating multiple costs more) |
+| `-h, --help` | - | Show help |
+| `-i, --include-body` | - | Force include commit body in all generated messages |
+| `-l, --locale <string>` | `en` | Locale to use for the generated commit messages |
+| `-p, --prompt <string>` | - | Custom prompt to let users fine-tune provided prompt |
+| `-t, --type <string>` | `conventional` | Type of commit message to generate |
+| `-v, --verbose` | - | Enable verbose logging for this run |
 
-EXAMPLES:
-  aicommit2 rewrite
-  aicommit2 rewrite -g 3
-  aicommit2 rewrite abc1234
-  aicommit2 rewrite HEAD~2 --dry-run
+## Examples
+
+```sh
+aicommit2 rewrite
+aicommit2 rewrite -g 3
+aicommit2 rewrite abc1234
+aicommit2 rewrite HEAD~2 --dry-run
 ```

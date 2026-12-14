@@ -2,8 +2,6 @@
 
 # aicommit2 stats
 
-View AI request statistics and performance metrics.
-
 ## What does `aicommit2 stats` do?
 
 View AI request statistics and performance metrics. Every flag it takes is listed below; print the same list in your terminal with:
@@ -12,20 +10,23 @@ View AI request statistics and performance metrics. Every flag it takes is liste
 aicommit2 stats --help
 ```
 
-## Reference
+## Usage
 
-```text
-View AI request statistics and performance metrics
+```sh
+aicommit2 stats [flags...] [action]
+```
 
-USAGE:
-  aicommit2 stats [flags...] [action]
+## Flags
 
-FLAGS:
-  -d, --days <number>        Number of days to include in statistics (default: 30) (default: 30)
-  -h, --help                 Show help
+| Flag | Default | Description |
+|---|---|---|
+| `-d, --days <number>` | `30) (default: 30` | Number of days to include in statistics |
+| `-h, --help` | - | Show help |
 
-EXAMPLES:
-  aicommit2 stats           Show statistics for last 30 days
-  aicommit2 stats -d 7      Show statistics for last 7 days
-  aicommit2 stats clear     Clear all statistics
+## Examples
+
+```sh
+aicommit2 stats           Show statistics for last 30 days
+aicommit2 stats -d 7      Show statistics for last 7 days
+aicommit2 stats clear     Clear all statistics
 ```

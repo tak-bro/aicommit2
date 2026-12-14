@@ -13,7 +13,7 @@ Install with `npm install -g aicommit2` or `brew install aicommit2`, then run `a
 - [Git hooks](https://tak-bro.github.io/aicommit2/guide/git-hooks/): You can integrate aicommit2 with Git via the prepare-commit-msg hook. This lets you use Git like you normally would, and edit the commit message before…
 - [Git](https://tak-bro.github.io/aicommit2/guide/git/)
 - [Health check](https://tak-bro.github.io/aicommit2/guide/health-check/): Use the doctor command to check the status of your configured AI providers and integrations:
-- [Installation](https://tak-bro.github.io/aicommit2/guide/installation/): If you use the Nix package manager, aicommit2 can be installed directly using the provided flake:
+- [Installation](https://tak-bro.github.io/aicommit2/guide/installation/): Via Homebrew (recommended for macOS/Linux):
 - [Jujutsu (jj)](https://tak-bro.github.io/aicommit2/guide/jujutsu/): aicommit2 also supports Jujutsu (jj) repositories:
 - [LazyGit integration](https://tak-bro.github.io/aicommit2/guide/lazygit/): aicommit2 integrates with LazyGit so you can generate commit messages without leaving the LazyGit UI.
 - [Logging](https://tak-bro.github.io/aicommit2/guide/logging/): The application utilizes two distinct logging systems to provide comprehensive insights into its operations:
@@ -26,43 +26,43 @@ Install with `npm install -g aicommit2` or `brew install aicommit2`, then run `a
 
 ## Providers
 
-- [Anthropic](https://tak-bro.github.io/aicommit2/providers/anthropic/): The Anthropic API key. To get started with Anthropic Claude, request access to their API at anthropic.com/earlyaccess.
+- [Anthropic](https://tak-bro.github.io/aicommit2/providers/anthropic/): Then stage your changes and run it:
 - [Amazon Bedrock](https://tak-bro.github.io/aicommit2/providers/bedrock/): Requires AWS credentials. Configure via AWS CLI or set region + access keys.
-- [Claude Code (Preview)](https://tak-bro.github.io/aicommit2/providers/claude-code/): Use your locally installed Claude Code CLI as a commit message provider. Requests run through your Claude subscription (Pro/Max) — no API key required.
-- [Codestral](https://tak-bro.github.io/aicommit2/providers/codestral/)
-- [Cohere](https://tak-bro.github.io/aicommit2/providers/cohere/): The Cohere API key. If you don't have one, please sign up and get the API key in Cohere Dashboard.
+- [Claude Code (Preview)](https://tak-bro.github.io/aicommit2/providers/claude-code/): Then stage your changes and run it:
+- [Codestral](https://tak-bro.github.io/aicommit2/providers/codestral/): Then stage your changes and run it:
+- [Cohere](https://tak-bro.github.io/aicommit2/providers/cohere/): Then stage your changes and run it:
 - [OpenAI API-Compatible Services](https://tak-bro.github.io/aicommit2/providers/compatible/): You can configure any OpenAI API-compatible service by adding a configuration section with the compatible=true option. This allows you to use services that…
 - [GitHub Copilot SDK (Preview)](https://tak-bro.github.io/aicommit2/providers/copilot-sdk/): Uses local Copilot SDK auth flow (via Copilot CLI session), not GitHub Models API keys. Install/authenticate Copilot CLI first.
-- [Deepseek](https://tak-bro.github.io/aicommit2/providers/deepseek/): aicommit2 does not maintain a strict allowlist of model names; unsupported names surface as API errors from DeepSeek.
-- [Gemini CLI (Preview)](https://tak-bro.github.io/aicommit2/providers/gemini-cli/): Use your locally installed Gemini CLI as a commit message provider. Requests run through your Gemini CLI login (free tier or Google AI subscription) — no API…
-- [Gemini](https://tak-bro.github.io/aicommit2/providers/gemini/): The Gemini API key. If you don't have one, create a key in Google AI Studio.
+- [Deepseek](https://tak-bro.github.io/aicommit2/providers/deepseek/): Then stage your changes and run it:
+- [Gemini CLI (Preview)](https://tak-bro.github.io/aicommit2/providers/gemini-cli/): Then stage your changes and run it:
+- [Gemini](https://tak-bro.github.io/aicommit2/providers/gemini/): Then stage your changes and run it:
 - [GitHub Models](https://tak-bro.github.io/aicommit2/providers/github-models/): Use a GitHub personal access token (including githubpat...). Run aic2 github-login for browser-based auth.
-- [Groq](https://tak-bro.github.io/aicommit2/providers/groq/): The Groq API key. If you don't have one, please sign up and get the API key in Groq Console.
+- [Groq](https://tak-bro.github.io/aicommit2/providers/groq/): Then stage your changes and run it:
 - [Hugging Face](https://tak-bro.github.io/aicommit2/providers/huggingface/): Requires a Hugging Face cookie for authentication.
-- [Mistral & Codestral](https://tak-bro.github.io/aicommit2/providers/mistral/): The Mistral API key. If you don't have one, please sign up and subscribe in Mistral Console.
+- [Mistral & Codestral](https://tak-bro.github.io/aicommit2/providers/mistral/): Then stage your changes and run it:
 - [Ollama](https://tak-bro.github.io/aicommit2/providers/ollama/): Ollama runs locally — no API key needed. Make sure Ollama is running.
-- [OpenAI](https://tak-bro.github.io/aicommit2/providers/openai/): The OpenAI API key. You can retrieve it from OpenAI API Keys page.
+- [OpenAI](https://tak-bro.github.io/aicommit2/providers/openai/): Then stage your changes and run it:
 - [OpenRouter](https://tak-bro.github.io/aicommit2/providers/openrouter/): OpenRouter supports many upstream models. Keep openrouter/auto, choose a specific model slug, or set free to race JSON-capable free models.
-- [Perplexity](https://tak-bro.github.io/aicommit2/providers/perplexity/): The Perplexity API key. If you don't have one, please sign up and get the API key in Perplexity
+- [Perplexity](https://tak-bro.github.io/aicommit2/providers/perplexity/): Then stage your changes and run it:
 
 ## CLI reference
 
-- [aicommit2](https://tak-bro.github.io/aicommit2/reference/cli/aicommit2/): A Reactive CLI that generates commit messages for Git and Jujutsu with various AI.
-- [aicommit2 config add](https://tak-bro.github.io/aicommit2/reference/cli/config-add/): Add new model to existing configuration. Only Ollama.model can be added.
-- [aicommit2 config del](https://tak-bro.github.io/aicommit2/reference/cli/config-del/): Delete a configuration setting or section.
-- [aicommit2 config get](https://tak-bro.github.io/aicommit2/reference/cli/config-get/): Retrieve configuration values for specified AI provider.
-- [aicommit2 config list](https://tak-bro.github.io/aicommit2/reference/cli/config-list/): Display all configuration keys and their values.
-- [aicommit2 config path](https://tak-bro.github.io/aicommit2/reference/cli/config-path/): Display the path of the loaded configuration file.
-- [aicommit2 config set](https://tak-bro.github.io/aicommit2/reference/cli/config-set/): Set configuration values. Multiple key-value pairs can be set at once.
-- [aicommit2 config validate](https://tak-bro.github.io/aicommit2/reference/cli/config-validate/): Check the configuration file for ignored sections, unknown options and invalid values.
-- [aicommit2 config](https://tak-bro.github.io/aicommit2/reference/cli/config/): Manage configuration settings.
-- [aicommit2 doctor](https://tak-bro.github.io/aicommit2/reference/cli/doctor/): Check health status of configured AI providers.
-- [aicommit2 github-login](https://tak-bro.github.io/aicommit2/reference/cli/github-login/): Login to GitHub and setup access to GitHub Models.
-- [aicommit2 hook](https://tak-bro.github.io/aicommit2/reference/cli/hook/): Install or uninstall the Git prepare-commit-msg hook.
-- [aicommit2 log](https://tak-bro.github.io/aicommit2/reference/cli/log/): Manage log files generated by the application.
-- [aicommit2 rewrite](https://tak-bro.github.io/aicommit2/reference/cli/rewrite/): Rewrite the commit message of a commit using AI (defaults to HEAD).
-- [aicommit2 setup](https://tak-bro.github.io/aicommit2/reference/cli/setup/): Interactive setup wizard for configuring AI providers, or set up integrations.
-- [aicommit2 stats](https://tak-bro.github.io/aicommit2/reference/cli/stats/): View AI request statistics and performance metrics.
+- [aicommit2](https://tak-bro.github.io/aicommit2/reference/cli/aicommit2/): A Reactive CLI that generates commit messages for Git and Jujutsu with various AI. Every flag it takes is listed below; print the same list in your terminal…
+- [aicommit2 config add](https://tak-bro.github.io/aicommit2/reference/cli/config-add/): Add new model to existing configuration. Only Ollama.model can be added. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 config del](https://tak-bro.github.io/aicommit2/reference/cli/config-del/): Delete a configuration setting or section. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 config get](https://tak-bro.github.io/aicommit2/reference/cli/config-get/): Retrieve configuration values for specified AI provider. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 config list](https://tak-bro.github.io/aicommit2/reference/cli/config-list/): Display all configuration keys and their values. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 config path](https://tak-bro.github.io/aicommit2/reference/cli/config-path/): Display the path of the loaded configuration file. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 config set](https://tak-bro.github.io/aicommit2/reference/cli/config-set/): Set configuration values. Multiple key-value pairs can be set at once. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 config validate](https://tak-bro.github.io/aicommit2/reference/cli/config-validate/): Check the configuration file for ignored sections, unknown options and invalid values. Every flag it takes is listed below; print the same list in your…
+- [aicommit2 config](https://tak-bro.github.io/aicommit2/reference/cli/config/): Manage configuration settings. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 doctor](https://tak-bro.github.io/aicommit2/reference/cli/doctor/): Check health status of configured AI providers. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 github-login](https://tak-bro.github.io/aicommit2/reference/cli/github-login/): Login to GitHub and setup access to GitHub Models. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 hook](https://tak-bro.github.io/aicommit2/reference/cli/hook/): Install or uninstall the Git prepare-commit-msg hook. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 log](https://tak-bro.github.io/aicommit2/reference/cli/log/): Manage log files generated by the application. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 rewrite](https://tak-bro.github.io/aicommit2/reference/cli/rewrite/): Rewrite the commit message of a commit using AI (defaults to HEAD). Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 setup](https://tak-bro.github.io/aicommit2/reference/cli/setup/): Interactive setup wizard for configuring AI providers, or set up integrations. Every flag it takes is listed below; print the same list in your terminal with:
+- [aicommit2 stats](https://tak-bro.github.io/aicommit2/reference/cli/stats/): View AI request statistics and performance metrics. Every flag it takes is listed below; print the same list in your terminal with:
 - [Configuration keys](https://tak-bro.github.io/aicommit2/reference/config/): Every key aicommit2 reads from its INI config file, taken from the config parsers in the source. A default is what aicommit2 uses when the key is not set.
 
 ## More

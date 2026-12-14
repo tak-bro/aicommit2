@@ -2,8 +2,6 @@
 
 # aicommit2 config validate
 
-Check the configuration file for ignored sections, unknown options and invalid values.
-
 ## What does `aicommit2 config validate` do?
 
 Check the configuration file for ignored sections, unknown options and invalid values. Every flag it takes is listed below; print the same list in your terminal with:
@@ -12,31 +10,37 @@ Check the configuration file for ignored sections, unknown options and invalid v
 aicommit2 config validate --help
 ```
 
-## Reference
+## Usage
 
-```text
-Manage configuration settings
+```sh
+aicommit2 config [flags...] <mode> [key=value...]
+config <command>
+```
 
-USAGE:
-  aicommit2 config [flags...] <mode> [key=value...]
-  config <command>
+## Commands
 
-COMMANDS:
-  set             Set configuration values. Multiple key-value pairs can be set at once.
-  get             Retrieve configuration values for specified AI provider.
-  add             Add new model to existing configuration. Only Ollama.model can be added.
-  list            Display all configuration keys and their values.
-  del             Delete a configuration setting or section.
-  path            Display the path of the loaded configuration file.
-  validate        Check the configuration file for ignored sections, unknown options and invalid values.
+| Command | Description |
+|---|---|
+| `set` | Set configuration values. Multiple key-value pairs can be set at once. |
+| `get` | Retrieve configuration values for specified AI provider. |
+| `add` | Add new model to existing configuration. Only Ollama.model can be added. |
+| `list` | Display all configuration keys and their values. |
+| `del` | Delete a configuration setting or section. |
+| `path` | Display the path of the loaded configuration file. |
+| `validate` | Check the configuration file for ignored sections, unknown options and invalid values. |
 
-FLAGS:
-  -h, --help        Show help
+## Flags
 
-EXAMPLES:
-  aic2 config set <key>=<value> [<key>=<value> ...]
-  aic2 config get [<key> [<key> ...]]
-  aic2 config add <key>=<value> [<key>=<value> ...]
-  aic2 config del <key>
-  aic2 config list
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | - | Show help |
+
+## Examples
+
+```sh
+aic2 config set <key>=<value> [<key>=<value> ...]
+aic2 config get [<key> [<key> ...]]
+aic2 config add <key>=<value> [<key>=<value> ...]
+aic2 config del <key>
+aic2 config list
 ```
