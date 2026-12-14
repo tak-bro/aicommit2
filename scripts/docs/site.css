@@ -58,10 +58,18 @@ header nav {
 
 a {
     color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.brand,
+header nav a {
     text-decoration: none;
 }
 
-a:hover {
+.brand:hover,
+header nav a:hover,
+header nav a[aria-current] {
     text-decoration: underline;
 }
 
