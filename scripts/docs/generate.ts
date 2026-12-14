@@ -92,6 +92,98 @@ export const parseCommands = (help: string): HelpCommand[] => {
 
 const sentence = (text: string): string => text.replace(/\.$/, '');
 
+const SECTION_HEAD = /^([A-Z][A-Z -]*):$/;
+const GROUP_HEAD = /^\s+([A-Z][A-Z ]*):$/;
+const FLAG_LINE = /^\s+(-{1,2}\S.*?)(?:\s{2,}(.+))?$/;
+const FENCE = '\`\`\`';
+
+const ACRONYMS = new Set(['AI', 'CLI', 'VCS']);
+
+/** "BEHAVIOR" → "Behavior", "VCS SELECTION" → "VCS selection" */
+const titleCase = (text: string): string =>
+    text
+        .split(' ')
+        .map((word, index) => (ACRONYMS.has(word) ? word : index === 0 ? word.charAt(0) + word.slice(1).toLowerCase() : word.toLowerCase()))
+        .join(' ');
+
+/** Escapes a help string for a markdown table cell: pipes split cells, raw angle brackets would be read as HTML */
+const cell = (text: string): string => text.replace(/\|/g, '\\|').replace(/</g, '&lt;');
+
+const flagRow = (line: string): string | undefined => {
+    const match = line.match(FLAG_LINE);
+    if (!match) {
+        return undefined;
+    }
+    const [, flag, rest = ''] = match;
+    const withDefault = rest.match(/^(.*?)\s*\(default: (.*)\)$/);
+    const description = cell((withDefault ? withDefault[1] : rest).trim());
+    const defaultValue = withDefault ? `\`${withDefault[2]}\`` : '';
+    return ['', `\`${flag.trim()}\``, defaultValue, description, ''].join(' | ').trim().replace(/ {2}/g, ' ');
+};
+
+/**
+ * The markdown for one `--help` text: usage and examples as shell blocks, commands and flags as tables (flag groups
+ * become H3s), anything else as plain text. Commands link to their own page, which exists two levels deep.
+ */
+export const renderHelp = (help: string, words: string[]): string => {
+    const lines = help.split('\n');
+    const starts = lines.flatMap((line, index) => (SECTION_HEAD.test(line) ? [index] : []));
+    if (starts.length === 0) {
+        return [FENCE + 'text', help, FENCE].join('\n');
+    }
+    const blocks: string[] = [];
+    let flagsOpen = false;
+    starts.forEach((start, position) => {
+        const title = lines[start].replace(/:$/, '');
+        const filled = lines.slice(start + 1, starts[position + 1] ?? lines.length).filter(line => line.trim());
+        if (title === 'USAGE' || title === 'EXAMPLES') {
+            blocks.push(`## ${titleCase(title)}`, [FENCE + 'sh', ...filled.map(line => line.trim()), FENCE].join('\n'));
+            return;
+        }
+        if (title === 'COMMANDS') {
+            const rows = parseCommands(lines.slice(start).join('\n')).map(command => {
+                const name = words.length < 2 ? `[\`${command.name}\`](${[...words, command.name].join('-')}.md)` : `\`${command.name}\``;
+                return `| ${name} | ${cell(command.description)} |`;
+            });
+            blocks.push('## Commands', ['| Command | Description |', '|---|---|', ...rows].join('\n'));
+            return;
+        }
+        if (title.startsWith('FLAGS')) {
+            if (!flagsOpen) {
+                blocks.push('## Flags');
+                flagsOpen = true;
+            }
+            let table: string[] = [];
+            const flush = (): void => {
+                if (table.length > 0) {
+                    blocks.push(['| Flag | Default | Description |', '|---|---|---|', ...table].join('\n'));
+                    table = [];
+                }
+            };
+            const group = title.split(' - ')[1];
+            if (group) {
+                blocks.push(`### ${titleCase(group)}`);
+            }
+            filled.forEach(line => {
+                const head = line.match(GROUP_HEAD);
+                if (head) {
+                    flush();
+                    blocks.push(`### ${titleCase(head[1])}`);
+                    return;
+                }
+                const row = flagRow(line);
+                if (row) {
+                    table.push(row);
+                }
+            });
+            flush();
+            return;
+        }
+        blocks.push(`## ${titleCase(title)}`, [FENCE + 'text', ...filled, FENCE].join('\n'));
+    });
+    return blocks.join('\n\n');
+};
+
 const cliPage = (words: string[], description: string, help: string): string => {
     const command = ['aicommit2', ...words].join(' ');
     return [
@@ -99,21 +191,15 @@ const cliPage = (words: string[], description: string, help: string): string => 
         '',
         `# ${command}`,
         '',
-        `${sentence(description)}.`,
-        '',
         `## What does \`${command}\` do?`,
         '',
         `${sentence(description)}. Every flag it takes is listed below; print the same list in your terminal with:`,
         '',
-        '```sh',
+        FENCE + 'sh',
         `${command} --help`,
-        '```',
+        FENCE,
         '',
-        '## Reference',
-        '',
-        '```text',
-        help,
-        '```',
+        renderHelp(help, words),
         '',
     ].join('\n');
 };

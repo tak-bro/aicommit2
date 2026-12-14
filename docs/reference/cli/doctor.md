@@ -2,8 +2,6 @@
 
 # aicommit2 doctor
 
-Check health status of configured AI providers.
-
 ## What does `aicommit2 doctor` do?
 
 Check health status of configured AI providers. Every flag it takes is listed below; print the same list in your terminal with:
@@ -12,17 +10,20 @@ Check health status of configured AI providers. Every flag it takes is listed be
 aicommit2 doctor --help
 ```
 
-## Reference
+## Usage
 
-```text
-Check health status of configured AI providers
+```sh
+aicommit2 doctor [flags...]
+```
 
-USAGE:
-  aicommit2 doctor [flags...]
+## Flags
 
-FLAGS:
-  -h, --help        Show help
+| Flag | Default | Description |
+|---|---|---|
+| `-h, --help` | | Show help |
 
-EXAMPLES:
-  aicommit2 doctor
+## Examples
+
+```sh
+aicommit2 doctor
 ```

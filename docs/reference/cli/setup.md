@@ -2,8 +2,6 @@
 
 # aicommit2 setup
 
-Interactive setup wizard for configuring AI providers, or set up integrations.
-
 ## What does `aicommit2 setup` do?
 
 Interactive setup wizard for configuring AI providers, or set up integrations. Every flag it takes is listed below; print the same list in your terminal with:
@@ -12,22 +10,25 @@ Interactive setup wizard for configuring AI providers, or set up integrations. E
 aicommit2 setup --help
 ```
 
-## Reference
+## Usage
 
-```text
-Interactive setup wizard for configuring AI providers, or set up integrations
+```sh
+aicommit2 setup [flags...] [integration]
+```
 
-USAGE:
-  aicommit2 setup [flags...] [integration]
+## Flags
 
-FLAGS:
-      --force                Overwrite an existing aicommit2 integration
-  -h, --help                 Show help
-      --key <string>         lazygit keybinding for the custom command (default: c for simple, C for fzf)
-      --mode <string>        Integration mode for lazygit setup (simple|fzf) (default: "simple")
+| Flag | Default | Description |
+|---|---|---|
+| `--force` | | Overwrite an existing aicommit2 integration |
+| `-h, --help` | | Show help |
+| `--key <string>` | `c for simple, C for fzf` | lazygit keybinding for the custom command |
+| `--mode <string>` | `"simple"` | Integration mode for lazygit setup (simple\|fzf) |
 
-EXAMPLES:
-  aic2 setup
-  aic2 setup lazygit
-  aic2 setup lazygit --mode fzf
+## Examples
+
+```sh
+aic2 setup
+aic2 setup lazygit
+aic2 setup lazygit --mode fzf
 ```
