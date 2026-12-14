@@ -2,7 +2,7 @@ import { expect, testSuite } from 'manten';
 import MarkdownIt from 'markdown-it';
 
 import { extractFaqs, renderPage, resolveHref } from '../../../scripts/docs/build-site.js';
-import { githubSlug } from '../../../scripts/docs/site-paths.js';
+import { docDescription, githubSlug } from '../../../scripts/docs/site-paths.js';
 
 const routes = new Map([
     ['docs/providers/openai.md', 'providers/openai/'],
@@ -29,6 +29,21 @@ export default testSuite(({ describe }) => {
             expect(githubSlug('Contributors ✨')).toBe('contributors-');
             expect(githubSlug('How do I use `aicommit2 rewrite`?')).toBe('how-do-i-use-aicommit2-rewrite');
             expect(githubSlug('<a href="https://openai.com/">OpenAI</a>')).toBe('openai');
+        });
+
+        test('descriptions skip code lead-ins and list continuations', () => {
+            // A short lone lead-in says nothing on its own, so the next paragraph is the description
+            expect(docDescription('# T\n\nThen stage your changes and run it:\n\n```sh\nx\n```\n\nReal prose.\n')).toBe('Real prose.');
+            // An indented block belongs to the list item above it
+            expect(docDescription('# T\n\n- item\n\n    More about the item.\n\nPage prose.\n')).toBe('Page prose.');
+            // A longer lone lead-in reads as a sentence once its colon is a full stop
+            expect(docDescription('# T\n\nInstall aicommit2 globally with npm on any machine that has Node 18 or later:\n')).toBe(
+                'Install aicommit2 globally with npm on any machine that has Node 18 or later.'
+            );
+            // Earlier sentences stay and the lead-in sentence goes
+            expect(docDescription('# T\n\naicommit2 writes commit messages. Install it with npm:\n')).toBe(
+                'aicommit2 writes commit messages.'
+            );
         });
 
         test('relative links in raw HTML are rewritten too', () => {
