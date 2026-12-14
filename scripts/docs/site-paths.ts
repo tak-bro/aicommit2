@@ -43,7 +43,7 @@ export const stripInline = (text: string): string =>
  * before it; a short lone lead-in ("Then stage your changes and run it:") says nothing on its own, so skip it; a
  * longer one reads as a sentence once the colon is a full stop.
  */
-const leadIn = (text: string): string => {
+const dropCodeIntro = (text: string): string => {
     if (!text.endsWith(':')) {
         return text;
     }
@@ -64,7 +64,7 @@ export const docDescription = (markdown: string, maxLength = 160): string => {
     const text =
         paragraphs
             .filter(block => block && !/^(#|\||-|\*|>|```|<|!\[|\d+\.)/.test(block))
-            .map(block => leadIn(stripInline(block.replace(/\s+/g, ' '))))
+            .map(block => dropCodeIntro(stripInline(block.replace(/\s+/g, ' '))))
             .find(Boolean) ?? '';
     if (text.length <= maxLength) {
         return text;
