@@ -12,8 +12,8 @@ const routes = new Map([
 export default testSuite(({ describe }) => {
     describe('docs site', ({ test }) => {
         test('relative links go to site routes, other repo files to GitHub', () => {
-            expect(resolveHref('./openai.md#setup', 'docs/providers/anthropic.md', routes)).toBe('/aicommit2/providers/openai/#setup');
-            expect(resolveHref('../settings.md', 'docs/providers/anthropic.md', routes)).toBe('/aicommit2/settings/');
+            expect(resolveHref('./openai.md#setup', 'docs/providers/anthropic.md', routes)).toBe('/providers/openai/#setup');
+            expect(resolveHref('../settings.md', 'docs/providers/anthropic.md', routes)).toBe('/settings/');
             expect(resolveHref('../../README.md#configuration', 'docs/providers/openai.md', routes)).toBe(
                 'https://github.com/tak-bro/aicommit2/blob/main/README.md#configuration'
             );
@@ -42,7 +42,7 @@ export default testSuite(({ describe }) => {
                 routes
             );
             expect(html).toMatch('src="https://github.com/tak-bro/aicommit2/raw/main/img/demo.gif"');
-            expect(html).toMatch('href="/aicommit2/settings/"');
+            expect(html).toMatch('href="/settings/"');
         });
 
         test('tables scroll inside a focusable region named by their heading', () => {

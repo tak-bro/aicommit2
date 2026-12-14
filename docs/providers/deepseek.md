@@ -5,6 +5,8 @@
 
 ## How do I use DeepSeek with aicommit2?
 
+To use DeepSeek with aicommit2, save your API key in the `DEEPSEEK` config section, then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set DEEPSEEK.key="<your key>"
 ```

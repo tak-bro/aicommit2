@@ -5,6 +5,8 @@
 
 ## How do I use Hugging Face with aicommit2?
 
+To use Hugging Face with aicommit2, run `aicommit2 setup` and pick how to authenticate, then stage your changes and run `aicommit2`.
+
 Requires a Hugging Face cookie for authentication.
 
 ```sh

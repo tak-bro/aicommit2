@@ -19,10 +19,15 @@ jobs:
         name: Check, build and audit docs
         runs-on: ubuntu-latest
         timeout-minutes: 10
+        outputs:
+            docs_changed: ${{ steps.indexnow.outputs.docs_changed }}
+            indexnow: ${{ steps.indexnow.outputs.body }}
         steps:
             - uses: actions/checkout@v4
               with:
                   persist-credentials: false
+                  # The parent commit tells the deploy job whether the site's sources changed
+                  fetch-depth: 2
 
             - uses: actions/setup-node@v4
               with:
@@ -44,6 +49,16 @@ jobs:
               run: |
                   pnpm docs:audit
                   pnpm docs:audit --links
+
+            # The IndexNow request for the deploy job: every sitemap URL, and the key file the build wrote
+            - id: indexnow
+              if: github.event_name != 'pull_request'
+              run: |
+                  if git diff --quiet HEAD^ HEAD -- docs README.md scripts/docs package.json; then changed=false; else changed=true; fi
+                  key=$(find site-dist -maxdepth 1 -name '*.txt' | grep -oE '[0-9a-f]{32}' | head -1)
+                  urls=$(grep -oE '<loc>[^<]+' site-dist/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -sc .)
+                  body=$(jq -nc --arg key "$key" --argjson urls "$urls" '{host: "aicommit2.taklabs.dev", key: $key, keyLocation: "https://aicommit2.taklabs.dev/\($key).txt", urlList: $urls}')
+                  { echo "docs_changed=$changed"; echo "body=$body"; } >> "$GITHUB_OUTPUT"
 
             # Deploys only after a maintainer turns on Pages (Settings → Pages → GitHub Actions)
             # and sets the repository variable DOCS_PAGES_ENABLED=true, so main stays green until then
@@ -67,3 +82,14 @@ jobs:
         steps:
             - id: deployment
               uses: actions/deploy-pages@v4
+
+            # Tells Bing, Naver and the other IndexNow engines that the pages changed (Google reads the sitemap), only
+            # when this push changed what the site is built from. A failed ping does not fail the deploy.
+            - name: Ping IndexNow
+              if: needs.build.outputs.docs_changed == 'true'
+              continue-on-error: true
+              env:
+                  BODY: ${{ needs.build.outputs.indexnow }}
+              run: |
+                  curl -sS -m 20 -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+                      -d "$BODY" -o /dev/null -w 'IndexNow: HTTP %{http_code}\n'

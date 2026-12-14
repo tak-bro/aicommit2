@@ -5,6 +5,8 @@
 
 ## How do I use OpenRouter with aicommit2?
 
+To use OpenRouter with aicommit2, save your API key in the `OPENROUTER` config section, then stage your changes and run `aicommit2`.
+
 OpenRouter supports many upstream models. Keep openrouter/auto, choose a specific model slug, or set free to race JSON-capable free models.
 
 ```sh

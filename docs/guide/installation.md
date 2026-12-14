@@ -2,6 +2,8 @@
 
 ## How do I install aicommit2?
 
+Install aicommit2 with Homebrew (`brew install aicommit2`) on macOS or Linux, or with npm (`npm install -g aicommit2`, Node.js 18 or later). Then configure at least one AI provider and run `aicommit2` in a repository with staged changes.
+
 1. Install _aicommit2_.
 
    Via Homebrew (recommended for macOS/Linux):

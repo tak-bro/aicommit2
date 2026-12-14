@@ -5,6 +5,8 @@
 
 ## How do I use Groq with aicommit2?
 
+To use Groq with aicommit2, save your API key in the `GROQ` config section, then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set GROQ.key="<your key>"
 ```

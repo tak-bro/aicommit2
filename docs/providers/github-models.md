@@ -5,6 +5,8 @@
 
 ## How do I use GitHub Models with aicommit2?
 
+To use GitHub Models with aicommit2, save your API key in the `GITHUB_MODELS` config section, then stage your changes and run `aicommit2`.
+
 Use a GitHub personal access token (including github_pat_...). Run `aic2 github-login` for browser-based auth.
 
 ```sh

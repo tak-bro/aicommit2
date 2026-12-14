@@ -5,6 +5,8 @@
 
 ## How do I use OpenAI (ChatGPT) with aicommit2?
 
+To use OpenAI (ChatGPT) with aicommit2, save your API key in the `OPENAI` config section, then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set OPENAI.key="<your key>"
 ```

@@ -5,6 +5,8 @@
 
 ## How do I use Anthropic (Claude) with aicommit2?
 
+To use Anthropic (Claude) with aicommit2, save your API key in the `ANTHROPIC` config section, then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set ANTHROPIC.key="<your key>"
 ```

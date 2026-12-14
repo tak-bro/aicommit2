@@ -5,6 +5,8 @@
 
 ## How do I use Mistral AI with aicommit2?
 
+To use Mistral AI with aicommit2, save your API key in the `MISTRAL` config section, then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set MISTRAL.key="<your key>"
 ```

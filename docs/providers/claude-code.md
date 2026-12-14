@@ -5,6 +5,8 @@
 
 ## How do I use Claude Code (Preview) with aicommit2?
 
+To use Claude Code (Preview) with aicommit2, set a model in the `CLAUDE_CODE` config section (it signs in with your local CLI login, so no API key is needed), then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set CLAUDE_CODE.model=<model>
 ```
