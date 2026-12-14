@@ -1,6 +1,6 @@
 #!/bin/sh
 # Lighthouse SEO score of three representative pages: the home page, a provider page and a CLI reference page.
-# Builds the site with its URLs on a local origin, serves it under /aicommit2/ like GitHub Pages and prints
+# Builds the site with its URLs on a local origin, serves it at the root like the custom domain and prints
 # "seo=<score>" per page. Needs Chrome, python3 and network access for npx. Rebuilds the normal site on exit.
 set -eu
 
@@ -18,9 +18,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-(cd "$root" && DOCS_SITE_URL="http://127.0.0.1:$port/aicommit2/" pnpm -s docs:build >/dev/null)
-ln -s "$root/site-dist" "$serve/aicommit2"
-python3 -m http.server "$port" --bind 127.0.0.1 --directory "$serve" >/dev/null 2>&1 &
+(cd "$root" && DOCS_SITE_URL="http://127.0.0.1:$port/" pnpm -s docs:build >/dev/null)
+python3 -m http.server "$port" --bind 127.0.0.1 --directory "$root/site-dist" >/dev/null 2>&1 &
 server=$!
 sleep 1
 
@@ -33,7 +32,7 @@ fi
 scores=""
 for page in "" providers/openai/ reference/cli/rewrite/; do
     report="$serve/report.json"
-    npx -y lighthouse@12.8.2 "http://127.0.0.1:$port/aicommit2/$page" --only-categories=seo --output=json \
+    npx -y lighthouse@12.8.2 "http://127.0.0.1:$port/$page" --only-categories=seo --output=json \
         --output-path="$report" --quiet --chrome-flags="$chrome_flags" >/dev/null
     score=$(node -e 'const r = require(process.argv[1]); console.log(Math.round(r.categories.seo.score * 100))' "$report")
     scores="$scores seo=$score"
