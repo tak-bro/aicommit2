@@ -25,7 +25,7 @@ const attr = (html: string, pattern: RegExp): string | undefined => html.match(p
 
 const ids = (html: string): Set<string> => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]));
 
-/** A site path (/aicommit2/x/#y) → the built file and anchor it points at */
+/** A site path (/x/#y) → the built file and anchor it points at */
 const targetOf = (out: string, href: string): { file: string; anchor?: string } => {
     const [pathname, anchor] = href.slice(BASE_PATH.length).split('#');
     const file = !pathname || pathname.endsWith('/') ? path.join(out, pathname, 'index.html') : path.join(out, pathname);

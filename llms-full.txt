@@ -4,7 +4,7 @@
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/compare/
+Source: https://aicommit2.taklabs.dev/compare/
 
 # aicommit2 vs aicommits vs opencommit
 
@@ -30,7 +30,7 @@ Pick aicommit2 when you want several AI providers to answer at once and choose t
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/code-review/
+Source: https://aicommit2.taklabs.dev/guide/code-review/
 
 # Code review
 
@@ -85,7 +85,7 @@ The template supports the same `{locale}`, `{type}`, `{generate}`, `{maxLength}`
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/configuration/
+Source: https://aicommit2.taklabs.dev/guide/configuration/
 
 # Configuration
 
@@ -357,7 +357,7 @@ aicommit2 config set ANTHROPIC.includeBody=true
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/custom-prompt/
+Source: https://aicommit2.taklabs.dev/guide/custom-prompt/
 
 # Custom prompt template
 
@@ -429,7 +429,7 @@ This ensures that the output is consistently formatted as a JSON array, regardle
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/diff-compression/
+Source: https://aicommit2.taklabs.dev/guide/diff-compression/
 
 # Diff compression
 
@@ -467,7 +467,7 @@ aicommit2 config set diffCompression=none
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/git-hooks/
+Source: https://aicommit2.taklabs.dev/guide/git-hooks/
 
 # Git hooks
 
@@ -541,7 +541,7 @@ Or manually delete the `.git/hooks/prepare-commit-msg` file.
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/git/
+Source: https://aicommit2.taklabs.dev/guide/git/
 
 # Git
 
@@ -559,7 +559,7 @@ aicommit2
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/health-check/
+Source: https://aicommit2.taklabs.dev/guide/health-check/
 
 # Health check
 
@@ -596,7 +596,7 @@ Status icons:
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/installation/
+Source: https://aicommit2.taklabs.dev/guide/installation/
 
 # Installation
 
@@ -743,7 +743,7 @@ npm update -g aicommit2
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/jujutsu/
+Source: https://aicommit2.taklabs.dev/guide/jujutsu/
 
 # Jujutsu (jj)
 
@@ -797,7 +797,7 @@ jj init
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/lazygit/
+Source: https://aicommit2.taklabs.dev/guide/lazygit/
 
 # LazyGit integration
 
@@ -938,7 +938,7 @@ customCommands:
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/logging/
+Source: https://aicommit2.taklabs.dev/guide/logging/
 
 # Logging
 
@@ -1017,7 +1017,7 @@ aicommit2 log removeAll
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/project-config/
+Source: https://aicommit2.taklabs.dev/guide/project-config/
 
 # Project configuration
 
@@ -1066,7 +1066,7 @@ Only listed providers that are otherwise configured run. When both the global an
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/statistics/
+Source: https://aicommit2.taklabs.dev/guide/statistics/
 
 # Statistics
 
@@ -1110,7 +1110,7 @@ Statistics are stored locally at `~/.config/aicommit2/stats.json`. Use `aicommit
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/usage/
+Source: https://aicommit2.taklabs.dev/guide/usage/
 
 # Usage
 
@@ -1266,7 +1266,7 @@ aicommit2 rewrite -i              # Include the commit body in the rewritten mes
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/vcs-detection/
+Source: https://aicommit2.taklabs.dev/guide/vcs-detection/
 
 # Version control detection
 
@@ -1304,7 +1304,7 @@ aicommit2 --jj
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/watch-mode/
+Source: https://aicommit2.taklabs.dev/guide/watch-mode/
 
 # Watch commit mode
 
@@ -1340,7 +1340,7 @@ aicommit2 config set [MODEL].watchMode="true"
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/guide/yadm/
+Source: https://aicommit2.taklabs.dev/guide/yadm/
 
 # YADM
 
@@ -1381,7 +1381,7 @@ yadm clone <url>
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/
+Source: https://aicommit2.taklabs.dev/
 
 # aicommit2
 
@@ -1431,7 +1431,7 @@ Every config key and its default is in the [configuration reference](reference/c
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/anthropic/
+Source: https://aicommit2.taklabs.dev/providers/anthropic/
 
 # <a href="https://console.anthropic.com/" target="_blank">Anthropic</a>
 
@@ -1526,7 +1526,7 @@ aicommit2 config set ANTHROPIC.model="claude-3-5-sonnet-20240620"
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/bedrock/
+Source: https://aicommit2.taklabs.dev/providers/bedrock/
 
 # <a href="https://aws.amazon.com/bedrock/" target="_blank">Amazon Bedrock</a>
 
@@ -2055,7 +2055,7 @@ Some newer models only work with the prefixed inference profile format.
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/claude-code/
+Source: https://aicommit2.taklabs.dev/providers/claude-code/
 
 # Claude Code (Preview)
 
@@ -2140,7 +2140,7 @@ claude -p --output-format json --model <model> --system-prompt <prompt> --tools 
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/codestral/
+Source: https://aicommit2.taklabs.dev/providers/codestral/
 
 # Codestral
 
@@ -2173,7 +2173,7 @@ aicommit2
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/cohere/
+Source: https://aicommit2.taklabs.dev/providers/cohere/
 
 # <a href="https://cohere.com/" target="_blank">Cohere</a>
 
@@ -2259,7 +2259,7 @@ aicommit2 config set COHERE.model="command-r-08-2024"
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/compatible/
+Source: https://aicommit2.taklabs.dev/providers/compatible/
 
 # OpenAI API-Compatible Services
 
@@ -2333,7 +2333,7 @@ model=qwen/qwen3-235b-a22b:free
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/copilot-sdk/
+Source: https://aicommit2.taklabs.dev/providers/copilot-sdk/
 
 # GitHub Copilot SDK (Preview)
 
@@ -2569,7 +2569,7 @@ Do not use classic `ghp_` PAT in `GITHUB_TOKEN`. Use a Fine-Grained PAT or Copil
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/deepseek/
+Source: https://aicommit2.taklabs.dev/providers/deepseek/
 
 # <a href="https://www.deepseek.com/" target="_blank">Deepseek</a>
 
@@ -2706,7 +2706,7 @@ Optional: `high` or `max`. Used when thinking mode is enabled; defaults to `high
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/gemini-cli/
+Source: https://aicommit2.taklabs.dev/providers/gemini-cli/
 
 # Gemini CLI (Preview)
 
@@ -2796,7 +2796,7 @@ The diff and instructions are sent on stdin. Output is parsed from the single JS
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/gemini/
+Source: https://aicommit2.taklabs.dev/providers/gemini/
 
 # <a href="https://gemini.google.com/" target="_blank">Gemini</a>
 
@@ -2898,7 +2898,7 @@ Gemini does not support the following options in General Settings.
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/github-models/
+Source: https://aicommit2.taklabs.dev/providers/github-models/
 
 # <a href="https://github.com/marketplace/models" target="_blank">GitHub Models</a>
 
@@ -3218,7 +3218,7 @@ You can find additional information at the link:
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/groq/
+Source: https://aicommit2.taklabs.dev/providers/groq/
 
 # <a href="https://groq.com/" target="_blank">Groq</a>
 
@@ -3311,7 +3311,7 @@ aicommit2 config set GROQ.model="llama-3.3-70b-versatile"
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/huggingface/
+Source: https://aicommit2.taklabs.dev/providers/huggingface/
 
 # Hugging Face
 
@@ -3345,7 +3345,7 @@ aicommit2
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/mistral/
+Source: https://aicommit2.taklabs.dev/providers/mistral/
 
 # <a href="https://mistral.ai/" target="_blank">Mistral</a> & <a href="https://mistral.ai/news/codestral" target="_blank">Codestral</a>
 
@@ -3464,7 +3464,7 @@ aicommit2 config set CODESTRAL.model="codestral-2501"
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/ollama/
+Source: https://aicommit2.taklabs.dev/providers/ollama/
 
 # <a href="https://ollama.com/" target="_blank">Ollama</a>
 
@@ -3696,7 +3696,7 @@ aicommit2
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/openai/
+Source: https://aicommit2.taklabs.dev/providers/openai/
 
 # OpenAI
 
@@ -3817,7 +3817,7 @@ aicommit2 config set OPENAI.topP=0.2
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/openrouter/
+Source: https://aicommit2.taklabs.dev/providers/openrouter/
 
 # <a href="https://openrouter.ai/" target="_blank">OpenRouter</a>
 
@@ -4003,7 +4003,7 @@ The chat completions path used by the OpenAI SDK.
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/providers/perplexity/
+Source: https://aicommit2.taklabs.dev/providers/perplexity/
 
 # <a href="https://docs.perplexity.ai/" target="_blank">Perplexity</a>
 
@@ -4095,7 +4095,7 @@ aicommit2 config set PERPLEXITY.model="sonar"
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/aicommit2/
+Source: https://aicommit2.taklabs.dev/reference/cli/aicommit2/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4195,7 +4195,7 @@ aicommit2 <command>
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/config-add/
+Source: https://aicommit2.taklabs.dev/reference/cli/config-add/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4246,7 +4246,7 @@ aic2 config list
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/config-del/
+Source: https://aicommit2.taklabs.dev/reference/cli/config-del/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4297,7 +4297,7 @@ aic2 config list
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/config-get/
+Source: https://aicommit2.taklabs.dev/reference/cli/config-get/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4348,7 +4348,7 @@ aic2 config list
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/config-list/
+Source: https://aicommit2.taklabs.dev/reference/cli/config-list/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4399,7 +4399,7 @@ aic2 config list
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/config-path/
+Source: https://aicommit2.taklabs.dev/reference/cli/config-path/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4450,7 +4450,7 @@ aic2 config list
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/config-set/
+Source: https://aicommit2.taklabs.dev/reference/cli/config-set/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4501,7 +4501,7 @@ aic2 config list
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/config-validate/
+Source: https://aicommit2.taklabs.dev/reference/cli/config-validate/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4552,7 +4552,7 @@ aic2 config list
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/config/
+Source: https://aicommit2.taklabs.dev/reference/cli/config/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4603,7 +4603,7 @@ aic2 config list
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/doctor/
+Source: https://aicommit2.taklabs.dev/reference/cli/doctor/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4637,7 +4637,7 @@ aicommit2 doctor
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/github-login/
+Source: https://aicommit2.taklabs.dev/reference/cli/github-login/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4673,7 +4673,7 @@ aic2 github-login --token github_pat_xxxxxxxxxxxxxxxxxxxx
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/hook/
+Source: https://aicommit2.taklabs.dev/reference/cli/hook/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4708,7 +4708,7 @@ aic2 hook uninstall
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/log/
+Source: https://aicommit2.taklabs.dev/reference/cli/log/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4745,7 +4745,7 @@ aic2 log removeAll   # Remove all log files
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/rewrite/
+Source: https://aicommit2.taklabs.dev/reference/cli/rewrite/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4793,7 +4793,7 @@ aicommit2 rewrite HEAD~2 --dry-run
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/setup/
+Source: https://aicommit2.taklabs.dev/reference/cli/setup/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4832,7 +4832,7 @@ aic2 setup lazygit --mode fzf
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/cli/stats/
+Source: https://aicommit2.taklabs.dev/reference/cli/stats/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -4869,7 +4869,7 @@ aicommit2 stats clear     Clear all statistics
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/reference/config/
+Source: https://aicommit2.taklabs.dev/reference/config/
 
 <!-- generated by scripts/docs/generate.ts from source; edit the source, then run pnpm docs:gen -->
 
@@ -5500,7 +5500,7 @@ aicommit2 config set OPENAI.model=gpt-4o-mini
 
 ---
 
-Source: https://tak-bro.github.io/aicommit2/settings/
+Source: https://aicommit2.taklabs.dev/settings/
 
 # General Settings
 

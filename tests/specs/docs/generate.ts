@@ -58,8 +58,8 @@ export default testSuite(({ describe }) => {
             for (const rel of ['aicommit2', 'config', 'stats', 'config-set']) {
                 expect(docs.has(`docs/reference/cli/${rel}.md`)).toBe(true);
             }
-            expect(docs.get('llms.txt')).toMatch('(https://tak-bro.github.io/aicommit2/providers/openai/)');
-            expect(docs.get('llms.txt')).toMatch('(https://tak-bro.github.io/aicommit2/reference/cli/config-set/)');
+            expect(docs.get('llms.txt')).toMatch('(https://aicommit2.taklabs.dev/providers/openai/)');
+            expect(docs.get('llms.txt')).toMatch('(https://aicommit2.taklabs.dev/reference/cli/config-set/)');
         });
 
         test('CLI help renders as usage, a flag table with defaults, and examples', () => {

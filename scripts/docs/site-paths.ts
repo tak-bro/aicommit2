@@ -2,7 +2,7 @@ import path from 'node:path';
 
 // DOCS_SITE_URL is only for scripts/docs/lighthouse.sh, which serves the site locally: Lighthouse fails a canonical URL
 // on another origin than the page
-export const SITE_URL = process.env.DOCS_SITE_URL ?? 'https://tak-bro.github.io/aicommit2/';
+export const SITE_URL = process.env.DOCS_SITE_URL ?? 'https://aicommit2.taklabs.dev/';
 
 // Only these pages are published and listed for answer engines; any other file under docs/ stays internal
 const PUBLISHED = [/^docs\/index\.md$/, /^docs\/(guide|providers|reference)\/.+\.md$/, /^docs\/(settings|compare)\.md$/];

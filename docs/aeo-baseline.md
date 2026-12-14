@@ -24,5 +24,5 @@ Found for 4 of 10 questions, never from the repository or the docs site.
 ## What to record next time
 
 - The same 10 questions, the same tool, and the date
-- Whether the hit is the docs site (https://tak-bro.github.io/aicommit2/), the GitHub repository, npm, or a mirror
+- Whether the hit is the docs site (https://aicommit2.taklabs.dev/), the GitHub repository, npm, or a mirror
 - Answer engines (ChatGPT, Perplexity, Claude) by hand: does the answer name aicommit2, and which page does it cite

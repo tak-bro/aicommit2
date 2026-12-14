@@ -21,7 +21,7 @@
 
 ______________________________________________________________________
 
-**Documentation: [tak-bro.github.io/aicommit2](https://tak-bro.github.io/aicommit2/)** · [llms.txt](llms.txt) for AI assistants
+**Documentation: [aicommit2.taklabs.dev](https://aicommit2.taklabs.dev/)** · [llms.txt](llms.txt) for AI assistants
 
 ## Quick start
 
