@@ -90,10 +90,57 @@ code {
 }
 
 pre {
-    overflow-x: auto;
+    margin: 0 0 1rem;
     padding: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
     border-radius: 6px;
     background: var(--code-bg);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.code-block {
+    margin: 0 0 1rem;
+}
+
+.code-block pre {
+    margin: 0;
+}
+
+.code-bar {
+    display: none;
+}
+
+.js .code-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    background: var(--code-bg);
+}
+
+.js .code-block pre {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.copy {
+    min-height: 1.75rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+}
+
+.copy:hover {
+    border-color: var(--muted);
 }
 
 :not(pre) > code {
@@ -102,9 +149,20 @@ pre {
     background: var(--code-bg);
 }
 
-table {
-    display: block;
+/* The wrapper scrolls; the edge shading shows there is more to the side and disappears at each end */
+.table-scroll {
+    margin: 0 0 1rem;
     overflow-x: auto;
+    background:
+        linear-gradient(to right, var(--bg) 30%, transparent) left / 2.5rem 100% no-repeat local,
+        linear-gradient(to left, var(--bg) 30%, transparent) right / 2.5rem 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--fg) 22%, transparent), transparent) left / 0.75rem 100%
+            no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--fg) 22%, transparent), transparent) right / 0.75rem
+            100% no-repeat scroll;
+}
+
+table {
     border-collapse: collapse;
 }
 

@@ -74,6 +74,22 @@ const createRenderer = (source: string, routes: Map<string, string>): MarkdownIt
             token.attrSet(attr, resolveHref(value, source, routes));
         }
     };
+    // A wide table scrolls inside a region the keyboard can reach, named by the heading above it
+    md.renderer.rules.table_open = (tokens, idx, options, _env, self) => {
+        const heading = tokens
+            .slice(0, idx)
+            .reverse()
+            .findIndex(token => token.type === 'heading_open');
+        const label = heading < 0 ? 'Table' : plainText(tokens[idx - heading]?.content ?? '') || 'Table';
+        return `<div class="table-scroll" role="region" tabindex="0" aria-label="${escapeHtml(label)}">${self.renderToken(tokens, idx, options)}`;
+    };
+    md.renderer.rules.table_close = (tokens, idx, options, _env, self) => `${self.renderToken(tokens, idx, options)}</div>\n`;
+    // Every code block gets a copy button; the bar stays hidden until COPY_SCRIPT runs
+    const renderFence = md.renderer.rules.fence;
+    md.renderer.rules.fence = (tokens, idx, options, env, self) =>
+        `<div class="code-block"><div class="code-bar"><button type="button" class="copy" aria-live="polite">Copy</button></div>${
+            renderFence ? renderFence(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options)
+        }</div>\n`;
     md.renderer.rules.link_open = (tokens, idx, options, _env, self) => {
         rewriteAttr(tokens[idx], 'href');
         return self.renderToken(tokens, idx, options);
@@ -164,6 +180,22 @@ const NAV = [
     { label: 'Config', route: 'reference/config/' },
 ];
 
+// Fills each code block's copy button; without JavaScript the bar stays hidden (site.css .code-bar)
+const COPY_SCRIPT = `<script>
+document.querySelectorAll('.code-block .copy').forEach(button => {
+    button.addEventListener('click', async () => {
+        const code = button.parentElement.nextElementSibling.textContent.replace(/\\n$/, '');
+        try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = 'Copied';
+        } catch {
+            button.textContent = 'Copy failed';
+        }
+        setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    });
+});
+</script>`;
+
 const layout = (page: Page, title: string, description: string, body: string, jsonLd: object, routes: Set<string>): string => {
     const url = pageUrl(page.route);
     const fullTitle = page.route === '' ? `aicommit2: AI commit messages for Git, Jujutsu and YADM` : `${title} | aicommit2`;
@@ -187,6 +219,7 @@ const layout = (page: Page, title: string, description: string, body: string, js
         `<meta property="og:url" content="${url}">`,
         `<meta property="og:image" content="${OG_IMAGE}">`,
         '<meta name="twitter:card" content="summary_large_image">',
+        "<script>document.documentElement.classList.add('js')</script>",
         `<link rel="stylesheet" href="${BASE_PATH}site.css">`,
         `<script type="application/ld+json">${safeJson(jsonLd)}</script>`,
         '</head>',
@@ -196,6 +229,7 @@ const layout = (page: Page, title: string, description: string, body: string, js
         body,
         '</main>',
         `<footer>${edit}MIT License · <a href="${BASE_PATH}llms.txt">llms.txt</a></footer>`,
+        COPY_SCRIPT,
         '</body>',
         '</html>',
         '',
