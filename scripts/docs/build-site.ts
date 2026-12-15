@@ -192,6 +192,9 @@ const AUTHOR = {
 /** IndexNow key: served at /<key>.txt; the docs workflow names it when it tells Bing and Naver the pages changed */
 const INDEXNOW_KEY = '9d80510f7cd77896ab2fec4719e65d27';
 
+/** Naver Search Advisor ownership file: Naver fetches it from the site root; deleting it unverifies the site */
+const NAVER_VERIFICATION = 'navera7d378c17066ef5f8f997c9652b92829.html';
+
 export const structuredData = (page: Page, title: string, description: string, faqs: Faq[]): object => {
     const graph: object[] = [
         {
@@ -474,6 +477,7 @@ export const buildSite = async (root: string): Promise<Page[]> => {
     await Promise.all([
         writeFile(path.join(out, 'sitemap.xml'), sitemap),
         writeFile(path.join(out, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY),
+        writeFile(path.join(out, NAVER_VERIFICATION), `naver-site-verification: ${NAVER_VERIFICATION}`),
         writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${pageUrl('sitemap.xml')}\n`),
         writeFile(path.join(out, '.nojekyll'), ''),
         copyFile(path.join(root, 'llms.txt'), path.join(out, 'llms.txt')),
