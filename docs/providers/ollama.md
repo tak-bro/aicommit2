@@ -5,6 +5,8 @@
 
 ## How do I use Ollama (Local) with aicommit2?
 
+To use Ollama (Local) with aicommit2, set a model in the `OLLAMA` config section (no API key needed), then stage your changes and run `aicommit2`.
+
 Ollama runs locally — no API key needed. Make sure Ollama is running.
 
 ```sh

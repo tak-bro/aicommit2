@@ -5,6 +5,8 @@
 
 ## How do I use Codestral with aicommit2?
 
+To use Codestral with aicommit2, save your API key in the `CODESTRAL` config section, then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set CODESTRAL.key="<your key>"
 ```

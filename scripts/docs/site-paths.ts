@@ -38,11 +38,34 @@ export const stripInline = (text: string): string =>
         .replace(/<[^>]+>/g, '')
         .trim();
 
+/**
+ * A paragraph that ends in a colon introduces the code block below it. Drop that last sentence when others come
+ * before it; a short lone lead-in ("Then stage your changes and run it:") says nothing on its own, so skip it; a
+ * longer one reads as a sentence once the colon is a full stop.
+ */
+const dropCodeIntro = (text: string): string => {
+    if (!text.endsWith(':')) {
+        return text;
+    }
+    const sentences = text.split(/(?<=[.!?])\s+/);
+    if (sentences.length > 1) {
+        return sentences.slice(0, -1).join(' ');
+    }
+    return text.length < 60 ? '' : `${text.slice(0, -1)}.`;
+};
+
 /** The first prose paragraph: no heading, table, list, quote, fence, HTML comment or image-only line */
 export const docDescription = (markdown: string, maxLength = 160): string => {
-    const paragraphs = markdown.split(/\n\s*\n/).map(block => block.trim());
-    const prose = paragraphs.find(block => block && !/^(#|\||-|\*|>|```|<|!\[|\d+\.)/.test(block));
-    const text = prose ? stripInline(prose.replace(/\s+/g, ' ')) : '';
+    // An indented block belongs to a list item above it, not to the page's own prose
+    const paragraphs = markdown
+        .split(/\n\s*\n/)
+        .filter(block => !/^[ \t]/.test(block))
+        .map(block => block.trim());
+    const text =
+        paragraphs
+            .filter(block => block && !/^(#|\||-|\*|>|```|<|!\[|\d+\.)/.test(block))
+            .map(block => dropCodeIntro(stripInline(block.replace(/\s+/g, ' '))))
+            .find(Boolean) ?? '';
     if (text.length <= maxLength) {
         return text;
     }

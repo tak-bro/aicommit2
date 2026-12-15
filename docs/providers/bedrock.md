@@ -5,6 +5,8 @@
 
 ## How do I use AWS Bedrock with aicommit2?
 
+To use AWS Bedrock with aicommit2, run `aicommit2 setup` and pick how to authenticate, then stage your changes and run `aicommit2`.
+
 Requires AWS credentials. Configure via AWS CLI or set region + access keys.
 
 ```sh

@@ -5,6 +5,8 @@
 
 ## How do I use Perplexity with aicommit2?
 
+To use Perplexity with aicommit2, save your API key in the `PERPLEXITY` config section, then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set PERPLEXITY.key="<your key>"
 ```

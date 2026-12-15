@@ -5,6 +5,8 @@
 
 ## How do I use GitHub Copilot SDK (Preview) with aicommit2?
 
+To use GitHub Copilot SDK (Preview) with aicommit2, set a model in the `COPILOT_SDK` config section (it signs in with your local CLI login, so no API key is needed), then stage your changes and run `aicommit2`.
+
 Uses local Copilot SDK auth flow (via Copilot CLI session), not GitHub Models API keys. Install/authenticate Copilot CLI first.
 
 ```sh

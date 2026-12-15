@@ -5,6 +5,8 @@
 
 ## How do I use Gemini CLI (Preview) with aicommit2?
 
+To use Gemini CLI (Preview) with aicommit2, set a model in the `GEMINI_CLI` config section (it signs in with your local CLI login, so no API key is needed), then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set GEMINI_CLI.model=<model>
 ```

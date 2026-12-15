@@ -308,6 +308,22 @@ const authLabel = (service: string, info: ProviderInfo | undefined): string | un
     return info ? AUTH_LABELS[info.authType] : undefined;
 };
 
+/** One answer sentence under the question heading: search and answer engines quote it, and it becomes the page description */
+const setupAnswer = (service: string, name: string, info: ProviderInfo | undefined): string => {
+    const run = 'then stage your changes and run `aicommit2`.';
+    const section = `the \`${service}\` config section`;
+    if (info?.authType === 'api-key') {
+        return `To use ${name} with aicommit2, save your API key in ${section}, ${run}`;
+    }
+    if (isSubscriptionCli(service)) {
+        return `To use ${name} with aicommit2, set a model in ${section} (it signs in with your local CLI login, so no API key is needed), ${run}`;
+    }
+    if (info?.authType === 'none') {
+        return `To use ${name} with aicommit2, set a model in ${section} (no API key needed), ${run}`;
+    }
+    return `To use ${name} with aicommit2, run \`aicommit2 setup\` and pick how to authenticate, ${run}`;
+};
+
 const setupCommands = (service: string, info: ProviderInfo | undefined): string[] => {
     if (info?.authType === 'api-key') {
         // Quoted: an unquoted <your key> is read by the shell as a redirect
@@ -341,6 +357,8 @@ export const renderFacts = (service: string, guideTitle?: string): string => {
         GENERATED_NOTE,
         '',
         `## How do I use ${name} with aicommit2?`,
+        '',
+        setupAnswer(service, name, info),
         '',
         ...(info?.setupNotes ? [info.setupNotes, ''] : []),
         // Separate blocks, so the copy button never pastes the setup step and the run together

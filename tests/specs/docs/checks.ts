@@ -35,7 +35,7 @@ export default testSuite(({ describe }) => {
         test('the site audit passes a good site and reports each planted flaw', async () => {
             await withDir(async out => {
                 const sitemap = (routes: string[]): string => routes.map(route => `<loc>${SITE_URL}${route}</loc>`).join('');
-                await write(out, 'index.html', page('', { body: '<a href="#how">ok</a><a href="/aicommit2/good/#how">ok</a>' }));
+                await write(out, 'index.html', page('', { body: '<a href="#how">ok</a><a href="/good/#how">ok</a>' }));
                 await write(out, 'good/index.html', page('good/'));
                 for (const name of ['robots.txt', 'llms-full.txt']) {
                     await write(out, name, 'x');

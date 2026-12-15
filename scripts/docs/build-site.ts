@@ -180,6 +180,18 @@ export const extractFaqs = (tokens: Token[]): Faq[] => {
     return faqs;
 };
 
+/** The maintainer, by the same @id as taklabs.dev, so engines tie this site to the rest of their work */
+const AUTHOR = {
+    '@type': 'Person',
+    '@id': 'https://taklabs.dev/#tak',
+    name: 'tak',
+    url: 'https://taklabs.dev/',
+    sameAs: ['https://github.com/tak-bro'],
+} as const;
+
+/** IndexNow key: served at /<key>.txt; the docs workflow names it when it tells Bing and Naver the pages changed */
+const INDEXNOW_KEY = '9d80510f7cd77896ab2fec4719e65d27';
+
 export const structuredData = (page: Page, title: string, description: string, faqs: Faq[]): object => {
     const graph: object[] = [
         {
@@ -193,8 +205,17 @@ export const structuredData = (page: Page, title: string, description: string, f
             downloadUrl: 'https://www.npmjs.com/package/aicommit2',
             license: 'https://opensource.org/licenses/MIT',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+            author: AUTHOR,
+            codeRepository: REPO_URL,
         },
-        { '@type': 'TechArticle', headline: title, description, url: pageUrl(page.route), about: { '@id': `${SITE_URL}#software` } },
+        {
+            '@type': 'TechArticle',
+            headline: title,
+            description,
+            url: pageUrl(page.route),
+            about: { '@id': `${SITE_URL}#software` },
+            author: { '@id': AUTHOR['@id'] },
+        },
     ];
     if (faqs.length > 0) {
         graph.push({
@@ -338,7 +359,7 @@ const layout = (
         `<div class="flag"><a class="brand" href="${BASE_PATH}">aicommit2</a><nav class="sections" aria-label="Main">${nav}<a href="${REPO_URL}">GitHub</a></nav></div>`,
         '</header>',
         ...main,
-        `<footer><p><a class="brand" href="${BASE_PATH}">aicommit2</a> writes commit messages with AI. MIT License.</p><p>${edit}${edit ? ' · ' : ''}<a href="${BASE_PATH}llms.txt">llms.txt</a> · <a href="${REPO_URL}">GitHub</a></p></footer>`,
+        `<footer><p><a class="brand" href="${BASE_PATH}">aicommit2</a> writes commit messages with AI. MIT License. By <a href="${AUTHOR.url}" rel="author">${AUTHOR.name}</a>.</p><p>${edit}${edit ? ' · ' : ''}<a href="${BASE_PATH}llms.txt">llms.txt</a> · <a href="${REPO_URL}">GitHub</a></p></footer>`,
         COPY_SCRIPT,
         '</body>',
         '</html>',
@@ -452,6 +473,7 @@ export const buildSite = async (root: string): Promise<Page[]> => {
     ].join('\n');
     await Promise.all([
         writeFile(path.join(out, 'sitemap.xml'), sitemap),
+        writeFile(path.join(out, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY),
         writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${pageUrl('sitemap.xml')}\n`),
         writeFile(path.join(out, '.nojekyll'), ''),
         copyFile(path.join(root, 'llms.txt'), path.join(out, 'llms.txt')),

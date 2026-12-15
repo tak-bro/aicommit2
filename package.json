@@ -1,7 +1,7 @@
 {
     "name": "aicommit2",
     "version": "0.0.0-semantic-release",
-    "description": "A Reactive CLI that generates commit messages for Git and Jujutsu with various AI",
+    "description": "A CLI that writes commit messages with AI for Git, Jujutsu and YADM, asking every configured provider at once",
     "keywords": [
         "cli",
         "ai",

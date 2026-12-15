@@ -5,6 +5,8 @@
 
 ## How do I use Google Gemini with aicommit2?
 
+To use Google Gemini with aicommit2, save your API key in the `GEMINI` config section, then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set GEMINI.key="<your key>"
 ```

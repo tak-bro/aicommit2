@@ -2,7 +2,7 @@ import { expect, testSuite } from 'manten';
 import MarkdownIt from 'markdown-it';
 
 import { extractFaqs, renderPage, resolveHref } from '../../../scripts/docs/build-site.js';
-import { githubSlug } from '../../../scripts/docs/site-paths.js';
+import { docDescription, githubSlug } from '../../../scripts/docs/site-paths.js';
 
 const routes = new Map([
     ['docs/providers/openai.md', 'providers/openai/'],
@@ -12,8 +12,8 @@ const routes = new Map([
 export default testSuite(({ describe }) => {
     describe('docs site', ({ test }) => {
         test('relative links go to site routes, other repo files to GitHub', () => {
-            expect(resolveHref('./openai.md#setup', 'docs/providers/anthropic.md', routes)).toBe('/aicommit2/providers/openai/#setup');
-            expect(resolveHref('../settings.md', 'docs/providers/anthropic.md', routes)).toBe('/aicommit2/settings/');
+            expect(resolveHref('./openai.md#setup', 'docs/providers/anthropic.md', routes)).toBe('/providers/openai/#setup');
+            expect(resolveHref('../settings.md', 'docs/providers/anthropic.md', routes)).toBe('/settings/');
             expect(resolveHref('../../README.md#configuration', 'docs/providers/openai.md', routes)).toBe(
                 'https://github.com/tak-bro/aicommit2/blob/main/README.md#configuration'
             );
@@ -31,6 +31,21 @@ export default testSuite(({ describe }) => {
             expect(githubSlug('<a href="https://openai.com/">OpenAI</a>')).toBe('openai');
         });
 
+        test('descriptions skip code lead-ins and list continuations', () => {
+            // A short lone lead-in says nothing on its own, so the next paragraph is the description
+            expect(docDescription('# T\n\nThen stage your changes and run it:\n\n```sh\nx\n```\n\nReal prose.\n')).toBe('Real prose.');
+            // An indented block belongs to the list item above it
+            expect(docDescription('# T\n\n- item\n\n    More about the item.\n\nPage prose.\n')).toBe('Page prose.');
+            // A longer lone lead-in reads as a sentence once its colon is a full stop
+            expect(docDescription('# T\n\nInstall aicommit2 globally with npm on any machine that has Node 18 or later:\n')).toBe(
+                'Install aicommit2 globally with npm on any machine that has Node 18 or later.'
+            );
+            // Earlier sentences stay and the lead-in sentence goes
+            expect(docDescription('# T\n\naicommit2 writes commit messages. Install it with npm:\n')).toBe(
+                'aicommit2 writes commit messages.'
+            );
+        });
+
         test('relative links in raw HTML are rewritten too', () => {
             const html = renderPage(
                 {
@@ -42,7 +57,7 @@ export default testSuite(({ describe }) => {
                 routes
             );
             expect(html).toMatch('src="https://github.com/tak-bro/aicommit2/raw/main/img/demo.gif"');
-            expect(html).toMatch('href="/aicommit2/settings/"');
+            expect(html).toMatch('href="/settings/"');
         });
 
         test('tables scroll inside a focusable region named by their heading', () => {

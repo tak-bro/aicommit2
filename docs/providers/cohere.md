@@ -5,6 +5,8 @@
 
 ## How do I use Cohere with aicommit2?
 
+To use Cohere with aicommit2, save your API key in the `COHERE` config section, then stage your changes and run `aicommit2`.
+
 ```sh
 aicommit2 config set COHERE.key="<your key>"
 ```

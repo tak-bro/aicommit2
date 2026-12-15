@@ -4,7 +4,7 @@
 
 ## What does `aicommit2` do?
 
-A Reactive CLI that generates commit messages for Git and Jujutsu with various AI. Every flag it takes is listed below; print the same list in your terminal with:
+A CLI that writes commit messages with AI for Git, Jujutsu and YADM, asking every configured provider at once. Every flag it takes is listed below; print the same list in your terminal with:
 
 ```sh
 aicommit2 --help
