@@ -72,7 +72,7 @@ _aicommit2_ automatically generates commit messages using AI. It supports [Git](
 | Claude Code (Preview) | `sonnet` | [Guide](docs/providers/claude-code.md) |
 | Gemini CLI (Preview) | *(CLI default)* | [Guide](docs/providers/gemini-cli.md) |
 | OpenRouter | `openrouter/auto` | [Guide](docs/providers/openrouter.md) |
-| Anthropic | `claude-sonnet-4-20250514` | [Guide](docs/providers/anthropic.md) |
+| Anthropic | `claude-sonnet-4-6` | [Guide](docs/providers/anthropic.md) |
 | Gemini | `gemini-3-flash-preview` | [Guide](docs/providers/gemini.md) |
 | Mistral | `mistral-small-latest` | [Guide](docs/providers/mistral.md) |
 | Codestral | `codestral-latest` | [Guide](docs/providers/mistral.md) |

@@ -25,7 +25,7 @@ aicommit2
 | Config section | `ANTHROPIC` |
 | Authentication | API key |
 | Key shown by `aicommit2 setup` | `ANTHROPIC_API_KEY` |
-| Default model | `claude-sonnet-4-20250514` |
+| Default model | `claude-sonnet-4-6` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
 <!-- docs:facts:end -->
 
@@ -42,14 +42,14 @@ aicommit2
 
 ```sh
 aicommit2 config set ANTHROPIC.key="your-api-key"
-aicommit2 config set ANTHROPIC.model="claude-3-5-haiku-20241022"
+aicommit2 config set ANTHROPIC.model="claude-haiku-4-5"
 ```
 
 ### Advanced Setup
 
 ```sh
 aicommit2 config set ANTHROPIC.key="your-api-key" \
-    ANTHROPIC.model="claude-3-5-haiku-20241022" \
+    ANTHROPIC.model="claude-haiku-4-5" \
     ANTHROPIC.temperature=0.7 \
     ANTHROPIC.maxTokens=4000 \
     ANTHROPIC.locale="en" \
@@ -62,7 +62,7 @@ aicommit2 config set ANTHROPIC.key="your-api-key" \
 | Setting | Description  | Default                     |
 | ------- | ------------ | --------------------------- |
 | `key`   | API key      | -                           |
-| `model` | Model to use | `claude-3-5-haiku-20241022` |
+| `model` | Model to use | `claude-sonnet-4-6`         |
 
 ## Configuration
 
@@ -72,21 +72,20 @@ The Anthropic API key. To get started with Anthropic Claude, request access to t
 
 ### ANTHROPIC.model
 
-Default: `claude-3-5-haiku-20241022`
+Default: `claude-sonnet-4-6`
 
 You can use any Claude model name. The system no longer validates specific model names, allowing you to use new models as soon as they become available.
 
 Popular models include:
 
-- `claude-opus-4-20250514`, `claude-sonnet-4-20250514`, `claude-haiku-4-5-20251001` (Claude 4 series)
-- `claude-3-5-sonnet-20241022`, `claude-3-5-haiku-20241022` (default) (Claude 3.5 series)
-- `claude-3-opus-20240229`, `claude-3-sonnet-20240229` (Claude 3 series)
-- `claude-2.1`, `claude-2.0` (Claude 2 legacy)
+- `claude-sonnet-4-6` (default), `claude-opus-4-6`, `claude-haiku-4-5`
+
+Claude 3.x, Claude 2 and the first Claude 4 releases (`claude-sonnet-4-20250514`, `claude-opus-4-20250514`) are retired and return an error ([model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)). Newer models such as Claude Opus 4.7 and later, Sonnet 5.x and Haiku 5.5 reject a custom `temperature`, which aicommit2 always sends.
 
 For the most up-to-date list of available models, please check [Anthropic Console](https://console.anthropic.com/).
 
 > **Note**: Claude 4.x models (e.g., `claude-haiku-4-*`, `claude-sonnet-4-*`, `claude-opus-4-*`) do not support using `temperature` and `top_p` parameters simultaneously. When using Claude 4.x models, the `top_p` parameter is automatically excluded from API requests.
 
 ```sh
-aicommit2 config set ANTHROPIC.model="claude-3-5-sonnet-20240620"
+aicommit2 config set ANTHROPIC.model="claude-opus-4-6"
 ```

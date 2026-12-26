@@ -193,7 +193,7 @@ aicommit2 config set \
   maxTokens=1024 \
   temperature=0.7 \
   OPENAI.key="sk-..." OPENAI.model="gpt-4o-mini" OPENAI.temperature=0.5 \
-  ANTHROPIC.key="sk-..." ANTHROPIC.model="claude-sonnet-4-20250514" ANTHROPIC.maxTokens=2000 \
+  ANTHROPIC.key="sk-..." ANTHROPIC.model="claude-sonnet-4-6" ANTHROPIC.maxTokens=2000 \
   MISTRAL.key="your-key" MISTRAL.model="mistral-small-latest"  \
   OLLAMA.model="llama3.2" OLLAMA.numCtx=4096 OLLAMA.watchMode=true
 ```

@@ -345,7 +345,7 @@ aicommit2 config set OPENAI.model=gpt-4o-mini
 | `ANTHROPIC.maxHunkLines` | `0` |
 | `ANTHROPIC.maxLength` | `50` |
 | `ANTHROPIC.maxTokens` | `8192` |
-| `ANTHROPIC.model` | `["claude-sonnet-4-20250514"]` |
+| `ANTHROPIC.model` | `["claude-sonnet-4-6"]` |
 | `ANTHROPIC.stream` | `false` |
 | `ANTHROPIC.systemPrompt` | — |
 | `ANTHROPIC.systemPromptPath` | — |
