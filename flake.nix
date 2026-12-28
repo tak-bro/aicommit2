@@ -23,7 +23,7 @@
         {
           packages.default = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
             pname = "aicommit2";
-            version = "v2.17.2";
+            version = "v2.17.3";
             src = self;
 
             pnpmDeps = pkgs.pnpm.fetchDeps {
