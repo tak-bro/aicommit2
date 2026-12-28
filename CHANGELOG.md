@@ -1,3 +1,10 @@
+## [2.17.3](https://github.com/tak-bro/aicommit2/compare/v2.17.2...v2.17.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **anthropic:** default to claude-sonnet-4-6 ([#290](https://github.com/tak-bro/aicommit2/issues/290)) ([c44c09b](https://github.com/tak-bro/aicommit2/commit/c44c09ba2723c65d951497bed82a9389fee2aa51))
+
 ## [2.17.2](https://github.com/tak-bro/aicommit2/compare/v2.17.1...v2.17.2) (2026-12-15)
 
 ## [2.17.1](https://github.com/tak-bro/aicommit2/compare/v2.17.0...v2.17.1) (2026-12-14)
