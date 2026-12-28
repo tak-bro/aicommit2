@@ -150,6 +150,9 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
     <td align="center"><a href="https://github.com/felipe-rodriguez-parra"><img src="https://avatars.githubusercontent.com/felipe-rodriguez-parra" width="100px;" alt=""/><br /><sub><b>@felipe-rodriguez-parra</b></sub></a><br /><a href="https://github.com/tak-bro/aicommit2/commits?author=felipe-rodriguez-parra" title="Code">💻</a></td>
     <td align="center"><a href="https://github.com/qirh"><img src="https://avatars.githubusercontent.com/qirh" width="100px;" alt=""/><br /><sub><b>@qirh</b></sub></a><br /><a href="https://github.com/tak-bro/aicommit2/commits?author=qirh" title="Code">💻</a></td>
   </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/TimurRakhmatullin86"><img src="https://avatars.githubusercontent.com/TimurRakhmatullin86" width="100px;" alt=""/><br /><sub><b>@TimurRakhmatullin86</b></sub></a><br /><a href="https://github.com/tak-bro/aicommit2/commits?author=TimurRakhmatullin86" title="Code">💻</a></td>
+  </tr>
 </table>
 <!-- markdownlint-restore -->
 <!-- prettier-ignore-end -->
