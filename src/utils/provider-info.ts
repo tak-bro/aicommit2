@@ -33,13 +33,13 @@ export const PROVIDER_INFO: Record<string, ProviderInfo> = {
         displayName: 'Anthropic (Claude)',
         authType: 'api-key',
         envKeyHint: 'ANTHROPIC_API_KEY',
-        defaultModel: 'claude-sonnet-4-20250514',
+        defaultModel: 'claude-sonnet-4-6',
     },
     GEMINI: {
         displayName: 'Google Gemini',
         authType: 'api-key',
         envKeyHint: 'GEMINI_API_KEY',
-        defaultModel: 'gemini-1.5-flash',
+        defaultModel: 'gemini-3-flash-preview',
     },
     OLLAMA: {
         displayName: 'Ollama (Local)',

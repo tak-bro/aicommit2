@@ -25,7 +25,7 @@ aicommit2
 | Config section | `GEMINI` |
 | Authentication | API key |
 | Key shown by `aicommit2 setup` | `GEMINI_API_KEY` |
-| Default model | `gemini-1.5-flash` |
+| Default model | `gemini-3-flash-preview` |
 | Config keys | `codeReview`, `codeReviewPromptPath`, `diffCompression`, `diffContext`, `disabled`, `disableLowerCase`, `envKey`, `generate`, `includeBody`, `key`, `learnConventions`, `locale`, `logging`, `maxDiffLines`, `maxHunkLines`, `maxLength`, `maxTokens`, `model`, `stream`, `systemPrompt`, `systemPromptPath`, `temperature`, `ticketExtraction`, `timeout`, `topP`, `type`, `watchMode` |
 <!-- docs:facts:end -->
 
