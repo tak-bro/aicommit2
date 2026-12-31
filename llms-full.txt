@@ -3597,6 +3597,8 @@ aicommit2 config set OLLAMA.model="codellama" \
 | `think`     | Enable or disable reasoning for models that support it      | Model default            |
 | `maxTokens`    | The maximum number of output tokens (maps to `num_predict`) | -1 (infinite generation) |
 
+Ollama controls how long models stay loaded through its server-side `OLLAMA_KEEP_ALIVE` setting.
+
 ## Configuration
 
 ### OLLAMA.model

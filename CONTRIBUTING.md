@@ -152,6 +152,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/TimurRakhmatullin86"><img src="https://avatars.githubusercontent.com/TimurRakhmatullin86" width="100px;" alt=""/><br /><sub><b>@TimurRakhmatullin86</b></sub></a><br /><a href="https://github.com/tak-bro/aicommit2/commits?author=TimurRakhmatullin86" title="Code">💻</a></td>
+    <td align="center"><a href="https://github.com/faevourite"><img src="https://avatars.githubusercontent.com/faevourite" width="100px;" alt=""/><br /><sub><b>@faevourite</b></sub></a><br /><a href="https://github.com/tak-bro/aicommit2/commits?author=faevourite" title="Code">💻</a></td>
   </tr>
 </table>
 <!-- markdownlint-restore -->

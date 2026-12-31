@@ -66,6 +66,7 @@ export default testSuite(({ describe }) => {
                         expect(stdout).toContain(subject);
                         expect(payload).toBeDefined();
                         expect(payload?.stream).toBe(stream);
+                        expect(payload).not.toHaveProperty('keep_alive');
                         if (think === undefined) {
                             expect(payload).not.toHaveProperty('think');
                         } else {
