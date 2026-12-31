@@ -1,3 +1,10 @@
+## [2.17.4](https://github.com/tak-bro/aicommit2/compare/v2.17.3...v2.17.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ollama:** honor server keep-alive setting ([#291](https://github.com/tak-bro/aicommit2/issues/291)) ([f75615f](https://github.com/tak-bro/aicommit2/commit/f75615f069e5ab723bb59848484ccbf79cf910b8))
+
 ## [2.17.3](https://github.com/tak-bro/aicommit2/compare/v2.17.2...v2.17.3) (2026-12-28)
 
 
